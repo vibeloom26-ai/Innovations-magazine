@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Innovations magazine flipbook</title>
+<meta name="claude:search" content="A page-turning digital magazine of student engineering projects. Click the cover and it opens like a real book, with leadership messages, contents links, arrow buttons, swipe and a one-page view. Every project uses one template: picture, title, then two columns that continue over as many pages as needed. Orange and charcoal on white. Also: flipbook, e-magazine, project magazine template.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;900&family=Source+Serif+4:ital,wght@1,500&display=swap">
+<style>
+/* ---------- TEMPLATE SETTINGS: change these once, every page follows ---------- */
+:root{color-scheme:light;--text:13.5px;--line:1.415;--title:40px;--intro:18px;--head:15.5px;
+--orange:#de6618;--deep:#b04605;--ink:#272725;--paper:#fcf8f7;--mist:#f1e7e4;--rule:#cfc4c0;--cover:url("cover.jpg")}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;height:100dvh;background:linear-gradient(160deg,#e6e5e2,#cfcecb) #d9d8d5;color:var(--ink);font:16px/1.5 Commissioner,"Open Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,a{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* The book */
+#stage{--pw:600px;--ph:800px;--pad:40px;flex:1;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#fit{position:absolute;left:50%;top:50%;width:0;height:0}
+#book{position:absolute;left:calc(var(--pw)*-1);top:calc(var(--ph)/-2);width:calc(var(--pw)*2);height:var(--ph);perspective:3000px}
+.leaf{position:absolute;left:var(--pw);top:0;width:var(--pw);height:var(--ph);transform-origin:0 50%;transform-style:preserve-3d}
+.pg{position:absolute;inset:0;background:var(--paper);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:72px var(--pad) 68px;font-size:var(--text);line-height:var(--line);cursor:pointer;display:flex;flex-direction:column;clip-path:path("M0 9C50 2 120 0 220 0L600 2V798L220 800C120 800 50 798 0 791Z")}
+#book>.pg{right:auto;width:var(--pw)}
+.pg>*{flex:none}
+.pg:nth-child(2){transform:rotateY(180deg);clip-path:path("M600 9C550 2 480 0 380 0L0 2V798L380 800C480 800 550 798 600 791Z")}
+.pg[data-plain]{clip-path:none}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;--g:rgb(74 62 56/.42),rgb(74 62 56/.2) 2.5%,rgb(74 62 56/.09) 7%,rgb(74 62 56/.03) 14%,transparent 24%,transparent 90%,rgb(74 62 56/.05);background:linear-gradient(90deg,var(--g))}
+.pg:nth-child(2)::after{background:linear-gradient(270deg,var(--g))}
+.pg[data-plain]::after{background:linear-gradient(90deg,rgb(74 62 56/.2),transparent 1.2%,rgb(74 62 56/.13) 2.4%,transparent 5%)}
+.pg[data-plain]:nth-child(2)::after{transform:scaleX(-1)}
+.stack{position:absolute;top:3px;height:800px;width:calc(600px + var(--w));background:repeating-linear-gradient(90deg,#fbf8f6 0 1.5px,#c9c2be 1.5px 2.5px);border-radius:2px;box-shadow:0 20px 22px -16px rgb(70 60 54/.45);transition:width .9s,opacity 0s .8s}
+#sr{left:600px}#sl{right:600px}.stack::before{content:"";position:absolute;top:0;bottom:0;width:599px;background:#ddd5d1}#sr::before{left:0}#sl::before{right:0}
+.stack.off{opacity:0;transition:width .9s,opacity 0s}
+/* On every page */
+.logo{display:block;height:auto}
+.run{position:absolute;left:var(--pad);right:var(--pad);top:24px;padding-bottom:8px;border-bottom:2.5px solid var(--orange)}
+.run b{font-weight:900;font-size:17px;letter-spacing:-.02em;line-height:1.5}.run i,.mark i{font-style:normal;color:var(--orange)}.run .logo{position:absolute;right:0;bottom:5px;width:67px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:62px}.foot svg{position:absolute;inset:0;width:100%;height:100%}
+.foot p{position:absolute;left:var(--pad);right:var(--pad);bottom:8px;margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px}.foot b{font-size:16px}.pg:nth-child(2) .foot p{flex-direction:row-reverse}
+.pic{background-image:var(--cover);background-repeat:no-repeat;margin:0}.bleed{margin-inline:calc(var(--pad)*-1)}
+h2{font-size:var(--title);line-height:1.02;font-weight:900;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);margin:0 0 3px;break-after:avoid}
+.pg p{margin:0 0 9px;orphans:2;widows:2}
+.pg .dek{font:italic 500 var(--intro)/1.3 "Source Serif 4",Georgia,serif;margin-bottom:10px}
+.cols{columns:2;column-gap:24px}
+.end{margin:12px 0 0;border-top:1px solid var(--rule);padding-top:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.end dt{font-weight:700}.end dd{margin:0}
+.contact{background:var(--ink);color:#fff;padding:20px var(--pad)}.contact h3{color:#fff;font-size:20px}.contact p{margin:0}
+/* PROJECT TEMPLATE: picture, label, title, summary line, authors, then two columns */
+.project header .pic{margin-top:-14px}.dep{display:inline-block;background:var(--orange);color:#1d1c1b;font-weight:700;font-size:13px;line-height:1.4;padding:3px 10px;margin:14px 0 9px}
+.pg .by{border-bottom:1px solid var(--rule);padding-bottom:9px;margin-bottom:11px}
+.flow{flex:1 1 0;min-height:0;column-fill:auto}.last .flow{flex:none;column-fill:balance}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid}.flow .zoom{margin-bottom:10px}.zoom img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.zoom.top{width:auto;margin-top:-14px}.zoom.top img{mix-blend-mode:normal}
+.figs{margin-bottom:12px}.pg .step{font-weight:700;margin:4px 0}.infig{break-inside:avoid;margin-bottom:12px}.pg .infig .zoom{margin:0}.pg .cap{font:italic 500 14px/1.3 "Source Serif 4",Georgia,serif;text-align:center;margin:4px 0 0}.figs h3{font-size:var(--head)}
+/* Leadership pages */
+.lead .band{position:relative;margin:-10px calc(var(--pad)*-1) 0;height:216px;background:var(--orange);color:#1d1c1b;padding:24px var(--pad)}
+.lead .band p{font-size:20px;line-height:1.3;margin:0}.lead .band b{font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-.02em;display:block;max-width:250px}
+.lead .band img{position:absolute;right:var(--pad);top:22px;width:220px;height:268px;object-fit:cover;object-position:50% 20%;border:6px solid var(--paper)}
+.lead h2{font-size:32px;margin:22px 250px 6px 0}.pg .role{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--rule)}.lead .band .quote{font-size:18px;line-height:1.3;max-width:262px;margin-top:12px}.pg .thanks p{font-size:16px;line-height:1.5;margin-bottom:12px}
+/* Contents, submit, covers */
+.pg.cover{padding:0;background:#f8f2f0;display:grid;place-items:center}.sheet{position:relative;width:min(var(--pw),calc(var(--ph)*.75));aspect-ratio:3/4;background:var(--cover) center/100% 100%}.sheet .logo{position:absolute;left:3.67%;top:92.4%;width:13.3%}
+.welcome .pic{margin-top:-14px}.welcome h2{margin-top:20px}
+.toc,.ask{list-style:none;margin:8px 0 0;padding:0}.toc a{display:grid;grid-template-columns:52px 1fr 92px;gap:14px;align-items:center;text-decoration:none;padding:8px 0;border-top:1px solid var(--rule)}
+.toc h3{color:var(--ink)}.toc a:hover h3{color:var(--deep)}.toc strong{font-size:36px;line-height:1;font-weight:900;color:var(--orange);letter-spacing:-.04em}.toc span{display:block}
+.ask li{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}.ask b{font-size:var(--head);line-height:1.25}.submit .contact{margin-top:14px}
+.pg.back{padding:0;text-align:center}.back>.logo{width:240px;margin:58px auto 0}.pg .mark{font-size:58px;font-weight:900;letter-spacing:-.04em;margin:54px 0 0;line-height:1.05}.back>p{font-size:18px}.pg.back>.dek{font-size:25px;margin-top:24px}.back .low{margin-top:auto}.back .contact .dek{font-size:23px;margin-bottom:4px}.back .contact{font-size:15px}
+.notes{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);flex:1!important;margin-top:10px}
+/* Controls */
+nav{display:flex;justify-content:center;align-items:center;gap:6px;padding:6px 12px 12px}
+nav button{min-height:44px;min-width:44px;padding:0 15px;border:0;border-radius:4px;background:var(--ink);color:#fff;cursor:pointer;font-weight:500;white-space:nowrap}
+nav button:hover{background:#45423f}nav button:disabled{opacity:.35;cursor:default}nav #next{background:var(--orange);color:#1d1c1b;font-weight:700}
+#where{min-width:112px;text-align:center;font-variant-numeric:tabular-nums}
+.wide nav{position:fixed;inset:0;pointer-events:none;padding:0;display:block}.wide nav>*{position:absolute;pointer-events:auto}
+.wide nav button{width:44px;padding:0;font-size:0;border-radius:50%}.wide nav button::before{font-size:22px;line-height:1;content:attr(data-i)}
+.wide #prev{left:5px;top:calc(50% - 22px)}.wide #next{right:5px;top:calc(50% - 22px)}.wide #view{right:5px;bottom:58px}.wide #full{right:5px;bottom:8px}.wide #where{left:3px;bottom:12px;min-width:0;width:50px;font-size:13px;line-height:1.2}
+/* Phone: each article is one page that scrolls, at reading size */
+.phone{--text:16px;--line:1.55;--title:34px;--intro:20px;--head:19px}
+.phone #stage{--pad:20px}.phone .stack,.phone .pg::after,.phone #view{display:none}
+.phone .pg{clip-path:none!important;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;padding:0 var(--pad);cursor:auto}.phone .pg.cover,.phone .pg.back{padding:0}
+.phone .run{position:relative;left:0;right:0;top:0;order:-1;padding-top:24px;margin-bottom:16px}
+.phone .foot{position:relative;margin:auto calc(var(--pad)*-1) 0;padding-top:20px;height:86px}.phone .foot svg{top:20px;height:62px}
+.phone .cols{columns:1}.phone .flow{flex:none}.phone .pg p{margin-bottom:13px}.phone h3{margin-top:6px}
+.phone .toc h3{font-size:16.5px;margin:0}.phone .toc span{font-size:14px;line-height:1.35}.phone .ask li{grid-template-columns:1fr;gap:2px}
+.phone .lead .band{margin-top:-16px;height:232px;padding-top:22px}.phone .lead .band .quote{font-size:16px;max-width:calc(100% - 166px);margin-top:8px}.phone .lead .band p{font-size:16px}.phone .lead .band b{font-size:22px;max-width:150px}.phone .lead .band img{width:150px;height:188px;top:64px}.phone .lead h2{font-size:28px;margin:34px 0 6px}
+.phone .pg .mark{font-size:44px;margin-top:34px}.phone .back>.logo{width:200px;margin-top:34px}
+.phone nav{padding:6px 8px max(8px,env(safe-area-inset-bottom))}.phone nav button{padding:0 13px}.phone #where{min-width:0;flex:1;font-size:14px}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--ink);overflow:auto}
+dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--r)));min-width:min(100vw,560px)}dialog button{position:sticky;top:8px;left:8px;min-height:44px;padding:0 16px;margin:8px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:500;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
+<nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Click the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="full" data-i="⛶">Full screen</button></nav>
+<dialog id="big"><button id="shut">Close</button><img alt=""></dialog>
+
+<!-- ================= MAGAZINE CONTENT =================
+To add a project, copy one <article class="project"> ... </article>, change the picture,
+title and text, and add a line to the contents list. Pages are made automatically. -->
+<div id="source" hidden>
+<section class="cover" data-plain aria-label="Front cover: Innovations, January 2027. Click to open."><div class="sheet"><img class="logo" src="logo.png" alt="Dr. RVR NRI Institute of Technology, Deemed to be University"></div></section>
+
+<section class="lead" id="chancellor" data-real>
+  <div class="band"><p>With sincere thanks to our<br><b>Chairman &amp; Chancellor</b></p><p class="dek quote">“Education is the guiding light that illuminates the path to success.”</p><img src="chancellor.jpg" alt="Portrait of Dr. Ravi Venkat Rao"></div>
+  <h2>Dr. Ravi Venkat Rao</h2><p class="role">Chairman &amp; Chancellor<br>Dr. RVR NRI Institute of Technology, Deemed to be University, India</p>
+  <div class="thanks"><p>We sincerely thank Dr. Ravi Venkat Rao, our Chairman and Chancellor, for his support and encouragement.</p><p>He wants every student to have knowledge, new ideas and good opportunities. This magazine is one small result of that wish. It gives our students a place to share their work with readers in India and around the world.</p><p>Sir, thank you for believing in our students. We are proud to present this first issue of Innovations.</p><p class="sign">With gratitude,<br><b>The Innovations team</b></p></div>
+</section>
+
+<section class="lead" id="vc" data-real>
+  <div class="band"><p>With sincere thanks to our<br><b>Vice Chancellor</b></p><p class="dek quote">“We are committed to empowering young minds through quality education.”</p><img src="vice-chancellor.jpg" alt="Portrait of Dr. K. R. S. Sambasiva Rao"></div>
+  <h2>Dr. K. R. S. Sambasiva Rao</h2><p class="role">Vice Chancellor<br>Dr. RVR NRI Institute of Technology, Deemed to be University, India</p>
+  <div class="thanks"><p>We sincerely thank Dr. K. R. S. Sambasiva Rao, our founding Vice Chancellor, for his guidance and support.</p><p>He encourages students to do research, learn from different subjects and work with good values. The projects in this magazine follow the same path. Each one starts with a real problem and looks for a useful answer.</p><p>Sir, thank you for guiding us. We hope this first issue is a good beginning for many more student ideas.</p><p class="sign">With gratitude,<br><b>The Innovations team</b></p></div>
+</section>
+<section id="welcome">
+  <figure class="pic bleed" data-crop="0 965 1086 345" aria-label="University campus"></figure>
+  <h2>Built here, by our students</h2>
+  <p class="dek">Welcome to the first issue of Innovations, a magazine about what happens when coursework leaves the notebook.</p>
+  <div class="cols"><p>Every project in this issue starts with a problem that someone noticed: farmland lying idle, a form nobody could read, a visitor lost on campus, a laboratory computer that was too slow.</p><p>What follows is how student teams took those problems on. Each article keeps the same order, from the idea to its expected impact, so you can compare projects easily.</p><p>Some of them are still at an early stage, and the authors say so. We think that is worth printing too. A clear question, honestly tested, is where every useful invention begins.</p><p>We hope one of these pages gives you the idea for your own project. When it does, the last page tells you how to send it to us.</p></div>
+  <dl class="end"><dt>Chancellor</dt><dd>Dr. Ravi Venkat Rao</dd><dt>Vice Chancellor</dt><dd>Dr. K. R. S. Sambasiva Rao</dd><dt>Chief editor</dt><dd>Name to be added</dd><dt>Student editors</dt><dd>Names to be added</dd></dl>
+</section>
+<section id="contents" data-real><h2>In this issue</h2><ol class="toc"><li><a href="#" data-ref="chancellor"><strong></strong><div><h3>With gratitude</h3><span>To our Chancellor and Vice Chancellor</span></div><div class="pic" data-crop="560 1020 420 267"></div></a></li><li><a href="#" data-ref="agrilease"><strong></strong><div><h3>AgriLease</h3><span>Connecting idle farmland with willing cultivators</span></div><div style="aspect-ratio:104/66;background:url(agrilease-banner.jpg) 50% 62%/155% auto"></div></a></li><li><a href="#" data-ref="telugu"><strong></strong><div><h3>Teaching a machine to read Telugu</h3><span>Turning handwritten forms into text</span></div><div class="pic" data-crop="380 535 330 210"></div></a></li><li><a href="#" data-ref="robot"><strong></strong><div><h3>Follow the robot</h3><span>A campus guide for visitors</span></div><div class="pic" data-crop="255 415 190 121"></div></a></li><li><a href="#" data-ref="arm"><strong></strong><div><h3>The arm that sorts</h3><span>Picks, checks and places small parts</span></div><div class="pic" data-crop="780 440 290 185"></div></a></li><li><a href="#" data-ref="cloud"><strong></strong><div><h3>A small cloud of our own</h3><span>Retired lab computers, joined together</span></div><div class="pic" data-crop="620 375 240 153"></div></a></li><li><a href="#" data-ref="hill"><strong></strong><div><h3>Mapping the hill</h3><span>Measuring difficult land with drone photos</span></div><div class="pic" data-crop="60 715 300 191"></div></a></li><li><a href="#" data-ref="submit"><strong></strong><div><h3>Send us your project</h3><span>What to include for the next issue</span></div><div class="pic" data-crop="690 640 330 210"></div></a></li></ol></section>
+
+<article class="project" id="agrilease" data-real>
+  <header><button class="zoom bleed top" aria-label="Enlarge: AgriLease banner"><img src="agrilease-banner.jpg" width="1536" height="1024" alt="AgriLease banner in English and Telugu: a land owner and young cultivators connected through the AgriLease app. Easy land lease, find land for cultivation, secure and trusted, simple app."></button>
+  <span class="dep">Agriculture and digital platforms</span><h2>AgriLease</h2><p class="dek">Connecting Idle Farmland with Willing Cultivators</p><p class="by"><b>Manaswini Yasam</b>, NRI Institute of Technology- DTBU</p></header>
+  <div class="figs" data-top="4"><h3>From Imagination to Implementation</h3>
+    <p class="step">Imagination</p><button class="zoom" aria-label="Enlarge: imagination"><img src="agrilease-idea.png" width="1600" height="153" alt="Land owner with idle land, to the AgriLease app (lease, learn, buy), to a cultivator who wants to farm, to crops, income and jobs"></button></div>
+  <div class="infig" data-column="4"><p class="step"><span aria-hidden="true">↓</span> Implementation</p><button class="zoom flowimg" aria-label="Enlarge: implementation"><img src="agrilease-workflow.png" width="1600" height="1850" alt="Work flow in four parts: land listing and search; lease approval and payment; learn, buy and grow; technology behind the app"></button>
+    <p class="cap">Illustrative prototype and work flow of AgriLease</p></div>
+  <h3>Abstract</h3><p>India has a large amount of farmable land that is not growing crops, while many people who wish to farm have no land of their own. Land owners and cultivators often fail to find each other because lease information is scattered and trust is difficult to build. Beginners also lack simple farming guidance and easy access to inputs such as seeds, fertilizers and tools. AgriLease is a proposed early-stage digital platform that addresses these problems through three connected services. The first is land leasing, where owners list their land, an administrator checks the submitted details, and cultivators search, apply and track their requests. A lease becomes active only after the owner approves the request and the payment succeeds. The second is Learn Farming, which explains the cultivation of eight crops in simple steps. The third is a farm items marketplace, where users can order seeds, fertilizers, tools and irrigation equipment. The application is planned in English and Telugu, with role-based dashboards and securely hashed passwords. It does not verify legal ownership, so parties must still sign a proper lease agreement. The platform aims to improve land use, create rural livelihood opportunities and make farming knowledge accessible. Its actual benefits will be measured through a pilot in selected farming communities before any wider expansion.</p><h3>Introduction</h3><p>Agriculture supports a large part of India’s population, yet much farmable land remains unused. According to the provisional Land Use Statistics 2023-24, fallow land forms about 8.5 per cent and culturable waste land about 3.8 per cent of India’s land. Together they amount to about 12.3 per cent, or nearly 3.77 crore hectares. Not all of this land can be leased, since some is deliberately resting and some may have legal or practical limits. Still, it shows a clear opportunity.</p><p>Consider a land owner who works in a city and cannot farm two acres in his village. Nearby, an experienced or eager cultivator may be looking for land. The two may never meet, because information about available land moves only within small circles. Owners struggle to find dependable tenants, while cultivators struggle to find land, guidance and farm supplies.</p><p>AgriLease is proposed as a single mobile-friendly solution to this problem. A user selects English or Telugu, registers as a land owner or cultivator, and receives a dashboard suited to that role. An owner submits the survey number, area, location, soil, water, electricity, road access, lease amount, duration and photographs. After the administrator checks the listing, cultivators can view it and apply for a lease. The owner then approves or rejects the request, and payment completes an approved lease.</p><p>The platform goes beyond leasing. A beginner can learn how to prepare land, sow, manage water, care for crops, identify pests and diseases, and harvest. A marketplace named Farm Mart lets users search for items, add them to a cart, pay and track orders. Only approved sellers can list products, and stock is checked before every order. Together, these services form one connected journey: find land, learn what to grow and obtain what is needed.</p><h3>Conceptual Model</h3><p>The system follows a role-based workflow connecting owners, cultivators, sellers and an administrator. Each user is authenticated and shown only the functions permitted for that role. A submitted land record remains hidden until the administrator has checked it. When a cultivator applies, the request is stored as Pending. A rejection ends the request, whereas approval opens the payment stage, and only a successful payment changes the lease to Active. A failed payment leaves the lease unstarted. The learning module retrieves stage-wise guidance for the selected crop, explaining what to do, when, how and one useful tip. Advice on pesticides, fertilizers or exact quantities is shown only after expert checking. The marketplace module checks stock before accepting an order, updates stock after a successful one and records its status.</p><h3>Experimental Validation</h3><p>AgriLease is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which an owner can list land, a cultivator can find it, apply and follow the request, and an approved and paid request appears as an active lease. A beginner should receive clear crop guidance, and a buyer should be able to order items and track delivery status. Validation will check that rejected requests and failed payments never activate a lease, that unapproved land stays hidden and that stock updates correctly. A pilot will then measure usage, completed leases, user satisfaction and practical difficulties.</p><h3>Technology Model</h3><p>The application uses a three-layer design. The frontend provides screens, forms, buttons and English and Telugu text. The backend handles registration, login, permissions, data checks and the lease and order rules. A PostgreSQL database stores users, lands, images, lease requests, leases, crop guides, crop records, products, orders, payments, notifications and language preferences. Security measures include password hashing, role-based access, input validation and proper record keeping. Artificial intelligence is not used at present; crop suggestions based on it are only a future idea.</p><h3>Economic and Social Impact</h3><p>Agriculture and allied activities contribute about 15 per cent of India’s GDP, and for agriculture it is 13 per cent. About 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. AgriLease can help bring idle land into use, give owners possible lease income and give landless cultivators a chance to farm. Local sellers, workers and service providers may gain more business, and better land use can support food production. As an illustration, using just 1 per cent of the 3.77 crore hectares would mean about 3.8 lakh hectares under use. Socially, the platform can encourage digital adoption, spread farming knowledge in a familiar language and strengthen rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence.</p>
+</article>
+<article class="project" id="telugu">
+  <header><figure class="pic bleed" data-crop="270 520 545 264" aria-label="Glowing neural network in the shape of a brain"></figure>
+  <span class="dep">AI and machine learning</span><h2>Teaching a machine to read Telugu</h2><p class="dek">Turning handwritten forms into text that a computer can search</p><p class="by"><b>Author names to be added</b></p></header>
+  <h3>Abstract</h3><p>Many offices still collect information on handwritten Telugu forms, and every form must be typed again before it can be used. This project proposes a tool that reads a photo of the form and returns editable text. A person checks the result before it is saved, so the tool assists the clerk and does not replace them. The first version covers printed form fields filled in by hand, not free writing such as letters.</p>
+  <h3>Introduction</h3><p>Printed text is easy for a computer to read. Handwriting is harder, because every person shapes letters differently. Telugu adds another challenge: vowel signs join the consonant they follow, so one written shape can carry two sounds.</p><p>A clerk typing hundreds of forms a week will make mistakes, and a wrong digit in a phone number or survey number can delay a service for months. A tool that types the easy parts leaves the clerk free to check the difficult ones.</p>
+  <h3>Conceptual Model</h3><p>The user takes a photo with a phone. The system straightens the page, removes shadows and finds each field. It then separates the writing into syllables, not single letters, and a neural network suggests the most likely text for each one. Anything it is unsure about is highlighted. The clerk corrects those words and saves the form.</p>
+  <h3>Experimental Validation</h3><p>The team will test the tool on forms written by people who were not part of the training set. The target is nine syllables in ten read correctly before any office trial begins. The time taken to complete a form with and without the tool will also be compared.</p>
+  <h3>Technology Model</h3><p>The recognition model is a convolutional neural network trained on labelled images of handwritten syllables. The interface runs in a web browser, so no special equipment is needed. Images are deleted once the clerk approves the text, which keeps personal details from being stored longer than necessary.</p>
+  <h3>Economic and Social Impact</h3><p>Faster data entry can shorten queues and reduce repeat visits. Support for Telugu also means that people can fill in forms in the language they are most comfortable with. The same method could later be adapted to other Indian scripts. These are expected benefits, and the office trial will show how far they hold.</p>
+  <dl class="end"><dt>Department</dt><dd>AI and machine learning</dd><dt>Guide</dt><dd>Name to be added</dd></dl>
+</article>
+<article class="project" id="robot">
+  <header><figure class="pic bleed" data-crop="195 408 310 150" aria-label="White robot with glowing orange eyes"></figure>
+  <span class="dep">Robotics</span><h2>Follow the robot</h2><p class="dek">A campus guide that walks visitors to the right door</p><p class="by"><b>Author names to be added</b></p></header>
+  <h3>Abstract</h3><p>New students and parents often lose time finding the right building during admissions week. This project proposes a small wheeled robot that asks where a visitor wants to go and leads the way. It speaks Telugu, Hindi and English, slows down when the visitor falls behind and returns to the gate when the trip is over. The first version works on level paths and ground floors only.</p>
+  <h3>Introduction</h3><p>A campus map helps only when you know where you are standing. Signboards help only when you can read the language they are written in. Volunteers do a good job, but they are few and the busiest days are also the hottest.</p><p>A guide that moves with the visitor solves a simple problem in a direct way. It also gives students a working machine on which to study sensors, planning and human interaction.</p>
+  <h3>Conceptual Model</h3><p>The visitor speaks or taps a destination. The robot finds its own position on a stored map, plans the shortest safe path and begins to move. A laser sensor watches for people and obstacles. If someone steps in front, the robot stops, waits and plans again. A rear camera checks that the visitor is still following.</p>
+  <h3>Experimental Validation</h3><p>Testing will begin in an empty corridor and move to a busy one only after the robot stops safely every time. The team will record how many trips finish without help, how long each takes and whether visitors would use the robot again.</p>
+  <h3>Technology Model</h3><p>The base uses two powered wheels and one support wheel. A single-board computer handles mapping and speech, while a separate controller looks after the motors and the emergency stop button. Keeping these apart means the robot can always be halted, even if the main program fails.</p>
+  <h3>Economic and Social Impact</h3><p>The robot can support visitors who find signs hard to read, including older people and those new to the language. It can also free volunteers for questions that need a person. The design uses common parts, so other colleges could build their own version.</p>
+  <dl class="end"><dt>Department</dt><dd>Robotics</dd><dt>Guide</dt><dd>Name to be added</dd></dl>
+</article>
+<article class="project" id="arm">
+  <header><figure class="pic bleed" data-crop="700 436 386 187" aria-label="Robotic arm reaching towards a glass panel"></figure>
+  <span class="dep">Mechanical engineering</span><h2>The arm that sorts</h2><p class="dek">A desktop robot that picks, checks and places small parts</p><p class="by"><b>Author names to be added</b></p></header>
+  <h3>Abstract</h3><p>Small workshops usually sort parts by hand, which is slow and tiring. This project proposes a desktop robotic arm with a camera that picks up a part, checks its shape and places it in the correct tray. It is meant for light parts such as washers, clips and plastic caps. The aim is a machine that a small workshop could afford to build and repair.</p>
+  <h3>Introduction</h3><p>Sorting looks simple, but attention drops after an hour of repeating the same movement. That is when a bent clip slips into the good tray and causes trouble later on the assembly line.</p><p>Large factories use industrial robots for this work. These machines are too costly and too big for a small unit. A light arm, built from parts that can be replaced locally, could fill the gap.</p>
+  <h3>Conceptual Model</h3><p>Parts arrive on a flat tray under a camera. The software finds the outline of each part and compares it with a stored reference. The arm then moves above the part, closes its two-finger grip, lifts and turns to the right tray. A part that matches nothing goes to a separate tray for a person to inspect.</p>
+  <h3>Experimental Validation</h3><p>The team will sort a mixed batch of good and faulty parts by hand and then by machine. Speed, missed faults and good parts wrongly rejected will be counted for both. The arm will also run for a full working day to check for overheating and loose joints.</p>
+  <h3>Technology Model</h3><p>The arm has five joints driven by servo motors and a frame made from 3D-printed and aluminium parts. Image processing runs on a small computer beside the arm. A guard stops the motors at once if a hand enters the working area.</p>
+  <h3>Economic and Social Impact</h3><p>A machine that takes over dull work can reduce strain and let workers move to checking and assembly. Fewer faulty parts also means less waste. Because the drawings and part list will be shared, students and local workshops can improve the design together.</p>
+  <dl class="end"><dt>Department</dt><dd>Mechanical engineering</dd><dt>Guide</dt><dd>Name to be added</dd></dl>
+</article>
+<article class="project" id="cloud">
+  <header><figure class="pic bleed" data-crop="480 346 490 237" aria-label="Server rack with orange lights"></figure>
+  <span class="dep">Computer science</span><h2>A small cloud of our own</h2><p class="dek">Retired lab computers, joined together for student projects</p><p class="by"><b>Author names to be added</b></p></header>
+  <h3>Abstract</h3><p>Final-year projects often need more computing power than a laptop can give, and rented servers cost money every month. This project proposes a shared campus cluster built from computers that laboratories have already retired. Students book a time slot, upload their program and collect the results. The system is meant for learning and research, not for storing personal or official records.</p>
+  <h3>Introduction</h3><p>When a laboratory is upgraded, the old computers usually go into storage. One of them alone is slow. Eight of them, sharing the work, can finish a job that would keep a laptop busy all night.</p><p>A cluster also teaches skills that are hard to learn from a book. Students see how work is divided, what happens when a machine fails and why cooling matters.</p>
+  <h3>Conceptual Model</h3><p>A student signs in, chooses a free slot and submits a job. A main computer places the job in a queue and sends parts of it to the machines that are free. If one machine stops, its share is passed to another. When the job is complete, the student receives a message and downloads the result.</p>
+  <h3>Experimental Validation</h3><p>The team will run the same set of programs on a laptop and on the cluster and compare the time taken. One machine will be switched off in the middle of a job to confirm that the work still finishes. Power use will be measured throughout.</p>
+  <h3>Technology Model</h3><p>All machines run Linux and are linked by a wired network. Programs run inside containers, so one student's work cannot affect another's. Accounts are limited by time and storage to keep the queue fair, and files are removed after a fixed period.</p>
+  <h3>Economic and Social Impact</h3><p>Reusing old computers delays electronic waste and lowers the cost of advanced project work. Students without a powerful laptop gain the same chance as everyone else. Older machines use more electricity for the work they do, so the study will weigh the savings against the power bill.</p>
+  <dl class="end"><dt>Department</dt><dd>Computer science</dd><dt>Guide</dt><dd>Name to be added</dd></dl>
+</article>
+<article class="project" id="hill">
+  <header><figure class="pic bleed" data-crop="30 715 340 164" aria-label="Orange wireframe model of a hill"></figure>
+  <span class="dep">Civil engineering</span><h2>Mapping the hill</h2><p class="dek">Using drone photos to measure land that is hard to walk on</p><p class="by"><b>Author names to be added</b></p></header>
+  <h3>Abstract</h3><p>Before a road or drain is built on a slope, the ground has to be measured. Walking a steep site with survey equipment is slow and can be unsafe after rain. This project proposes a method that turns overlapping drone photos into a 3D surface model. Engineers can then study slopes and water flow on a screen and plan the ground survey better.</p>
+  <h3>Introduction</h3><p>A traditional survey records selected points, and the ground between them is estimated. On an uneven hill, the estimate can miss a gully that later washes out the road.</p><p>A drone can photograph the same hill in a single visit. Because each point appears in several photos, software can work out its height. The result is a surface with far more detail than a set of separate points.</p>
+  <h3>Conceptual Model</h3><p>The team marks a few control points on the ground and measures them accurately. The drone flies a planned grid and takes photos that overlap. Software matches common features, builds the 3D surface and fits it to the control points. The final model gives contours, slopes and likely paths for rainwater.</p>
+  <h3>Experimental Validation</h3><p>Several extra points will be measured on the ground but kept out of the model. Comparing their true height with the height shown by the model will give a fair measure of error. The flight will be repeated after the rains to see whether changes in the slope can be detected.</p>
+  <h3>Technology Model</h3><p>The method uses a camera drone, satellite positioning for the control points and photogrammetry software. Flights will follow the current drone rules and take place only with permission from the land owner. Results are saved in formats that common design software can open.</p>
+  <h3>Economic and Social Impact</h3><p>Better maps can lead to safer roads and drains, and survey teams spend less time on unstable ground. Villages on slopes could be checked again after heavy rain. The method supports the work of trained surveyors and does not replace a certified survey.</p>
+  <dl class="end"><dt>Department</dt><dd>Civil engineering</dd><dt>Guide</dt><dd>Name to be added</dd></dl>
+</article>
+<section id="submit" data-real><h2>Send us your project</h2><p class="dek">Finished or half finished, if you learned something from it, we want to print it.</p>
+  <ul class="ask"><li><b>Title and authors</b><span>Full names, department and guide</span></li><li><b>Images</b><span>One main picture and up to two diagrams, sent as original files</span></li><li><b>Abstract</b><span>The whole project in about 150 words</span></li><li><b>Introduction</b><span>The problem, and who it affects</span></li><li><b>Conceptual Model</b><span>How your idea works, step by step</span></li><li><b>Experimental Validation</b><span>What you tested, or plan to test</span></li><li><b>Technology Model</b><span>Tools, materials and software</span></li><li><b>Economic and Social Impact</b><span>Who benefits, with sources for any figures</span></li></ul>
+  <div class="contact bleed"><h3>Send it to the editors</h3><p>Email address and closing date to be added</p></div></section>
+<section class="back" data-plain><img class="logo" src="logo.png" alt="Dr. RVR NRI Institute of Technology, Deemed to be University"><p class="mark">INN<i>O</i>VATIONS</p><p>Science, engineering and technology</p><p class="dek">Think, innovate, excel.</p>
+  <div class="low"><figure class="pic" data-crop="0 965 1086 345" aria-label="University campus"></figure><div class="contact"><p class="dek">Dr. RVR NRI Institute of Technology</p><p>Deemed to be University<br>www.rvrnriuniversity.edu.in</p></div></div></section>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
+const items=[...$('source').children];$('source').remove();
+// Pictures cut from the cover: data-crop="x y width height"
+for(const p of items)p.querySelectorAll('[data-crop]').forEach(e=>{const [x,y,w,h]=e.dataset.crop.split(' ').map(Number);e.style.aspectRatio=w+'/'+h;e.style.backgroundSize=108600/w+'% auto';e.style.backgroundPosition=(w<1086?x/(1086-w)*100:0)+'% '+y/(1448-h)*100+'%';if(e.ariaLabel)e.setAttribute('role','img')});
+let pages=[],leaves=[],owner=[],page=1,mode='',want=null,busy=false,run=0,shift=0;
+const el=(t,c)=>{const e=document.createElement(t);e.className=c||'';return e};
+function newPage(cls,from){const p=el('section','pg '+cls);for(const k of ['plain','real','note'])if(from&&k in from.dataset)p.dataset[k]=from.dataset[k];return p}
+// Pour a project into pages. Text continues on the next page until it ends.
+function flow(item,out){
+  const kids=[...item.cloneNode(true).children],head=kids.shift(),end=kids.at(-1).matches('.end')?kids.pop():null;
+  const tops=kids.filter(k=>k.dataset.top||k.dataset.column);let q=kids.filter(k=>!tops.includes(k)),pg,box,no=0;
+  const open=first=>{pg=newPage('project',item);no++;if(first)pg.append(head);const f=tops.findIndex(k=>+k.dataset.top===no);if(f>=0)pg.append(tops.splice(f,1)[0]);box=el('div','cols flow');pg.append(box);const c=tops.findIndex(k=>+k.dataset.column===no);if(c>=0)box.append(tops.splice(c,1)[0]);book.append(pg);out.push(pg)};
+  open(true);
+  if(mode==='phone'){const last=q.findLastIndex(k=>k.matches('h3'));q.splice(last,0,...tops);box.append(...q);if(end)pg.append(end);return}
+  const over=()=>box.scrollWidth>box.clientWidth+2;
+  const turn=()=>{const l=box.lastElementChild;if(l&&l.matches('h3')){l.remove();q.unshift(l)}open(false)};
+  while(q.length){const n=q.shift();box.append(n);if(!over())continue;
+    if(n.matches('p')){const w=n.textContent.split(' ');let lo=0,hi=w.length;
+      while(lo<hi){const m=(lo+hi+1)>>1;n.textContent=w.slice(0,m).join(' ');over()?hi=m-1:lo=m}
+      if(lo>7&&w.length-lo>5){n.textContent=w.slice(0,lo).join(' ');const r=el('p');r.textContent=w.slice(lo).join(' ');q.unshift(r)}
+      else{n.textContent=w.join(' ');n.remove();q.unshift(n)}
+    }else{n.remove();q.unshift(n)}
+    turn()}
+  while(tops.length)open(false);
+  pg.classList.add('last');if(end){pg.append(end);if(pg.scrollHeight>pg.clientHeight){end.remove();pg.classList.remove('last');open(false);pg.classList.add('last');pg.append(end)}}
+}
+function build(m){
+  const keep=owner[page-1],off=page-1-owner.indexOf(keep);mode=m;body.classList.toggle('phone',m==='phone');body.classList.toggle('single',m!=='two');busy=false;run++;sizes();
+  leaves.forEach(l=>l.remove());pages=[];owner=[];
+  items.forEach((it,i)=>{const out=[];if(it.matches('.project'))flow(it,out);else{const p=newPage(it.className+' '+it.id,it);p.append(...it.cloneNode(true).childNodes);book.append(p);out.push(p)}
+    if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('');n.dataset.real='';n.innerHTML='<h2>Notes</h2><div class="notes"></div>';pages.push(n);owner.push(i-1)}
+    out.forEach(p=>{pages.push(p);owner.push(i)})});
+  const N=pages.length,first=id=>owner.indexOf(items.findIndex(x=>x.id===id))+1;
+  pages.forEach((p,i)=>{
+    p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
+    if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>INN<i>O</i>VATIONS</b><img class="logo" src="logo.png" alt=""></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>January 2027${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
+  leaves=[];for(let i=0;i<N;i+=m==='two'?2:1){const d=el('div','leaf');d.append(pages[i],m==='two'?pages[i+1]:el('section','pg'));book.append(d);leaves.push(d)}
+  page=keep===undefined?1:Math.max(1,Math.min(owner.lastIndexOf(keep)+1,owner.indexOf(keep)+1+off));
+  shift=place();book.style.transform=`translateX(${shift}px)`;leaves.forEach((l,i)=>bend(l,i,i<turned()?180:0));rest()}
+const turned=()=>mode==='two'?Math.floor(page/2):page-1;
+// One sheet at a given angle: 0 = lying on the right, 180 = turned to the left
+function bend(l,i,a){l.style.transform=`rotateY(${-a}deg)`;const o=mode==='two'?1:Math.max(0,Math.min(1,(180-a)/60));for(const f of l.children)f.style.opacity=o}
+// Sheets next to the open pages stay drawn, so the next turn starts at once
+function rest(){const s=turned();leaves.forEach((l,i)=>{l.style.zIndex=i<s?i+1:leaves.length-i;l.style.visibility=i<s-2||i>s+1?'hidden':''})}
+function sizes(){const ph=mode==='phone';stage.style.setProperty('--pw',(ph?stage.clientWidth:600)+'px');stage.style.setProperty('--ph',(ph?stage.clientHeight:800)+'px')}
+function place(){
+  sizes();const s=turned(),L=leaves.length,N=pages.length,ph=mode==='phone',two=mode==='two',wide=body.classList.contains('wide');
+  $('fit').style.transform=`scale(${ph?1:Math.min((stage.clientWidth-(wide?108:12))/(two?1236:624),(stage.clientHeight-6)/822)})`;
+  $('sl').style.setProperty('--w',s*1.4+'px');$('sr').style.setProperty('--w',(L-s)*1.4+'px');$('sl').classList.toggle('off',!two||s===0);$('sr').classList.toggle('off',s===L);
+  pages.forEach((p,i)=>p.inert=two?Math.floor((i+1)/2)!==s:i+1!==page);
+  $('where').textContent=page===1?'Click the cover':page===N?'Back cover':two?`Pages ${2*s}\u2013${2*s+1}`:`Page ${page} of ${N}`;
+  $('prev').disabled=page===1;$('next').disabled=page===N;$('next').textContent=page===1?'Open':'Next';
+  $('view').title=$('view').textContent=two?'One page':'Two pages';$('full').title='Full screen';$('prev').title='Previous page';$('next').title='Next page';
+  return ph?-stage.clientWidth/2:!two||s===0?-300:s===L?300:0}
+// One tap = one turn. Exactly one sheet moves; every other sheet is still or hidden,
+// even when the contents page jumps far ahead. Taps during a turn are ignored.
+function go(p){
+  if(busy)return;const old=turned(),was=page;page=Math.max(1,Math.min(pages.length,p));const s=turned();
+  if(s===old){if(page!==was)place();return}
+  busy=true;const me=++run,fwd=s>old,from=shift,to=place(),lo=Math.min(s,old),hi=Math.max(s,old);
+  pages[page-1].scrollTop=0;
+  const draw=a=>{const m=a<90?lo:hi-1;leaves.forEach((l,i)=>{const still=i===lo-1||i===hi;l.style.visibility=i===m||still?'':'hidden';
+    if(i===m)bend(l,i,a);else if(i>=lo&&i<hi)bend(l,i,s>i?180:0);l.style.zIndex=i===m?100:still?1:0})};
+  const D=800,ease=x=>x<.5?4*x**3:1-((2-2*x)**3)/2;let t=0,last=0;
+  const frame=now=>{if(me!==run)return;t+=last?Math.min(85,now-last):0;last=now;const e=ease(Math.min(1,t/D));
+    draw(fwd?180*e:180-180*e);shift=from+(to-from)*e;book.style.transform=`translateX(${shift}px)`;
+    if(t<D)requestAnimationFrame(frame);else{shift=to;leaves.forEach((l,i)=>bend(l,i,i<s?180:0));rest();setTimeout(()=>{if(me===run)busy=false},200)}};
+  draw(fwd?0:180);requestAnimationFrame(()=>requestAnimationFrame(frame))}
+const step=d=>go(mode==='two'?Math.max(1,(turned()+d)*2):page+d);
+function layout(force){const w=innerWidth,h=innerHeight,ph=w<600||h<480;body.classList.toggle('wide',!ph&&w/h>=1.5);
+  const m=ph?'phone':want||'two';if(force||m!==mode)build(m);else if(!busy){shift=place();book.style.transform=`translateX(${shift}px)`}}
+$('next').onclick=e=>{if(e.detail<2)step(1)};$('prev').onclick=e=>{if(e.detail<2)step(-1)};
+$('view').onclick=()=>{want=mode==='two'?'one':'two';layout()};
+$('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{$('full').hidden=true})};
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('shut').onclick=()=>$('big').close();
+let sx=null,swiped=false;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
+stage.addEventListener('pointerup',e=>{const d=e.clientX-sx;if(sx!==null&&Math.abs(d)>45&&e.pointerType!=='mouse'){swiped=true;step(d<0?1:-1)}sx=null});
+stage.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)e.preventDefault();if(swiped){swiped=false;return}
+  if(a)return go(+a.dataset.go);
+  const z=e.target.closest('.zoom');if(z){const i=z.querySelector('img'),b=$('big').querySelector('img');b.src=i.src;b.alt=i.alt;b.style.setProperty('--r',i.naturalWidth/i.naturalHeight);return $('big').showModal()}
+  // One tap turns one page: right half goes forward, left half goes back.
+  if(busy||e.detail>1)return;const r=stage.getBoundingClientRect();
+  step(page===1?1:page===pages.length?-1:e.clientX>r.left+r.width/2?1:-1)});
+addEventListener('keydown',e=>{if($('big').open)return;if(e.repeat)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let raf;addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>layout())});
+layout(true);
+// Pour the text again once the magazine's own fonts have arrived
+Promise.all(['400 14px Commissioner','700 14px Commissioner','900 40px Commissioner','italic 500 18px "Source Serif 4"'].map(f=>document.fonts.load(f))).then(()=>layout(true)).catch(()=>{});
+}
+</script></body></html>
