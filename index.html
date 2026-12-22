@@ -9,7 +9,7 @@
 :root{color-scheme:light;--text:13.5px;--line:1.415;--title:40px;--intro:18px;--head:15.5px;
 --orange:#de6618;--deep:#b04605;--ink:#272725;--paper:#fcf8f7;--mist:#f1e7e4;--rule:#cfc4c0;--cover:url("cover.jpg")}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html.editing [data-k]{cursor:text;border-radius:2px}html.editing [data-k]:hover{outline:1.5px dashed rgba(222,102,24,.7);outline-offset:2px}html.editing [data-k]:focus{outline:2px solid #de6618;outline-offset:2px;background:rgba(255,244,234,.9)}
+html.editing .flow{overflow:hidden}html.editing [data-k]{cursor:text;border-radius:2px}html.editing [data-k]:hover{outline:1.5px dashed rgba(222,102,24,.7);outline-offset:2px}html.editing [data-k]:focus{outline:2px solid #de6618;outline-offset:2px;background:rgba(255,244,234,.9)}
 button,nav,#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 html,body{height:100%}
 body{margin:0;height:100dvh;background:linear-gradient(160deg,#e6e5e2,#cfcecb) #d9d8d5;color:var(--ink);font:16px/1.5 Commissioner,"Open Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -287,6 +287,11 @@ if(PREVIEW){addEventListener('message',e=>{if(e.origin!==location.origin||e.sour
   let was='';const all=k=>[...book.querySelectorAll('[data-k]')].filter(e=>e.dataset.k===k);
   const textOf=k=>all(k).map(e=>e.innerText.replace(/\u00ad/g,'')).join(' ').replace(/ *\n */g,'\n').trim();
   book.addEventListener('focusin',e=>{const t=e.target.closest('[data-k]');if(t)was=textOf(t.dataset.k)});
+  // Tell the editor how many words the part being typed has (all paragraphs of that section, across pages)
+  const group=k=>k.replace(/paragraphs\.\d+$/,'paragraphs.');let tT;
+  const count=t=>{const g=group(t.dataset.k);const n=[...book.querySelectorAll('[data-k]')].filter(e=>e.dataset.k===g||e.dataset.k.startsWith(g)&&g.endsWith('.')).reduce((n,e)=>n+Magazine.word(e.textContent),0);parent.postMessage({type:'magazine:typing',k:t.dataset.k,words:n},location.origin)};
+  book.addEventListener('input',e=>{const t=e.target.closest('[data-k]');if(t){clearTimeout(tT);tT=setTimeout(()=>count(t),150)}});
+  book.addEventListener('focusin',e=>{const t=e.target.closest('[data-k]');if(t)count(t)});
   book.addEventListener('focusout',e=>{const t=e.target.closest('[data-k]');if(!t)return;const now=textOf(t.dataset.k);if(now!==was)parent.postMessage({type:'magazine:edit',k:t.dataset.k,text:now},location.origin)});
   book.addEventListener('keydown',e=>{const t=e.target.closest('[data-k]');if(!t)return;e.stopPropagation();if(e.key==='Escape'||(e.key==='Enter'&&!/paragraphs\.\d+$/.test(t.dataset.k))){e.preventDefault();t.blur()}});
   book.addEventListener('pointerdown',e=>{if(EDIT&&e.target.closest('[data-k]'))e.stopPropagation()});

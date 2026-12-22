@@ -60,6 +60,13 @@ dialog h2{margin:0 0 8px;font-size:21px}dialog ol{padding-left:20px}dialog li{ma
 @media (max-width:1100px){main{grid-template-columns:200px minmax(0,1fr)}#pv{display:none}body.show-pv #pv{display:flex;position:fixed;inset:0;z-index:5}body.show-pv #pvclose{display:inline-flex}#pvbtn{display:inline-flex}}
 @media (min-width:1101px){body.show-pv #pv{position:fixed;inset:0;z-index:5;display:flex}body.show-pv #pvclose{display:inline-flex}}
 #pvclose{display:none}body.show-pv #pvclose{display:inline-flex}
+/* Full-screen preview works like a word processor: a ribbon on top, the book as large as the screen allows */
+#pv .rib{display:none;align-items:center;gap:8px;margin-left:auto}body.show-pv #pv .rib{display:flex}
+body.show-pv #pv{z-index:50}body.show-pv #pv .ph{padding:8px 14px;gap:10px;box-shadow:0 1px 6px rgba(0,0,0,.08);flex-wrap:nowrap}
+#pv .rib label{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}#pv .rib select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#fff}
+#pv .rib .wc{font-weight:700;white-space:nowrap;padding:4px 9px;border-radius:999px;background:#f1efec;color:#3a3330}#pv .rib .wc:empty{display:none}#pv .rib .wc.over{background:#fde3dc;color:#a8321a}
+#pv .rib .rstat{font-size:12.5px;color:#6b605b;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}#pv .rib .rstat.unsaved{color:#b4520f;font-weight:600}
+body.show-pv #pvinfo{display:none}@media (max-width:1200px){body.show-pv #edithint{display:none}}
 #status.unsaved{color:var(--deep);font-weight:700}#status.saved{color:var(--ok);font-weight:500}
 .steps{display:flex;gap:4px;font-size:12.5px;color:#7a6e69;margin-right:6px}.steps b{color:var(--ink)}
 @keyframes nudge{50%{box-shadow:0 0 0 4px rgb(222 102 24/.5)}}#save.nudge{animation:nudge .5s 3}
@@ -77,7 +84,7 @@ dialog h2{margin:0 0 8px;font-size:21px}dialog ol{padding-left:20px}dialog li{ma
 <main>
   <nav class="side" id="side" aria-label="Magazine parts"></nav>
   <section id="form" aria-live="off"></section>
-  <section id="pv" aria-label="Live preview"><div class="ph"><b>Live preview</b><span id="pvinfo" style="color:#6b605b"></span><label class="editon" style="white-space:nowrap;flex:none"><input type="checkbox" id="editon" checked> Edit on the page</label><span id="edithint" style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#6b605b;font-size:13px">Click any text in the book and type.</span><button id="pvclose" class="small dark">Close preview</button></div><iframe id="frame" title="Magazine preview" src="index.html?preview"></iframe></section>
+  <section id="pv" aria-label="Live preview"><div class="ph"><b>Live preview</b><span id="pvinfo" style="color:#6b605b"></span><label class="editon" style="white-space:nowrap;flex:none"><input type="checkbox" id="editon" checked> Edit on the page</label><span id="edithint" style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#6b605b;font-size:13px">Click any text in the book and type.</span><span class="rib"><span id="wc" class="wc"></span><label>Text size <select id="rsize"><option value="12">Compact 12</option><option value="12.5">12.5</option><option value="13">13</option><option value="13.5">Standard 13.5</option><option value="14">14</option><option value="14.5">14.5</option></select></label><label>Align <select id="ralign"><option value="justify">Justified</option><option value="left">Left</option></select></label><button id="rundo" class="small" title="Undo (Ctrl+Z)">Undo</button><button id="rsave" class="small dark" title="Save (Ctrl+S)">Save</button><button id="rpub" class="small go">Publish</button><span id="rstat" class="rstat"></span></span><button id="pvclose" class="small dark">Close preview</button></div><iframe id="frame" title="Magazine preview" src="index.html?preview"></iframe></section>
 </main>
 
 <dialog id="pub">
@@ -145,7 +152,7 @@ const isUnsaved=()=>C&&JSON.stringify(C)!==saved;
 function status(extra){if(extra&&extra===note)note='';if(!C)return;const un=isUnsaved(),off=saved!==JSON.stringify(JSON.parse(live||'{}'));const st=$('status');
   st.className=un?'unsaved':off?'saved':'';
   st.textContent=extra||(un?'Unsaved changes. Check the preview, then click Save.':off?'Saved in this browser. When the preview looks right, click Publish.':'Up to date with the live magazine.');
-  $('undo').disabled=hist.length<2;$('save').disabled=!un}
+  $('undo').disabled=hist.length<2;$('save').disabled=!un;$('rundo').disabled=hist.length<2;$('rsave').disabled=!un;const rs=$('rstat');rs.textContent=un?'Unsaved changes':off?'Saved, not yet published':'Up to date';rs.className='rstat'+(un?' unsaved':'');const L=C.issue.layout||{};$('rsize').value=String(L.textSize||13.5);$('ralign').value=L.bodyAlign||'justify'}
 function save(){if(!isUnsaved())return;const ok=store.set(KEY,{at:Date.now(),content:C});if(!ok){status('Could not save: the pictures are too large for this browser. Download a backup, or publish now.');return}
   saved=JSON.stringify(C);status()}
 $('save').onclick=save;
@@ -175,8 +182,19 @@ const refOf=s=>s.startsWith('p:')?s.slice(2):s.startsWith('l:')?s.slice(2):({wel
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};
   if(d.type==='magazine:ready'){frameReady=true;editMode();send()}
   if(d.type==='magazine:edit')pageEdit(d.k,String(d.text||''));
+  if(d.type==='magazine:typing'&&C)wordCount(String(d.k||''),+d.words||0);
   if(d.type==='magazine:report'){fit=d.fit||{};$('pvinfo').textContent=d.pages+' pages';side();const f=document.querySelector('[data-fit]');if(f)fitNote(f)}});
-$('pvbtn').onclick=()=>{document.body.classList.add('show-pv');send()};$('pvclose').onclick=()=>document.body.classList.remove('show-pv');addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('show-pv')});
+// Preview opens full screen (the whole monitor, like a presentation); Close or Esc brings the editor back
+const openPv=()=>{document.body.classList.add('show-pv');status();send();try{document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.catch(()=>{})}catch(e){}};
+const closePv=()=>{document.body.classList.remove('show-pv');$('wc').textContent='';if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})};
+$('pvbtn').onclick=openPv;$('pvclose').onclick=closePv;addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)closePv()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('show-pv'))closePv()});
+$('rundo').onclick=()=>$('undo').click();$('rsave').onclick=save;$('rpub').onclick=()=>{closePv();$('publish').click()};
+$('rsize').onchange=()=>{C.issue.layout.textSize=+$('rsize').value;stay=true;changed(true)};$('ralign').onchange=()=>{C.issue.layout.bodyAlign=$('ralign').value;stay=true;changed(true)};
+// Live word count while typing on the page, against the agreed limit for that part
+function wordCount(k,words){if(/\.heading$/.test(k)){$('wc').textContent='Heading: '+words+' words';$('wc').className='wc';return}const m=k.match(/^projects\.(\d+)\.(?:sections\.(\d+)|(title|subtitle))/),P=m&&C.projects[+m[1]];if(!P){$('wc').textContent=words+' words';$('wc').className='wc';return}
+  let name,max;if(m[2]!==undefined){name=P.sections[+m[2]]?.heading||'Section';max=(FORMAT[P.pages===2?2:4]||{})[name]}else{name=m[3]==='title'?'Title':'Subtitle';max=m[3]==='title'?TITLE_MAX:15}
+  $('wc').textContent=`${name}: ${words}${max?' / '+max:''} words`;$('wc').className='wc'+(max&&words>max?' over':'')}
 
 // ---------- Side list ----------
 function projState(P){const f=fit[P.id];if(P.sample)return 's';if(!f)return '';return f.pages>f.target||imgCount(P)>MAX_IMAGES?'w':''}
