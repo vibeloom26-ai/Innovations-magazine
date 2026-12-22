@@ -358,7 +358,7 @@ $('pubform').onsubmit=async e=>{e.preventDefault();const o=$('owner').value.trim
   if(!o||!r||!tk){$('puberr').textContent='Fill in the owner, repository and token.';return}
   store.set(SET,{owner:o,repo:r,branch:br,token:$('remember').checked?tk:''});
   $('pubgo').disabled=true;$('puberr').className='note';$('puberr').textContent='Publishing…';
-  const api=(path,opt={})=>fetch(`https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}/${path}`,{...opt,headers:{Authorization:'Bearer '+tk,Accept:'application/vnd.github+json','Content-Type':'application/json'}}).then(async x=>{if(!x.ok){const t=await x.json().catch(()=>({}));throw new Error(x.status+' '+(t.message||''))}return x.json()});
+  const api=(path,opt={})=>fetch(`https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}/${path}`,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+tk,Accept:'application/vnd.github+json','Content-Type':'application/json'}}).then(async x=>{if(!x.ok){const t=await x.json().catch(()=>({}));throw new Error(x.status+' '+(t.message||''))}return x.json()});
   try{
     const out=JSON.parse(JSON.stringify(C)),files=[];
     const take=(holder,key,name)=>{const v=holder?.[key];if(typeof v==='string'&&v.startsWith('data:')){files.push([name,v.split(',')[1]]);holder[key]=name}};
@@ -368,13 +368,16 @@ $('pubform').onsubmit=async e=>{e.preventDefault();const o=$('owner').value.trim
     out.projects.forEach(P=>{im(P.image);im(P.figures?.idea);im(P.figures?.flow);if(P.figures&&!P.figures.idea&&!P.figures.flow)P.figures=null});
     im(out.welcome?.image);im(out.back?.image);
     const json=JSON.stringify(out,null,1);files.push(['content.json',b64(json)]);
-    const ref=await api(`git/ref/heads/${encodeURIComponent(br)}`),head=await api(`git/commits/${ref.object.sha}`);
     const tree=[];for(const [path,content] of files){const bl=await api('git/blobs',{method:'POST',body:JSON.stringify({content,encoding:'base64'})});tree.push({path,mode:'100644',type:'blob',sha:bl.sha})}
-    const t=await api('git/trees',{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree})});
-    const c=await api('git/commits',{method:'POST',body:JSON.stringify({message:$('msg').value.trim()||'Update magazine content from the editor',tree:t.sha,parents:[ref.object.sha]})});
-    await api(`git/refs/heads/${encodeURIComponent(br)}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+    // If someone else saved to GitHub a moment ago, start again from their newest version (up to 4 tries)
+    for(let n=0;;n++){try{
+      const ref=await api(`git/ref/heads/${encodeURIComponent(br)}?t=${Date.now()}`),head=await api(`git/commits/${ref.object.sha}`);
+      const t=await api('git/trees',{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree})});
+      const c=await api('git/commits',{method:'POST',body:JSON.stringify({message:$('msg').value.trim()||'Update magazine content from the editor',tree:t.sha,parents:[ref.object.sha]})});
+      await api(`git/refs/heads/${encodeURIComponent(br)}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});break}
+      catch(err){if(n<3&&/^(409|422)/.test(err.message)){$('puberr').textContent='GitHub was busy, trying again…';await new Promise(r=>setTimeout(r,1500*(n+1)));continue}throw err}}
     C=out;live=json;store.del(KEY);hist=[json];draw();send();status('Published. The live magazine updates in 1–2 minutes.');$('pub').close();$('msg').value='';
-  }catch(err){$('puberr').className='note bad';$('puberr').textContent='Could not publish: '+err.message+'. Check the token has Contents read and write access to this repository.';$('pubgo').disabled=false}};
+  }catch(err){$('puberr').className='note bad';$('puberr').textContent='Could not publish: '+err.message+(/^(401|403|404)/.test(err.message)?'. Check the token has Contents read and write access to this repository.':'. Your changes are still saved here; try Publish again in a minute.');$('pubgo').disabled=false}};
 }
 </script>
 </body></html>
