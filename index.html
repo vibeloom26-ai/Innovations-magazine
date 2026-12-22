@@ -59,6 +59,11 @@ h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);marg
 .project .pg .step,.pg .step{text-align:center}
 .project header{border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:11px}
 .pg .contact-end{display:block;break-inside:avoid;background:var(--mist);border-top:2.5px solid var(--orange);padding:10px 14px;margin-top:14px}.contact-end h3{margin:0 0 4px}.contact-end dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0}.contact-end dt{font-weight:700}.contact-end dd{margin:0;overflow-wrap:anywhere}
+/* Alignment options chosen in the editor (Issue details > Layout), and per project */
+:root[data-body=left] .project .flow p,.pg[data-align=left] .flow p{text-align:left;hyphens:manual;-webkit-hyphens:manual;word-spacing:normal}
+.pg[data-align=justify] .flow p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+:root[data-title=left] .project header{text-align:left}
+:root[data-img=left] .project .zoom img{margin-left:0}:root[data-img=left] .project .figs,:root[data-img=left] .project .infig,:root[data-img=left] .project .step,:root[data-img=left] .project .cap{text-align:left}
 /* Leadership pages */
 .lead .band{position:relative;margin:-10px calc(var(--pad)*-1) 0;height:216px;background:var(--orange);color:#1d1c1b;padding:24px var(--pad)}
 .lead .band p{font-size:20px;line-height:1.3;margin:0}.lead .band b{font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-.02em;display:block;max-width:calc(var(--pw) - 2*var(--pad) - min(220px,40%) - 24px)}
@@ -115,12 +120,12 @@ let items=[],ISSUE={};const src=$('source'),PREVIEW=window.parent!==window&&/[?&
 function crops(){for(const p of items)p.querySelectorAll('[data-crop]').forEach(e=>{const [x,y,w,h]=e.dataset.crop.split(' ').map(Number);e.style.aspectRatio=w+'/'+h;e.style.backgroundSize=108600/w+'% auto';e.style.backgroundPosition=(w<1086?x/(1086-w)*100:0)+'% '+y/(1448-h)*100+'%';if(e.ariaLabel)e.setAttribute('role','img')});}
 let pages=[],leaves=[],owner=[],page=1,mode='',want=null,wasLand=null,z=1,px=0,py=0,base=1,bw=1236,PW=600,busy=false,run=0,shift=0;
 const el=(t,c)=>{const e=document.createElement(t);e.className=c||'';return e};
-function newPage(cls,from){const p=el('section','pg '+cls);for(const k of ['plain','real','note'])if(from&&k in from.dataset)p.dataset[k]=from.dataset[k];return p}
+function newPage(cls,from){const p=el('section','pg '+cls);for(const k of ['plain','real','note','align'])if(from&&k in from.dataset)p.dataset[k]=from.dataset[k];return p}
 // Pour a project into pages. Text continues on the next page until it ends.
 function flow(item,out){
   const kids=[...item.cloneNode(true).children],head=kids.shift(),end=kids.at(-1).matches('.end')&&!kids.at(-1).matches('.contact-end')?kids.pop():null;
   const tops=kids.filter(k=>k.dataset.top||k.dataset.column);let q=kids.filter(k=>!tops.includes(k)),pg,box,no=0;
-  const open=first=>{pg=newPage('project',item);if(K!==1){pg.style.setProperty('--text',13.5*K+'px');pg.style.setProperty('--head',15.5*K+'px')}no++;if(first)pg.append(head);for(let f;(f=tops.findIndex(k=>+k.dataset.top===no))>=0;)pg.append(tops.splice(f,1)[0]);box=el('div','cols flow');pg.append(box);const c=tops.findIndex(k=>+k.dataset.column===no);if(c>=0)box.append(tops.splice(c,1)[0]);book.append(pg);out.push(pg)};
+  const open=first=>{pg=newPage('project',item);{const B=+(ISSUE.layout?.textSize)||13.5;pg.style.setProperty('--text',B*K+'px');pg.style.setProperty('--head',B*K*15.5/13.5+'px')}no++;if(first)pg.append(head);for(let f;(f=tops.findIndex(k=>+k.dataset.top===no))>=0;)pg.append(tops.splice(f,1)[0]);box=el('div','cols flow');pg.append(box);const c=tops.findIndex(k=>+k.dataset.column===no);if(c>=0)box.append(tops.splice(c,1)[0]);book.append(pg);out.push(pg)};
   open(true);
   if(mode==='phone'){const last=q.findLastIndex(k=>k.matches('h3'));q.splice(last,0,...tops);box.append(...q);if(end)pg.append(end);return}
   const over=()=>box.scrollWidth>box.clientWidth+2;
@@ -133,22 +138,26 @@ function flow(item,out){
     }else{n.remove();q.unshift(n)}
     turn()}
   while(tops.length)open(false);
-  pg.classList.add('last');if(end){pg.append(end);if(pg.scrollHeight>pg.clientHeight){end.remove();pg.classList.remove('last');open(false);pg.classList.add('last');pg.append(end)}}
+  pg.classList.add('last');{const R=pg.getBoundingClientRect(),q=R.height/pg.offsetHeight||1;if((box.getBoundingClientRect().bottom-R.top)/q>pg.offsetHeight-64)pg.classList.remove('last')}if(end){pg.append(end);if(pg.scrollHeight>pg.clientHeight){end.remove();pg.classList.remove('last');open(false);pg.classList.add('last');pg.append(end)}}
 }
 // Every project fills exactly the pages it is given (data-pages: 2 or 4), so each one opens on a left page
 // and ends at the end of a spread. The text grows or shrinks a little to fit; a short project gets a notes page.
 let K=1;
-function fit(item,out){const T=+item.dataset.pages||2,tryK=k=>{K=k;const o=[];flow(item,o);return o},drop=o=>o.forEach(p=>p.remove());
-  let k=1,o=tryK(1);
-  if(o.length<T){for(let k2=1.04;k2<1.13;k2+=.04){const o2=tryK(k2);if(o2.length<=T){drop(o);o=o2;k=k2}else{drop(o2);break}}}
-  else while(o.length>T&&k>.73){drop(o);k-=.03;o=tryK(k)}
-  FIT[item.id]={pages:o.length,target:T,scale:Math.round(k*100)};K=1;if(o.length>T)console.warn(item.id+' is longer than '+T+' pages: shorten its text');
+// Every project uses the SAME text size: the size the longest project needs to fit its pages.
+// That keeps the font consistent across the magazine. A project shorter than its pages gets a notes page.
+function needK(item){const T=+item.dataset.pages||2,drop=o=>o.forEach(p=>p.remove());let k=1,o=[];K=1;flow(item,o);
+  while(o.length>T&&k>.73){drop(o);o=[];k-=.03;K=k;flow(item,o)}drop(o);K=1;return k}
+function fit(item,out,KU){const T=+item.dataset.pages||2,drop=o=>o.forEach(p=>p.remove());let k=KU,o=[];K=k;flow(item,o);
+  while(o.length>T&&k>.73){drop(o);o=[];k-=.03;K=k;flow(item,o)}
+  FIT[item.id]={pages:o.length,target:T,scale:Math.round(k*100),need:Math.round((NEED[item.id]||1)*100)};K=1;if(o.length>T)console.warn(item.id+' is longer than '+T+' pages: shorten its text');
   while(o.length<T){const n=newPage('project',item);n.innerHTML='<h2>Notes</h2><div class="notes"></div>';book.append(n);o.push(n)}
   out.push(...o)}
+let NEED={};
 function build(m){
   const keep=owner[page-1],off=page-1-owner.indexOf(keep);mode=m;body.classList.toggle('phone',m==='phone');body.classList.toggle('single',m!=='two');busy=false;run++;sizes();
   leaves.forEach(l=>l.remove());pages=[];owner=[];
-  items.forEach((it,i)=>{const out=[];if(it.matches('.project'))fit(it,out);else{const p=newPage(it.className+' '+it.id,it);p.append(...it.cloneNode(true).childNodes);book.append(p);out.push(p)}
+  NEED={};items.filter(it=>it.matches('.project')).forEach(it=>NEED[it.id]=needK(it));const KU=Math.min(1,...Object.values(NEED));
+  items.forEach((it,i)=>{const out=[];if(it.matches('.project'))fit(it,out,KU);else{const p=newPage(it.className+' '+it.id,it);p.append(...it.cloneNode(true).childNodes);book.append(p);out.push(p)}
     if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('');n.dataset.real='';n.innerHTML='<h2>Notes</h2><div class="notes"></div>';pages.push(n);owner.push(i-1)}
     out.forEach(p=>{pages.push(p);owner.push(i)})});
   const N=pages.length,first=id=>owner.indexOf(items.findIndex(x=>x.id===id))+1;
@@ -247,7 +256,7 @@ addEventListener('keydown',e=>{if($('big').open)return;if(e.key==='Escape'&&z>1)
 screen.orientation?.addEventListener?.('change',()=>layout());
 let raf;addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>layout())});
 // Load the content, draw the pages, and pour the text again once the magazine's own fonts have arrived
-function setContent(C){ISSUE=C.issue||{};document.documentElement.style.setProperty('--cover',`url("${String(ISSUE.cover||'cover.jpg').replace(/["\\]/g,'')}")`);
+function setContent(C){ISSUE=C.issue||{};{const L=ISSUE.layout||{},d=document.documentElement.dataset;d.body=L.bodyAlign||'justify';d.title=L.titleAlign||'center';d.img=L.imageAlign||'center'}document.documentElement.style.setProperty('--cover',`url("${String(ISSUE.cover||'cover.jpg').replace(/["\\]/g,'')}")`);
   src.innerHTML=Magazine.render(C);items=[...src.children];crops();
   // Wait for the pictures, so every page is measured with its real picture sizes
   const ims=[...src.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}));

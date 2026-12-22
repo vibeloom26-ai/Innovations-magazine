@@ -24,7 +24,7 @@
     // The author goes in the Contact box at the end, not in the title block
     const end = [[/,| and /.test(P.authors || '') ? 'Authors' : 'Author', P.authors], ...(P.end || [])].filter(r => r[0] && r[1]);
     return `
-<article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}>
+<article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}${P.align === 'left' || P.align === 'justify' ? ` data-align="${P.align}"` : ''}>
   <header>${head}
   <span class="dep">${esc(P.department)}</span><h2>${esc(P.title)}</h2><p class="dek">${esc(P.subtitle)}</p></header>${figs}
   ${(P.sections || []).map(s => `<h3>${esc(s.heading)}</h3>${paras(s.paragraphs)}`).join('\n  ')}
