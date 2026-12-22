@@ -8,7 +8,13 @@
   "universityLine": "Deemed to be University",
   "website": "www.rvrnriuniversity.edu.in",
   "logo": "logo.png",
-  "cover": "cover.jpg"
+  "cover": "cover.jpg",
+  "layout": {
+   "bodyAlign": "justify",
+   "titleAlign": "center",
+   "imageAlign": "center",
+   "textSize": 13.5
+  }
  },
  "leaders": [
   {
@@ -311,7 +317,7 @@
    ]
   },
   {
-   "id": "project-mxyd7cfb",
+   "id": "project-mxyg4s47",
    "pages": 4,
    "sample": false,
    "department": "",
@@ -321,20 +327,20 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/ai-agents-main-mxyd7cga.png",
+    "src": "images/ai-agents-main-mxyg4s6l.png",
     "alt": "AI Agents main picture"
    },
    "sections": [
     {
      "heading": "Outline of the Innovation",
      "paragraphs": [
-      "AI agents are programs that use a language model to plan steps, call tools and finish a task with little help. Building a demo of one has become fairly easy. A few prompts and a couple of connected tools can produce something that books a meeting or answers a support query in front of an audience. Turning that demo into a product people rely on is much harder. Real users type unclear requests, tools fail, data is incomplete, and a small mistake in an early step can spoil everything after it. This concept focuses on that gap. It proposes a staged path in which an agent is given a narrow task, tested against real cases, restricted by guardrails, watched after release and improved using its own failures. Risky actions, such as sending money or deleting records, wait for human approval. The main aim is to help students, developers and organisations judge whether an agent is ready for real use, and to show what work is still left when it isn’t."
+      "AI agents are programs that use a language model to plan steps, call tools and finish a task with little help. Building a demo of one has become fairly easy. A few prompts and a couple of connected tools can produce something that books a meeting or answers a support query in front of an audience. Turning that demo into a product people rely on is much harder. Real users type unclear requests, tools fail and data is often incomplete. A small mistake in an early step can also spoil everything that follows. This concept focuses on that gap. It proposes a staged path. The agent first gets a narrow task and is tested against real cases. Guardrails then limit what it can do. After release, the team watches how it behaves and uses its failures to improve it. Risky actions, such as sending money or deleting records, wait for a human to approve them. The main aim is to help students, developers and organisations judge whether an agent is ready for real use. And if it isn't, to show what work is left."
      ]
     },
     {
      "heading": "Introduction",
      "paragraphs": [
-      "AI agents have drawn a great deal of attention because they can act as well as answer. In a June 2025 press release, Gartner predicted that over 40% of agentic AI projects will be cancelled by the end of 2027, citing rising costs, unclear business value and inadequate risk controls. That forecast suggests that a promising demo does not guarantee a useful product. A demo only has to succeed once, on an example chosen by the person showing it. A product has to succeed again and again, on inputs nobody planned for. Consider a college that builds an agent to answer student queries about fees. In the demo it replies correctly to five prepared questions. After launch, a student asks about a late fee using half English and half a regional language, the fee database is slow to respond, and the agent guesses an amount. The student trusts it and misses the deadline. This is where the gap between a demo and a product shows itself. The proposed approach treats the demo as the starting point. It asks what the agent is allowed to do, how its answers will be checked, what happens when a tool fails, how much each task costs and who steps in when it is unsure. By answering these questions before release, the objective is to build agents that are dependable, safe to use and worth their running cost."
+      "AI agents have drawn a great deal of attention because they can act as well as answer. In a June 2025 press release, Gartner predicted that over 40% of agentic AI projects will be cancelled by the end of 2027. It cited rising costs, unclear business value and inadequate risk controls. That forecast suggests that a promising demo doesn't guarantee a useful product. A demo only has to succeed once, on an example chosen by the person showing it. A product has to succeed again and again, on inputs nobody planned for. Consider a college that builds an agent to answer student queries about fees. In the demo, it replies correctly to five prepared questions, and everyone is satisfied. After launch, a student asks about a late fee using half English and half a regional language. At that moment, the fee database is slow to respond. Instead of saying it can't check, the agent guesses an amount. The student trusts the answer and misses the deadline. This is where the gap between a demo and a product shows itself. The proposed approach treats the demo as the starting point. Before release, it asks a few practical questions. What is the agent allowed to do? How will its answers be checked? What happens when a tool fails or responds too slowly? How much does each task cost? Who steps in when the agent is unsure? In the college example, clear answers to these questions would change the outcome. The agent could tell the student that it can't confirm the fee right now and pass the query straight to the college accounts office. By settling such matters early, the aim is to build agents that are dependable, safe to use and worth what they cost to keep running."
      ]
     },
     {
@@ -367,7 +373,7 @@
     "idea": null,
     "flow": {
      "label": "",
-     "src": "images/ai-agents-diagram-mxyd7ch7.png",
+     "src": "images/ai-agents-diagram-mxyg4s7v.png",
      "alt": "AI Agents block diagram"
     },
     "caption": ""
@@ -376,83 +382,6 @@
     [
      "Contact",
      "amruthaubbapalli@gmail.com"
-    ],
-    [
-     "Department",
-     ""
-    ],
-    [
-     "Guide",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "project-mxydkuro",
-   "pages": 4,
-   "sample": false,
-   "department": "",
-   "title": "Cyber Shield",
-   "subtitle": "An AI-Powered Framework for Detecting and Responding to Cyber Threats",
-   "authors": "Shaik Karee munnisha",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/cyber-shield-main-mxydkuss.jpg",
-    "alt": "Cyber Shield main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Students, employees and families use email, messaging and online services every day, but many cannot easily recognise modern cyber threats. Attackers now use artificial intelligence to write convincing phishing messages, create fake voices and videos, and change malware to avoid detection. Cyber Shield is a proposed system that addresses this problem by combining users, AI-based analysis and human security review. Users submit a suspicious email, message or link through a website, and the system can also collect login activity with permission. AI models analyse this information, compare it with known attack patterns and look for unusual behaviour. Based on the findings, Cyber Shield assigns a risk level using three colours: green for low risk, yellow for medium risk and red for high risk. This simple display helps users understand which items need attention. Low-risk items are allowed, medium-risk items are sent to an analyst for review, and high-risk items are blocked. Each alert includes a short explanation in plain language, so users learn why something was flagged. Analyst decisions are used to improve the models over time. The main aim of Cyber Shield is to improve cyber awareness, support early detection of threats and help people respond quickly and safely."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Cybersecurity has become a major concern as banking, education, healthcare and government services move online. People now depend on digital platforms to pay fees, share documents, attend classes and communicate. This has given attackers more opportunities to steal money, passwords and personal information. According to information given by the Government in the Lok Sabha, CERT-In observed 29,44,248 cyber security incidents in India in 2025, compared with 20,41,360 in 2024. Artificial intelligence has made the problem more challenging. Attackers can generate fluent phishing messages without spelling mistakes, imitate the voice or face of a trusted person, and quickly modify harmful software. Traditional security tools depend mainly on fixed rules and known signatures, so new or changed attacks may go unnoticed. Security teams also receive many alerts, and checking each one manually takes time. Small institutions may lack trained staff. Consider a student who receives a well-written message about a placement offer, with a link asking for a registration fee. The student may not realise that it is fake, and the college may not know that others received it. A delayed response can result in financial loss and stolen accounts. This is where Cyber Shield comes into the picture. Cyber Shield is proposed as an AI-powered threat detection system that connects users, AI models and security analysts. Users submit suspicious content through a website. The models examine the text, links and activity, then estimate the level of risk. The result is shown using green, yellow and red indicators with an explanation. Administrators can view summary reports, identify repeated attacks, block harmful sources and warn others. The system does not replace strong passwords, multi-factor authentication, software updates or awareness training. Instead, it adds another layer of protection. Our objective is to support early detection, reduce response time and help users stay safe online."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "Cyber Shield follows a four-stage workflow: collect, analyse, score risk and respond. In the first stage, users submit suspicious emails, messages or links, and permitted login activity is gathered. The data is cleaned, and useful features such as sender details, web addresses and wording are extracted. In the second stage, a classifier checks for similarity to known attacks, while an anomaly detection model looks for unusual behaviour. A language model examines the message for urgency, impersonation and requests for sensitive information. In the third stage, these findings are combined into a risk score, which places each item in the low, medium or high category. In the final stage, safe items are allowed, doubtful items are reviewed by an analyst, and dangerous items are blocked. Each decision is explained to the user. Analyst feedback is stored and used to retrain the models, helping the system adapt to changing threats over time."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "Cyber Shield is presented as a proposed design and has not yet been experimentally tested. No accuracy is claimed. Validation will begin by building a small prototype that accepts messages and links, analyses them and displays a risk level. The detection models will be trained and tested using publicly available phishing and intrusion datasets. Training and testing records will be kept separate to give a fair assessment. Performance will be measured through accuracy, precision, recall, F1-score, false-positive rate and response time. The results will be compared with a simple rule-based filter to measure any real improvement. Further testing will use new and reworded phishing messages that the models have never seen. Feedback from students and security professionals will help assess whether explanations are clear and useful. The study will also examine practical challenges, including false alarms, adversarial inputs, data poisoning, privacy protection and performance on messages written in mixed languages."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "Cyber Shield uses a web-based architecture. A React.js and TypeScript frontend lets users submit suspicious content and view alerts. A Python backend processes requests and connects the components. Machine learning classifiers identify known attack patterns, anomaly detection models recognise unusual behaviour and language models analyse message text. A database stores submissions, risk scores and analyst feedback. A dashboard presents colour-coded results and summary reports. Access controls and encryption will protect stored information, and only necessary data will be collected. The modular design allows each model to be tested, replaced or improved without rebuilding the complete system, making future expansion easier."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Cyber fraud and data theft can cause loss of money, privacy and trust, especially for inexperienced users. Cyber Shield aims to help students, families and small institutions check suspicious content before acting on it. Early and clear warnings may reduce financial losses, account theft and the cost of recovering damaged systems. Instead of manually examining every alert, analysts can concentrate on medium-risk and high-risk cases. This can save time and make better use of limited security resources. Institutions could also use summary reports to identify repeated scams and warn people quickly. Socially, Cyber Shield encourages users to verify messages, understand warning signs and report threats so that others remain protected. Clear explanations can gradually improve digital awareness and confidence. User privacy must always be carefully respected, and automated decisions should remain open to human review. Overall, Cyber Shield aims to make online protection accessible and build a safer digital community."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/cyber-shield-diagram-mxydkuu1.png",
-     "alt": "Cyber Shield block diagram"
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "Shaikkareemunnisha22@gmail.com"
     ],
     [
      "Department",
