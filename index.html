@@ -143,31 +143,31 @@ function flow(item,out){
 // Every project fills exactly the pages it is given (data-pages: 2 or 4), so each one opens on a left page
 // and ends at the end of a spread. The text grows or shrinks a little to fit; a short project gets a notes page.
 let K=1;
-// Every project uses the SAME text size: the size the longest project needs to fit its pages.
-// That keeps the font consistent across the magazine. A project shorter than its pages gets a notes page.
-function needK(item){const T=+item.dataset.pages||2,drop=o=>o.forEach(p=>p.remove());let k=1,o=[];K=1;flow(item,o);
-  while(o.length>T&&k>.73){drop(o);o=[];k-=.03;K=k;flow(item,o)}drop(o);K=1;return k}
-function fit(item,out,KU){const T=+item.dataset.pages||2,drop=o=>o.forEach(p=>p.remove());let k=KU,o=[];K=k;flow(item,o);
-  while(o.length>T&&k>.73){drop(o);o=[];k-=.03;K=k;flow(item,o)}
-  FIT[item.id]={pages:o.length,target:T,scale:Math.round(k*100),need:Math.round((NEED[item.id]||1)*100)};K=1;if(o.length>T)console.warn(item.id+' is longer than '+T+' pages: shorten its text');
-  while(o.length<T){const n=newPage('project',item);n.innerHTML='<h2>Notes</h2><div class="notes"></div>';book.append(n);o.push(n)}
+// Fixed text size and line spacing for every project: text never shrinks or grows to fit.
+// A project longer than its pages runs onto extra pages (always a whole spread), and the editor shows how much to cut.
+function fit(item,out){const T=+item.dataset.pages||2;let o=[];K=1;flow(item,o);
+  const extra=o.slice(T).reduce((n,p)=>n+(p.querySelector('.flow')?.textContent||'').trim().split(/\s+/).filter(Boolean).length,0);
+  FIT[item.id]={pages:o.length,target:T,scale:100,need:100,overWords:o.length>T?extra:0};if(o.length>T)console.warn(item.id+' is longer than '+T+' pages: shorten it by about '+extra+' words');
+  const want=Math.max(T,o.length+o.length%2);
+  while(o.length<want){const n=newPage('project',item);n.innerHTML='<h2>Notes</h2><div class="notes"></div>';book.append(n);o.push(n)}
   out.push(...o)}
-let NEED={};
+let NEED={},OVER=[];
 function build(m){
   const keep=owner[page-1],off=page-1-owner.indexOf(keep);mode=m;body.classList.toggle('phone',m==='phone');body.classList.toggle('single',m!=='two');busy=false;run++;sizes();
-  leaves.forEach(l=>l.remove());pages=[];owner=[];
-  NEED={};items.filter(it=>it.matches('.project')).forEach(it=>NEED[it.id]=needK(it));const KU=Math.min(1,...Object.values(NEED));
-  items.forEach((it,i)=>{const out=[];if(it.matches('.project'))fit(it,out,KU);else{const p=newPage(it.className+' '+it.id,it);p.append(...it.cloneNode(true).childNodes);book.append(p);out.push(p)}
+  leaves.forEach(l=>l.remove());pages=[];owner=[];OVER=[];
+  const bottom=p=>{const R=p.getBoundingClientRect(),q=R.height/p.offsetHeight||1;return Math.max(...[...p.children].filter(c=>!c.matches('.run,.foot')).map(c=>(c.getBoundingClientRect().bottom-R.top)/q))};
+  items.forEach((it,i)=>{const out=[];if(it.matches('.project'))fit(it,out);else{const p=newPage(it.className+' '+it.id,it);p.append(...it.cloneNode(true).childNodes);book.append(p);out.push(p);
+      // Fixed text size on every page: a long contents list continues on the next page; any other page that is too long is reported
+      if(!('plain' in p.dataset)&&bottom(p)>p.offsetHeight-62){const ol=p.querySelector('ol.toc');
+        if(ol&&ol.children.length>2){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>In this issue, continued</h2><ol class="toc"></ol>';book.append(q);
+          const ol2=q.querySelector('ol');while(bottom(p)>p.offsetHeight-62&&ol.children.length>2)ol2.prepend(ol.lastElementChild);out.push(q)}
+        else OVER.push((p.querySelector('h2')?.textContent||it.id).trim())}}
     if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('');n.dataset.real='';n.innerHTML='<h2>Notes</h2><div class="notes"></div>';pages.push(n);owner.push(i-1)}
     out.forEach(p=>{pages.push(p);owner.push(i)})});
   const N=pages.length,first=id=>owner.indexOf(items.findIndex(x=>x.id===id))+1;
   pages.forEach((p,i)=>{
     p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
     if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>${Magazine.esc(ISSUE.name||'').toUpperCase().replace(/O/,'<i>O</i>')}</b><img class="logo" src="logo.png" alt=""></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>${Magazine.esc(ISSUE.date||'')}${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
-  // Pages with fixed content (leaders, welcome, contents, submit) shrink their text slightly if a narrow page makes them too long
-  for(const p of pages){if(p.matches('.project')||'plain' in p.dataset||p.querySelector('.notes'))continue;const k=[...p.children].filter(c=>!c.matches('.run,.foot')),room=()=>{const R=p.getBoundingClientRect(),q=R.height/p.offsetHeight||1;return p.offsetHeight-62-Math.max(...k.map(c=>(c.getBoundingClientRect().bottom-R.top)/q))};
-    for(let f=1,n=0;room()<0&&n<12;n++){f-=.03;k.forEach(c=>c.style.zoom=f)}}
-  if(PREVIEW)parent.postMessage({type:'magazine:report',fit:FIT,pages:N},location.origin);
   leaves=[];for(let i=0;i<N;i+=m==='two'?2:1){const d=el('div','leaf');d.append(pages[i],m==='two'?pages[i+1]:el('section','pg'));book.append(d);leaves.push(d)}
   page=keep===undefined?1:Math.max(1,Math.min(owner.lastIndexOf(keep)+1,owner.indexOf(keep)+1+off));
   shift=place();book.style.transform=`translateX(${shift}px)`;leaves.forEach((l,i)=>bend(l,i,i<turned()?180:0));rest()}

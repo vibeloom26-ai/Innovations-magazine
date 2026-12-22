@@ -150,7 +150,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.da
 $('pvbtn').onclick=()=>document.body.classList.add('show-pv');$('pvclose').onclick=()=>document.body.classList.remove('show-pv');
 
 // ---------- Side list ----------
-function projState(P){const f=fit[P.id];if(P.sample)return 's';if(!f)return '';return f.pages>f.target||(f.need<94&&f.need<=f.scale)||imgCount(P)>MAX_IMAGES?'w':''}
+function projState(P){const f=fit[P.id];if(P.sample)return 's';if(!f)return '';return f.pages>f.target||imgCount(P)>MAX_IMAGES?'w':''}
 function side(){
   const it=(k,t,d='')=>`<a href="#" data-k="${esc(k)}"${sel===k?' aria-current="true"':''}>${d?`<span class="dot ${d}"></span>`:'<span class="dot"></span>'}${esc(t)}</a>`;
   $('side').innerHTML=`<h2>Issue</h2>${it('issue','Issue details and cover')}
@@ -215,11 +215,11 @@ function draw(){if(!C)return;C.issue.layout=Object.assign({bodyAlign:'justify',t
   if(sel==='issue'){part(`<h2>Issue details and cover</h2><p class="hint">These appear on the cover, the top of every page and the back cover.</p>`);
     text('Magazine name',[...I,'name']);text('Issue date',[...I,'date'],{help:'shown at the bottom of every page'});text('Tagline',[...I,'tagline']);text('Motto (back cover)',[...I,'motto']);
     text('University name',[...I,'university']);text('Second line',[...I,'universityLine']);text('Website',[...I,'website']);
-    part('<fieldset id="fsL"><legend>Layout for the whole magazine</legend><p class="hint" style="margin-top:0">Every project uses the same text size, so the font stays consistent. If a project is too long for its pages, all projects get slightly smaller text; the project that causes it is shown in orange.</p></fieldset>');const keep=F;F=$('fsL');
+    part('<fieldset id="fsL"><legend>Layout for the whole magazine</legend><p class="hint" style="margin-top:0">Every page of the book uses this same text size and line spacing; text never shrinks to fit. A project that is too long runs onto extra pages and is shown in orange in the list.</p></fieldset>');const keep=F;F=$('fsL');
     choose('Body text alignment',[...I,'layout','bodyAlign'],[['justify','Justified (research paper style)'],['left','Left-aligned']]);
     choose('Title block alignment',[...I,'layout','titleAlign'],[['center','Centred'],['left','Left-aligned']]);
     choose('Picture alignment',[...I,'layout','imageAlign'],[['center','Centred'],['left','Left-aligned']]);
-    choose('Text size',[...I,'layout','textSize'],[[12.5,'Small (12.5)'],[13,'Medium-small (13)'],[13.5,'Standard (13.5)'],[14,'Large (14)'],[14.5,'Larger (14.5)']]);F=keep;
+    choose('Text size',[...I,'layout','textSize'],[[12,'Compact (12): all current projects fit 4 pages'],[12.5,'Small (12.5)'],[13,'Medium-small (13)'],[13.5,'Standard (13.5)'],[14,'Large (14)'],[14.5,'Larger (14.5)']]);F=keep;
     coverField();logoField();return}
   if(sel.startsWith('l:')){const i=C.leaders.findIndex(L=>L.id===sel.slice(2)),P=['leaders',i];if(i<0){sel='issue';return draw()}
     part(`<h2>${esc(C.leaders[i].label)}</h2><p class="hint">A thank-you page. Keep the three paragraphs short: about 100 words in all.</p>`);
@@ -270,11 +270,8 @@ function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.page
   const total=p.sections.reduce((n,s)=>n+words((s.paragraphs||[]).join(' ')),0),max=Object.values(lim).reduce((a,b)=>a+b);
   part(`<p class="hint">Total: <b>${total}</b> of about ${max} words.</p>`)}
 function fitNote(el){if(!el)return;const f=fit[el.dataset.fit],p=C.projects.find(x=>x.id===el.dataset.fit);if(!f){el.className='fit';el.textContent='Checking how it fits…';return}
-  const all=Object.values(fit).map(x=>x.need||100),low=Math.min(...all),culprit=Object.entries(fit).find(([,x])=>(x.need||100)===low)?.[0],cname=C.projects.find(x=>x.id===culprit)?.title;
-  if(f.pages>f.target){el.className='fit bad';el.textContent=`Too long: it needs more than ${f.target} pages even with the smallest text. Shorten the text.`}
-  else if(f.need<f.scale+1&&f.need<94){el.className='fit mid';el.textContent=`This project is the longest: every project's text is at ${f.scale}% size because of it. Cutting about ${Math.round((100-f.need)*1.6*(f.target===4?10:5))} words would bring the whole magazine back to full size.`}
-  else if(f.scale<94){el.className='fit ok';el.textContent=`Fits ${f.target} pages. Text is at ${f.scale}%, the same as every project, because "${cname}" is longer.`}
-  else{el.className='fit ok';el.textContent=`Fits exactly ${f.target} pages at full text size.`}
+  if(f.pages>f.target){el.className='fit bad';el.textContent=`Too long for ${f.target} pages: it runs onto ${f.pages-f.target} extra page${f.pages-f.target>1?'s':''}. Cut about ${Math.ceil(f.overWords/10)*10} words to bring it back to ${f.target}.`}
+  else{el.className='fit ok';el.textContent=`Fits within ${f.target} pages at the magazine's fixed text size.`}
   if(p&&imgCount(p)>MAX_IMAGES){el.textContent+=` It has ${imgCount(p)} pictures; the format allows ${MAX_IMAGES}.`;if(el.className==='fit ok')el.className='fit mid'}}
 
 // ---------- Importing a Word document (.docx) ----------
