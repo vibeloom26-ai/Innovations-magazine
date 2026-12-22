@@ -9,6 +9,7 @@
 :root{color-scheme:light;--text:13.5px;--line:1.415;--title:40px;--intro:18px;--head:15.5px;
 --orange:#de6618;--deep:#b04605;--ink:#272725;--paper:#fcf8f7;--mist:#f1e7e4;--rule:#cfc4c0;--cover:url("cover.jpg")}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html.editing [data-k]{cursor:text;border-radius:2px}html.editing [data-k]:hover{outline:1.5px dashed rgba(222,102,24,.7);outline-offset:2px}html.editing [data-k]:focus{outline:2px solid #de6618;outline-offset:2px;background:rgba(255,244,234,.9)}
 button,nav,#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 html,body{height:100%}
 body{margin:0;height:100dvh;background:linear-gradient(160deg,#e6e5e2,#cfcecb) #d9d8d5;color:var(--ink);font:16px/1.5 Commissioner,"Open Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -115,6 +116,8 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
+let EDIT=false;
+function editable(){document.documentElement.classList.toggle('editing',EDIT);book.querySelectorAll('[data-k]').forEach(e=>{if(EDIT){e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true';e.spellcheck=true}else e.removeAttribute('contenteditable')})}
 let items=[],ISSUE={};const src=$('source'),PREVIEW=window.parent!==window&&/[?&]preview/.test(location.search),FIT={};
 // Pictures cut from the cover: data-crop="x y width height"
 function crops(){for(const p of items)p.querySelectorAll('[data-crop]').forEach(e=>{const [x,y,w,h]=e.dataset.crop.split(' ').map(Number);e.style.aspectRatio=w+'/'+h;e.style.backgroundSize=108600/w+'% auto';e.style.backgroundPosition=(w<1086?x/(1086-w)*100:0)+'% '+y/(1448-h)*100+'%';if(e.ariaLabel)e.setAttribute('role','img')});}
@@ -133,7 +136,7 @@ function flow(item,out){
   while(q.length){const n=q.shift();box.append(n);if(!over())continue;
     if(n.matches('p')){const w=n.textContent.split(' ');let lo=0,hi=w.length;
       while(lo<hi){const m=(lo+hi+1)>>1;n.textContent=w.slice(0,m).join(' ');over()?hi=m-1:lo=m}
-      if(lo>7&&w.length-lo>5){n.textContent=w.slice(0,lo).join(' ');const r=el('p');r.textContent=w.slice(lo).join(' ');q.unshift(r)}
+      if(lo>7&&w.length-lo>5){n.textContent=w.slice(0,lo).join(' ');const r=el('p');if(n.dataset.k)r.dataset.k=n.dataset.k;r.textContent=w.slice(lo).join(' ');q.unshift(r)}
       else{n.textContent=w.join(' ');n.remove();q.unshift(n)}
     }else{n.remove();q.unshift(n)}
     turn()}
@@ -144,32 +147,38 @@ function flow(item,out){
 // and ends at the end of a spread. The text grows or shrinks a little to fit; a short project gets a notes page.
 let K=1;
 // Fixed text size and line spacing for every project: text never shrinks or grows to fit.
-// A project longer than its pages runs onto extra pages (always a whole spread), and the editor shows how much to cut.
+// A project uses only the pages its text needs; one that is too long runs onto extra pages, and the editor shows how much to cut.
 function fit(item,out){const T=+item.dataset.pages||2;let o=[];K=1;flow(item,o);
+  // A last page that is less than 60% full looks unfinished. If the project has pictures, try them on the last page:
+  // the text then fills the earlier pages, and the pictures fill the end. Kept only if it is no longer and fills better.
+  const F=[...item.querySelectorAll(':scope>[data-top]')],n=o.length;
+  if(F.length&&n>1&&full(o[n-1])<.6&&F.some(f=>+f.dataset.top<n)){const old=F.map(f=>f.dataset.top);F.forEach(f=>f.dataset.top=n);const o2=[];flow(item,o2);F.forEach((f,i)=>f.dataset.top=old[i]);
+    if(o2.length<=n&&full(o2.at(-1))>full(o[n-1])&&!o2.some(p=>bottom(p)>p.offsetHeight-62)){o.forEach(p=>p.remove());o=o2}else o2.forEach(p=>p.remove())}
   const extra=o.slice(T).reduce((n,p)=>n+(p.querySelector('.flow')?.textContent||'').trim().split(/\s+/).filter(Boolean).length,0);
   FIT[item.id]={pages:o.length,target:T,scale:100,need:100,overWords:o.length>T?extra:0};if(o.length>T)console.warn(item.id+' is longer than '+T+' pages: shorten it by about '+extra+' words');
-  const want=Math.max(T,o.length+o.length%2);
-  while(o.length<want){const n=newPage('project',item);n.innerHTML='<h2>Notes</h2><div class="notes"></div>';book.append(n);o.push(n)}
   out.push(...o)}
 let NEED={},OVER=[];
+function bottom(p){const R=p.getBoundingClientRect(),q=R.height/p.offsetHeight||1;return Math.max(0,...[...p.children].filter(c=>!c.matches('.run,.foot')).map(c=>(c.getBoundingClientRect().bottom-R.top)/q))}
+const full=p=>bottom(p)/(p.offsetHeight-62);
 function build(m){
   const keep=owner[page-1],off=page-1-owner.indexOf(keep);mode=m;body.classList.toggle('phone',m==='phone');body.classList.toggle('single',m!=='two');busy=false;run++;sizes();
   leaves.forEach(l=>l.remove());pages=[];owner=[];OVER=[];
-  const bottom=p=>{const R=p.getBoundingClientRect(),q=R.height/p.offsetHeight||1;return Math.max(...[...p.children].filter(c=>!c.matches('.run,.foot')).map(c=>(c.getBoundingClientRect().bottom-R.top)/q))};
   items.forEach((it,i)=>{const out=[];if(it.matches('.project'))fit(it,out);else{const p=newPage(it.className+' '+it.id,it);p.append(...it.cloneNode(true).childNodes);book.append(p);out.push(p);
       // Fixed text size on every page: a long contents list continues on the next page; any other page that is too long is reported
       if(!('plain' in p.dataset)&&bottom(p)>p.offsetHeight-62){const ol=p.querySelector('ol.toc');
         if(ol&&ol.children.length>2){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>In this issue, continued</h2><ol class="toc"></ol>';book.append(q);
           const ol2=q.querySelector('ol');while(bottom(p)>p.offsetHeight-62&&ol.children.length>2)ol2.prepend(ol.lastElementChild);out.push(q)}
         else OVER.push((p.querySelector('h2')?.textContent||it.id).trim())}}
-    if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('');n.dataset.real='';n.innerHTML='<h2>Notes</h2><div class="notes"></div>';pages.push(n);owner.push(i-1)}
+    // The back cover must be the back of the last sheet: if needed, an empty inside back cover goes before it (no text, header or footer)
+    if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.push(n);owner.push(i-1)}
     out.forEach(p=>{pages.push(p);owner.push(i)})});
   const N=pages.length,first=id=>owner.indexOf(items.findIndex(x=>x.id===id))+1;
   pages.forEach((p,i)=>{
     p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
     if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>${Magazine.esc(ISSUE.name||'').toUpperCase().replace(/O/,'<i>O</i>')}</b><img class="logo" src="logo.png" alt=""></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>${Magazine.esc(ISSUE.date||'')}${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
+  if(PREVIEW)editable();
   if(PREVIEW)parent.postMessage({type:'magazine:report',fit:FIT,pages:N,over:OVER},location.origin);
-  leaves=[];for(let i=0;i<N;i+=m==='two'?2:1){const d=el('div','leaf');d.append(pages[i],m==='two'?pages[i+1]:el('section','pg'));book.append(d);leaves.push(d)}
+  leaves=[];for(let i=0;i<N;i+=m==='two'?2:1){const d=el('div','leaf');d.append(pages[i],(m==='two'&&pages[i+1])||el('section','pg'));book.append(d);leaves.push(d)}
   page=keep===undefined?1:Math.max(1,Math.min(owner.lastIndexOf(keep)+1,owner.indexOf(keep)+1+off));
   shift=place();book.style.transform=`translateX(${shift}px)`;leaves.forEach((l,i)=>bend(l,i,i<turned()?180:0));rest()}
 const turned=()=>mode==='two'?Math.floor(page/2):page-1;
@@ -218,7 +227,8 @@ function layout(force){if(!items.length)return;const R=rotated(),w=R?innerHeight
   $('rot').hidden=!(R||(small&&!land)||(matchMedia('(pointer:coarse)').matches&&!land));
   // The page size never changes (600 x 800, like a printed magazine): every device shows the same lines and page breaks.
   // Only the scale changes, so the book fills as much of the screen as it can.
-  const m=want||(land?'two':'one');if(force||m!==mode)build(m);else if(!busy){shift=place();book.style.transform=`translateX(${shift}px)`}}
+  // The editor's preview always shows the open book, exactly as readers see it on a laptop
+  const m=want||(PREVIEW||land?'two':'one');if(force||m!==mode)build(m);else if(!busy){shift=place();book.style.transform=`translateX(${shift}px)`}}
 $('next').onclick=e=>{if(e.detail<2)step(1)};$('prev').onclick=e=>{if(e.detail<2)step(-1)};
 $('view').onclick=()=>{want=mode==='two'?'one':'two';layout()};
 $('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{$('full').hidden=true})};
@@ -247,14 +257,14 @@ const lift=e=>{const P=pts.get(e.pointerId);pts.delete(e.pointerId);
   if(pinch){if(pts.size<2){pinch=null;zoomTo(z);swiped=true;drag=null}return}
   if(P&&drag&&z===1&&e.pointerType!=='mouse'&&Math.abs(P.x-sx)>45){swiped=true;step(P.x<sx?1:-1)}drag=null};
 stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);
-stage.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)e.preventDefault();if(swiped){swiped=false;return}
+stage.addEventListener('click',e=>{if(EDIT&&e.target.closest('[data-k]'))return;const a=e.target.closest('[data-go]');if(a)e.preventDefault();if(swiped){swiped=false;return}
   if(a)return go(+a.dataset.go);
   const zb=e.target.closest('.zoom');if(zb){const i=zb.querySelector('img'),b=$('big').querySelector('img');b.src=i.src;b.alt=i.alt;b.style.setProperty('--r',i.naturalWidth/i.naturalHeight);return $('big').showModal()}
   // One tap turns one page: right half goes forward, left half goes back.
   // While zoomed in, a tap does not turn the page, so you can read and move around freely.
   if(busy||e.detail>1||z>1)return;
   step(page===1?1:page===pages.length?-1:pos(e).x>0?1:-1)});
-addEventListener('keydown',e=>{if($('big').open)return;if(e.key==='Escape'&&z>1)return zoomTo(1);if(e.repeat)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+addEventListener('keydown',e=>{if($('big').open||document.activeElement?.isContentEditable)return;if(e.key==='Escape'&&z>1)return zoomTo(1);if(e.repeat)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 screen.orientation?.addEventListener?.('change',()=>layout());
 let raf;addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>layout())});
 // Load the content, draw the pages, and pour the text again once the magazine's own fonts have arrived
@@ -268,7 +278,16 @@ function boot(C){return Promise.all([setContent(C),fontsReady]).then(()=>layout(
 const jump=ref=>{const i=items.findIndex(x=>x.id===ref);if(i>=0)go(owner.indexOf(i)+1)};
 if(PREVIEW){addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;const d=e.data||{};
     if(d.type==='magazine:content'){boot(d.content).then(()=>{if(d.ref)jump(d.ref)})}
-    if(d.type==='magazine:go')jump(d.ref)});
+    if(d.type==='magazine:go')jump(d.ref);
+    if(d.type==='magazine:editmode'){EDIT=!!d.on;editable()}});
+  // Click any text on the page and type, like a word processor. Enter starts a new paragraph; titles end with Enter.
+  // When you click away, the change goes to the editor, which saves it in its history and lays the book out again.
+  let was='';const all=k=>[...book.querySelectorAll('[data-k]')].filter(e=>e.dataset.k===k);
+  const textOf=k=>all(k).map(e=>e.innerText.replace(/\u00ad/g,'')).join(' ').replace(/ *\n */g,'\n').trim();
+  book.addEventListener('focusin',e=>{const t=e.target.closest('[data-k]');if(t)was=textOf(t.dataset.k)});
+  book.addEventListener('focusout',e=>{const t=e.target.closest('[data-k]');if(!t)return;const now=textOf(t.dataset.k);if(now!==was)parent.postMessage({type:'magazine:edit',k:t.dataset.k,text:now},location.origin)});
+  book.addEventListener('keydown',e=>{const t=e.target.closest('[data-k]');if(!t)return;e.stopPropagation();if(e.key==='Escape'||(e.key==='Enter'&&!/paragraphs\.\d+$/.test(t.dataset.k))){e.preventDefault();t.blur()}});
+  book.addEventListener('pointerdown',e=>{if(EDIT&&e.target.closest('[data-k]'))e.stopPropagation()});
   parent.postMessage({type:'magazine:ready'},location.origin)}
 else{const inline=document.getElementById('content-inline');
   (inline?Promise.resolve(JSON.parse(inline.textContent)):fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}))

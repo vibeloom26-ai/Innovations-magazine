@@ -47,6 +47,9 @@ textarea{resize:vertical;min-height:90px;line-height:1.5}
 .fit.ok{background:#e8f2e8;color:#1f5a22}.fit.bad{background:#fbe5e2;color:#7d1f15}.fit.mid{background:#fdf0e3;color:#7a3a0e}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 #pv{display:flex;flex-direction:column;border-left:1px solid var(--line);min-height:0;background:#d9d8d5}
+#pv .ph .editon{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font-weight:600;cursor:pointer}
+.prow{position:relative}.prow .grip{cursor:grab;color:#a89c96;padding:0 4px;font-size:15px;user-select:none}.prow.drop-before{box-shadow:0 -3px 0 #de6618}.prow.drop-after{box-shadow:0 3px 0 #de6618}.prow.dragging{opacity:.4}
+.prow .mv{border:0;background:none;color:#7a6e69;cursor:pointer;padding:2px 3px;font-size:12px}.prow .mv:disabled{opacity:.25;cursor:default}
 #pv .ph{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--line);font-size:13.5px}
 #pv iframe{flex:1;border:0;width:100%;min-height:0}
 dialog{border:0;border-radius:10px;padding:22px;max-width:560px;width:calc(100% - 24px);box-shadow:0 20px 60px rgb(0 0 0/.3)}
@@ -74,7 +77,7 @@ dialog h2{margin:0 0 8px;font-size:21px}dialog ol{padding-left:20px}dialog li{ma
 <main>
   <nav class="side" id="side" aria-label="Magazine parts"></nav>
   <section id="form" aria-live="off"></section>
-  <section id="pv" aria-label="Live preview"><div class="ph"><b>Live preview</b><span id="pvinfo" style="flex:1;color:#6b605b"></span><button id="pvclose" class="small dark">Close preview</button></div><iframe id="frame" title="Magazine preview" src="index.html?preview"></iframe></section>
+  <section id="pv" aria-label="Live preview"><div class="ph"><b>Live preview</b><span id="pvinfo" style="color:#6b605b"></span><label class="editon" style="white-space:nowrap;flex:none"><input type="checkbox" id="editon" checked> Edit on the page</label><span id="edithint" style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#6b605b;font-size:13px">Click any text in the book and type.</span><button id="pvclose" class="small dark">Close preview</button></div><iframe id="frame" title="Magazine preview" src="index.html?preview"></iframe></section>
 </main>
 
 <dialog id="pub">
@@ -152,10 +155,26 @@ addEventListener('beforeunload',e=>{if(isUnsaved()){e.preventDefault();e.returnV
 
 // ---------- Live preview ----------
 let sendT;
-function send(){clearTimeout(sendT);sendT=setTimeout(()=>{if(frameReady&&C)$('frame').contentWindow.postMessage({type:'magazine:content',content:C,ref:refOf(sel)},location.origin)},500)}
+let stay=false;
+function send(){clearTimeout(sendT);const ref=stay?'':refOf(sel),wait=stay?0:500;stay=false;sendT=setTimeout(()=>{if(frameReady&&C)$('frame').contentWindow.postMessage({type:'magazine:content',content:C,ref},location.origin)},wait)}
+// Editing on the page: the book tells us which text changed (its place in the content) and the new text
+const editMode=()=>$('frame').contentWindow?.postMessage({type:'magazine:editmode',on:$('editon').checked},location.origin);
+$('editon').onchange=()=>{editMode();$('edithint').textContent=$('editon').checked?'Click any text in the book and type.':'Click the pages to turn them.'};
+function pageEdit(k,text){
+  const path=k.split('.');if(!/^(projects|leaders|welcome|submit)$/.test(path[0]))return;
+  let o=C;for(const p of path.slice(0,-1)){if(o==null||typeof o!=='object'||!(p in o))return;o=o[p]}
+  const last=path.at(-1);
+  if(Array.isArray(o)&&/^\d+$/.test(last)&&path.at(-2)==='paragraphs'){
+    // Enter in a paragraph makes a new paragraph; deleting all of its text removes it
+    const parts=text.split(/\n+/).map(t=>t.replace(/\s+/g,' ').trim()).filter(Boolean);o.splice(+last,1,...parts)}
+  else if(o&&typeof o==='object'&&typeof o[last]==='string')o[last]=text.replace(/\s+/g,' ').trim();
+  else return;
+  const m=k.match(/^projects\.(\d+)/);if(m&&C.projects[+m[1]])sel='p:'+C.projects[+m[1]].id;else if(/^leaders\.(\d+)/.test(k))sel='l:'+C.leaders[+k.split('.')[1]].id;else sel=path[0];
+  stay=true;changed(true)}
 const refOf=s=>s.startsWith('p:')?s.slice(2):s.startsWith('l:')?s.slice(2):({welcome:'welcome',contents:'contents',submit:'submit'})[s]||'';
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};
-  if(d.type==='magazine:ready'){frameReady=true;send()}
+  if(d.type==='magazine:ready'){frameReady=true;editMode();send()}
+  if(d.type==='magazine:edit')pageEdit(d.k,String(d.text||''));
   if(d.type==='magazine:report'){fit=d.fit||{};$('pvinfo').textContent=d.pages+' pages';side();const f=document.querySelector('[data-fit]');if(f)fitNote(f)}});
 $('pvbtn').onclick=()=>{document.body.classList.add('show-pv');send()};$('pvclose').onclick=()=>document.body.classList.remove('show-pv');addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('show-pv')});
 
@@ -165,13 +184,22 @@ function side(){
   const it=(k,t,d='')=>`<a href="#" data-k="${esc(k)}"${sel===k?' aria-current="true"':''}>${d?`<span class="dot ${d}"></span>`:'<span class="dot"></span>'}${esc(t)}</a>`;
   $('side').innerHTML=`<h2>Issue</h2>${it('issue','Issue details and cover')}
   <h2>Opening pages</h2>${C.leaders.map(L=>it('l:'+L.id,L.label||L.name)).join('')}${it('welcome','Welcome page')}${it('contents','Contents page')}
-  <h2>Projects</h2>${C.projects.map(P=>`<div class="prow">${it('p:'+P.id,P.title||'Untitled project',projState(P))}<button type="button" class="pdel" data-del="${esc(P.id)}" title="Delete this project" aria-label="Delete ${esc(P.title||'project')}">Delete</button></div>`).join('')}<button class="add small" id="addp">+ Add a project</button><button class="add small dark" id="impw">Upload a Word document</button><input type="file" id="wordfile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+  <h2>Projects</h2>${C.projects.map((P,i)=>`<div class="prow" draggable="true" data-i="${i}"><span class="grip" title="Drag to change the order" aria-hidden="true">⠇</span>${it('p:'+P.id,P.title||'Untitled project',projState(P))}<button type="button" class="mv" data-mv="${i}:-1" title="Move up" aria-label="Move ${esc(P.title||'project')} up"${i?'':' disabled'}>▲</button><button type="button" class="mv" data-mv="${i}:1" title="Move down" aria-label="Move ${esc(P.title||'project')} down"${i<C.projects.length-1?'':' disabled'}>▼</button><button type="button" class="pdel" data-del="${esc(P.id)}" title="Delete this project" aria-label="Delete ${esc(P.title||'project')}">Delete</button></div>`).join('')}<button class="add small" id="addp">+ Add a project</button><button class="add small dark" id="impw">Upload a Word document</button><input type="file" id="wordfile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
   <h2>Closing pages</h2>${it('submit','Send us your project')}${it('back','Back cover')}
   <p style="font-size:12px;color:#7a6e69;margin:14px 8px">Green: fits. Orange: needs attention. Grey: sample text.</p>`;
   $('side').querySelectorAll('[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();sel=a.dataset.k;draw();document.body.classList.remove('show-pv');$('frame').contentWindow?.postMessage({type:'magazine:go',ref:refOf(sel)},location.origin)});
   $('side').querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();
     if(!b.classList.contains('sure')){$('side').querySelectorAll('.pdel.sure').forEach(x=>{x.classList.remove('sure');x.textContent='Delete'});b.classList.add('sure');b.textContent='Sure?';return}
     const i=C.projects.findIndex(P=>P.id===b.dataset.del);if(i<0)return;const t=C.projects[i].title;C.projects.splice(i,1);if(sel==='p:'+b.dataset.del)sel='contents';note=`Deleted "${t}". Click Undo to bring it back, or Publish to make it final.`;changed(true)});
+  // Change the order of the projects: drag a row, or use the arrows. The contents page and page numbers follow.
+  const moveTo=(from,to)=>{if(to<0||to>=C.projects.length||from===to)return;const P=C.projects.splice(from,1)[0];C.projects.splice(to,0,P);note=`Moved "${P.title}" to position ${to+1}.`;changed(true)};
+  $('side').querySelectorAll('[data-mv]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [i,d]=b.dataset.mv.split(':').map(Number);moveTo(i,i+d)});
+  let from=null;$('side').querySelectorAll('.prow').forEach(row=>{
+    row.ondragstart=e=>{from=+row.dataset.i;row.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(from))};
+    row.ondragend=()=>{row.classList.remove('dragging');$('side').querySelectorAll('.prow').forEach(x=>x.classList.remove('drop-before','drop-after'))};
+    row.ondragover=e=>{if(from===null)return;e.preventDefault();const R=row.getBoundingClientRect(),after=e.clientY>R.top+R.height/2;row.classList.toggle('drop-after',after);row.classList.toggle('drop-before',!after)};
+    row.ondragleave=()=>row.classList.remove('drop-before','drop-after');
+    row.ondrop=e=>{e.preventDefault();if(from===null)return;const R=row.getBoundingClientRect(),after=e.clientY>R.top+R.height/2;let to=+row.dataset.i+(after?1:0);if(from<to)to--;const f=from;from=null;moveTo(f,to)}});
   $('impw').onclick=()=>{wordTarget=null;$('wordfile').value='';$('wordfile').click()};
   $('wordfile').onchange=e=>{const f=e.target.files[0];if(f)importWord(f,wordTarget)};
   $('addp').onclick=()=>{const id='project-'+Date.now().toString(36);C.projects.push(blank(id));sel='p:'+id;changed(true)};
