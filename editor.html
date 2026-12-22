@@ -60,6 +60,7 @@ dialog h2{margin:0 0 8px;font-size:21px}dialog ol{padding-left:20px}dialog li{ma
 @media (max-width:1100px){main{grid-template-columns:200px minmax(0,1fr)}#pv{display:none}body.show-pv #pv{display:flex;position:fixed;inset:0;z-index:5}body.show-pv #pvclose{display:inline-flex}#pvbtn{display:inline-flex}}
 @media (min-width:1101px){body.show-pv #pv{position:fixed;inset:0;z-index:5;display:flex}body.show-pv #pvclose{display:inline-flex}}
 #pvclose{display:none}body.show-pv #pvclose{display:inline-flex}
+.locked{margin:10px 0;padding:10px 12px;border-radius:8px;background:#eef4ee;border:1px solid #b9d3bb;color:#26432a;line-height:1.45}.locked button{margin-left:8px}.plock{padding:0 8px;font-size:13px}
 /* Full-screen preview works like a word processor: a ribbon on top, the book as large as the screen allows */
 #pv .rib{display:none;align-items:center;gap:8px;margin-left:auto}body.show-pv #pv .rib{display:flex}
 body.show-pv #pv{z-index:50}body.show-pv #pv .ph{padding:8px 14px;gap:10px;box-shadow:0 1px 6px rgba(0,0,0,.08);flex-wrap:nowrap}
@@ -168,7 +169,7 @@ function send(){clearTimeout(sendT);const ref=stay?'':refOf(sel),wait=stay?0:500
 const editMode=()=>$('frame').contentWindow?.postMessage({type:'magazine:editmode',on:$('editon').checked},location.origin);
 $('editon').onchange=()=>{editMode();$('edithint').textContent=$('editon').checked?'Click any text in the book and type.':'Click the pages to turn them.'};
 function pageEdit(k,text){
-  const path=k.split('.');if(!/^(projects|leaders|welcome|submit)$/.test(path[0]))return;
+  const path=k.split('.');if(!/^(projects|leaders|welcome|submit)$/.test(path[0]))return;if(path[0]==='projects'&&C.projects[+path[1]]?.locked)return;
   let o=C;for(const p of path.slice(0,-1)){if(o==null||typeof o!=='object'||!(p in o))return;o=o[p]}
   const last=path.at(-1);
   if(Array.isArray(o)&&/^\d+$/.test(last)&&path.at(-2)==='paragraphs'){
@@ -202,7 +203,7 @@ function side(){
   const it=(k,t,d='')=>`<a href="#" data-k="${esc(k)}"${sel===k?' aria-current="true"':''}>${d?`<span class="dot ${d}"></span>`:'<span class="dot"></span>'}${esc(t)}</a>`;
   $('side').innerHTML=`<h2>Issue</h2>${it('issue','Issue details and cover')}
   <h2>Opening pages</h2>${C.leaders.map(L=>it('l:'+L.id,L.label||L.name)).join('')}${it('welcome','Welcome page')}${it('contents','Contents page')}
-  <h2>Projects</h2>${C.projects.map((P,i)=>`<div class="prow" draggable="true" data-i="${i}"><span class="grip" title="Drag to change the order" aria-hidden="true">⠇</span>${it('p:'+P.id,P.title||'Untitled project',projState(P))}<button type="button" class="mv" data-mv="${i}:-1" title="Move up" aria-label="Move ${esc(P.title||'project')} up"${i?'':' disabled'}>▲</button><button type="button" class="mv" data-mv="${i}:1" title="Move down" aria-label="Move ${esc(P.title||'project')} down"${i<C.projects.length-1?'':' disabled'}>▼</button><button type="button" class="pdel" data-del="${esc(P.id)}" title="Delete this project" aria-label="Delete ${esc(P.title||'project')}">Delete</button></div>`).join('')}<button class="add small" id="addp">+ Add a project</button><button class="add small dark" id="impw">Upload a Word document</button><input type="file" id="wordfile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+  <h2>Projects</h2>${C.projects.map((P,i)=>`<div class="prow" draggable="true" data-i="${i}"><span class="grip" title="Drag to change the order" aria-hidden="true">⠇</span>${it('p:'+P.id,P.title||'Untitled project',projState(P))}<button type="button" class="mv" data-mv="${i}:-1" title="Move up" aria-label="Move ${esc(P.title||'project')} up"${i?'':' disabled'}>▲</button><button type="button" class="mv" data-mv="${i}:1" title="Move down" aria-label="Move ${esc(P.title||'project')} down"${i<C.projects.length-1?'':' disabled'}>▼</button>${P.locked?`<span class="plock" title="Locked: open the project and click Edit project to change it" aria-label="Locked">\u{1F512}</span>`:`<button type="button" class="pdel" data-del="${esc(P.id)}" title="Delete this project" aria-label="Delete ${esc(P.title||'project')}">Delete</button>`}</div>`).join('')}<button class="add small" id="addp">+ Add a project</button><button class="add small dark" id="impw">Upload a Word document</button><input type="file" id="wordfile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
   <h2>Closing pages</h2>${it('submit','Send us your project')}${it('back','Back cover')}
   <p style="font-size:12px;color:#7a6e69;margin:14px 8px">Green: fits. Orange: needs attention. Grey: sample text.</p>`;
   $('side').querySelectorAll('[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();sel=a.dataset.k;draw();document.body.classList.remove('show-pv');$('frame').contentWindow?.postMessage({type:'magazine:go',ref:refOf(sel)},location.origin)});
@@ -287,7 +288,9 @@ function draw(){if(!C)return;C.issue.layout=Object.assign({bodyAlign:'justify',t
     text('Heading',['contents','title']);text('Leaders entry: title',['contents','leadersEntry','title']);text('Leaders entry: line',['contents','leadersEntry','line']);text('Send-us entry: line',['submit','tocLine'],{ph:'What to include for the next issue'});return}
   if(sel==='submit'){const P=['submit'];part(`<h2>Send us your project</h2>`);text('Heading',[...P,'title']);text('Intro line',[...P,'intro']);pairs('What to include',[...P,'items'],'Item','Details');text('Contact heading',[...P,'contactTitle']);text('Contact details',[...P,'contactText'],{help:'email address and closing date'});return}
   if(sel==='back'){part(`<h2>Back cover</h2><p class="hint">The name, motto, university and website come from Issue details.</p>`);image('Picture above the university name',['back','image'],{ratio:16/5});return}
-  if(sel.startsWith('p:')){const i=C.projects.findIndex(P=>P.id===sel.slice(2));if(i<0){sel='issue';return draw()}projectForm(i)}}
+  if(sel.startsWith('p:')){const i=C.projects.findIndex(P=>P.id===sel.slice(2));if(i<0){sel='issue';return draw()}projectForm(i);
+    // A locked project: every field and button is read-only, except unlocking and changing its place in the order
+    if(C.projects[i].locked)$('form').querySelectorAll('input,textarea,select,button').forEach(x=>{if(!['unlock','up','down'].includes(x.id))x.disabled=true})}}
 
 function coverField(){const im={src:C.issue.cover,alt:'Cover'};part(`<fieldset><legend>Cover picture</legend><div class="img"><div class="thumb" style="aspect-ratio:3/4;background-image:url('${esc(C.issue.cover)}')"></div><div><div class="tools"><button type="button" class="small dark" id="cu">Replace cover</button><input type="file" id="cf" accept="image/png,image/jpeg" hidden></div><p class="note">Portrait, 3:4, at least 1500 × 2000 pixels. Some inside pictures are cut from the cover, so check them in the preview after replacing it.</p></div></div></fieldset>`);
   $('cu').onclick=()=>$('cf').click();$('cf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const r=await shrink(f,1800);C.issue.cover=r.url;C.issue._coverFile=r.name;changed(true)}}
@@ -298,7 +301,10 @@ function portrait(P){const L=get(P);part(`<fieldset><legend>Portrait</legend><di
 
 function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.pages===2?2:4];
   part(`<h2>${esc(p.title||'Untitled project')}</h2><p class="hint">Agreed format: 4 pages, title up to ${TITLE_MAX} words, at most ${MAX_IMAGES} pictures in 16:9 landscape.</p><div class="fit" data-fit="${esc(p.id)}"></div>
-    <div class="tools"><button type="button" class="small" id="up">Move up</button><button type="button" class="small" id="down">Move down</button><button type="button" class="small" id="del" style="color:var(--warn)">Delete project</button><button type="button" class="small dark" id="repw">Replace from a Word document</button></div>`);
+    <div class="tools"><button type="button" class="small" id="up">Move up</button><button type="button" class="small" id="down">Move down</button><button type="button" class="small" id="del" style="color:var(--warn)">Delete project</button><button type="button" class="small dark" id="repw">Replace from a Word document</button><button type="button" class="small" id="lock">Lock project (finished)</button></div>`);
+  if(p.locked)F.querySelector('.tools').insertAdjacentHTML('beforebegin',`<div class="locked"><b>Locked.</b> This project is finished and stays exactly as it is: its text, pictures, size and alignment do not change, even if you change the rest of the magazine. <button type="button" class="small dark" id="unlock">Edit project</button></div>`);
+  $('lock').onclick=()=>{const L=C.issue.layout||{};p.locked={at:Date.now(),textSize:+L.textSize||13.5,bodyAlign:L.bodyAlign||'justify'};note=`Locked "${p.title}". It will not change until you click Edit project.`;changed(true)};
+  if(p.locked){$('lock').hidden=true;$('unlock').onclick=()=>{if(!$('unlock').dataset.sure){$('unlock').dataset.sure=1;$('unlock').textContent='Click again to unlock and edit';return}const s=p.locked.textSize;delete p.locked;if(p.align===undefined||p.align==='')p.align='';note=`"${p.title}" is unlocked for editing. It now follows the magazine's text size (${C.issue.layout.textSize}); it was locked at ${s}.`;changed(true)}}
   $('repw').onclick=()=>{wordTarget=p.id;$('wordfile').value='';$('wordfile').click()};
   fitNote(F.querySelector('[data-fit]'));
   $('up').disabled=i===0;$('down').disabled=i===C.projects.length-1;
@@ -341,7 +347,7 @@ const clean=s=>s.replace(/\s+/g,' ').replace(/([a-z])\.([A-Z][a-z])/g,'$1. $2').
 const key=s=>clean(s).toLowerCase().replace(/^[\d.\s)]+/,'').replace(/[:.]$/,'').trim();
 const titleCase=s=>s===s.toUpperCase()&&/[A-Z]{3}/.test(s)?s.toLowerCase().replace(/\b([a-z])/g,(m,c)=>c.toUpperCase()).replace(/\b(Ai|Gps|Iot|Ml|Ui|Api)\b/g,m=>m.toUpperCase()):s;
 async function toPicture(dataUrl,name){const b=await (await fetch(dataUrl)).blob();return shrink(new File([b],name,{type:b.type}),2000)}
-async function importWord(file,targetId){
+async function importWord(file,targetId){if(targetId&&C.projects.find(P=>P.id===targetId)?.locked){status('That project is locked. Click Edit project first.');return}
   status('Reading '+file.name+'…');
   try{await loadMammoth();
     const res=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});

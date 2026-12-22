@@ -27,7 +27,7 @@
     // The author goes in the Contact box at the end, not in the title block
     const end = [[/,| and /.test(P.authors || '') ? 'Authors' : 'Author', P.authors, k + 'authors'], ...(P.end || []).map((r, j) => [r[0], r[1], k + 'end.' + j + '.1'])].filter(r => r[0] && r[1]);
     return `
-<article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}${P.align === 'left' || P.align === 'justify' ? ` data-align="${P.align}"` : ''}>
+<article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}${(al => al === 'left' || al === 'justify' ? ` data-align="${al}"` : '')(P.align || P.locked?.bodyAlign)}${P.locked ? ` data-locked=""${+P.locked.textSize ? ` data-size="${+P.locked.textSize}"` : ''}` : ''}>
   <header>${head}
   <span class="dep"${K(k + 'department')}>${esc(P.department)}</span><h2${K(k + 'title')}>${esc(P.title)}</h2><p class="dek"${K(k + 'subtitle')}>${esc(P.subtitle)}</p></header>${figs}
   ${(P.sections || []).map((s, j) => `<h3${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}`).join('\n  ')}

@@ -117,18 +117,18 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
 let EDIT=false;
-function editable(){document.documentElement.classList.toggle('editing',EDIT);book.querySelectorAll('[data-k]').forEach(e=>{if(EDIT){e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true';e.spellcheck=true}else e.removeAttribute('contenteditable')})}
+function editable(){document.documentElement.classList.toggle('editing',EDIT);book.querySelectorAll('[data-k]').forEach(e=>{if(EDIT&&!e.closest('[data-locked]')){e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true';e.spellcheck=true}else e.removeAttribute('contenteditable')})}
 let items=[],ISSUE={};const src=$('source'),PREVIEW=window.parent!==window&&/[?&]preview/.test(location.search),FIT={};
 // Pictures cut from the cover: data-crop="x y width height"
 function crops(){for(const p of items)p.querySelectorAll('[data-crop]').forEach(e=>{const [x,y,w,h]=e.dataset.crop.split(' ').map(Number);e.style.aspectRatio=w+'/'+h;e.style.backgroundSize=108600/w+'% auto';e.style.backgroundPosition=(w<1086?x/(1086-w)*100:0)+'% '+y/(1448-h)*100+'%';if(e.ariaLabel)e.setAttribute('role','img')});}
 let pages=[],leaves=[],owner=[],page=1,mode='',want=null,wasLand=null,z=1,px=0,py=0,base=1,bw=1236,PW=600,busy=false,run=0,shift=0;
 const el=(t,c)=>{const e=document.createElement(t);e.className=c||'';return e};
-function newPage(cls,from){const p=el('section','pg '+cls);for(const k of ['plain','real','note','align'])if(from&&k in from.dataset)p.dataset[k]=from.dataset[k];return p}
+function newPage(cls,from){const p=el('section','pg '+cls);for(const k of ['plain','real','note','align','locked','size'])if(from&&k in from.dataset)p.dataset[k]=from.dataset[k];return p}
 // Pour a project into pages. Text continues on the next page until it ends.
 function flow(item,out){
   const kids=[...item.cloneNode(true).children],head=kids.shift(),end=kids.at(-1).matches('.end')&&!kids.at(-1).matches('.contact-end')?kids.pop():null;
   const tops=kids.filter(k=>k.dataset.top||k.dataset.column);let q=kids.filter(k=>!tops.includes(k)),pg,box,no=0;
-  const open=first=>{pg=newPage('project',item);{const B=+(ISSUE.layout?.textSize)||13.5;pg.style.setProperty('--text',B*K+'px');pg.style.setProperty('--head',B*K*15.5/13.5+'px')}no++;if(first)pg.append(head);for(let f;(f=tops.findIndex(k=>+k.dataset.top===no))>=0;)pg.append(tops.splice(f,1)[0]);box=el('div','cols flow');pg.append(box);const c=tops.findIndex(k=>+k.dataset.column===no);if(c>=0)box.append(tops.splice(c,1)[0]);book.append(pg);out.push(pg)};
+  const open=first=>{pg=newPage('project',item);{const B=+item.dataset.size||+(ISSUE.layout?.textSize)||13.5;pg.style.setProperty('--text',B*K+'px');pg.style.setProperty('--head',B*K*15.5/13.5+'px')}no++;if(first)pg.append(head);for(let f;(f=tops.findIndex(k=>+k.dataset.top===no))>=0;)pg.append(tops.splice(f,1)[0]);box=el('div','cols flow');pg.append(box);const c=tops.findIndex(k=>+k.dataset.column===no);if(c>=0)box.append(tops.splice(c,1)[0]);book.append(pg);out.push(pg)};
   open(true);
   if(mode==='phone'){const last=q.findLastIndex(k=>k.matches('h3'));q.splice(last,0,...tops);box.append(...q);if(end)pg.append(end);return}
   const over=()=>box.scrollWidth>box.clientWidth+2;
