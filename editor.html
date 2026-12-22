@@ -128,13 +128,13 @@ fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw n
 }).catch(e=>{$('status').textContent='Could not load content.json. Open the editor from the magazine\'s website, not as a file.'});
 
 // ---------- Saving drafts and undo ----------
-let saveT;
+let saveT,note='';
 function changed(redraw){
   clearTimeout(saveT);saveT=setTimeout(()=>{const s=JSON.stringify(C);if(hist.at(-1)!==s){hist.push(s);if(hist.length>60)hist.shift()}
-    const ok=store.set(KEY,{at:Date.now(),content:C});status(ok?'':'Draft too large to keep in this browser (big pictures). Publish or download a backup soon.')},400);
+    const ok=store.set(KEY,{at:Date.now(),content:C});status(ok?note:'Draft too large to keep in this browser (big pictures). Publish or download a backup soon.')},400);
   if(redraw)draw();else side();send();
 }
-function status(extra){const dirty=JSON.stringify(C)!==JSON.stringify(JSON.parse(live||'{}'));
+function status(extra){if(extra&&extra===note)note='';const dirty=JSON.stringify(C)!==JSON.stringify(JSON.parse(live||'{}'));
   $('status').textContent=extra||(dirty?'Unpublished changes, saved as a draft in this browser':'Up to date with the live magazine');$('undo').disabled=hist.length<2}
 $('undo').onclick=()=>{if(hist.length<2)return;hist.pop();C=JSON.parse(hist.at(-1));store.set(KEY,{at:Date.now(),content:C});draw();send();status()};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('undo').click()}});
@@ -161,8 +161,7 @@ function side(){
   $('side').querySelectorAll('[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();sel=a.dataset.k;draw();document.body.classList.remove('show-pv');$('frame').contentWindow?.postMessage({type:'magazine:go',ref:refOf(sel)},location.origin)});
   $('side').querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();
     if(!b.classList.contains('sure')){$('side').querySelectorAll('.pdel.sure').forEach(x=>{x.classList.remove('sure');x.textContent='Delete'});b.classList.add('sure');b.textContent='Sure?';return}
-    const i=C.projects.findIndex(P=>P.id===b.dataset.del);if(i<0)return;const t=C.projects[i].title;C.projects.splice(i,1);if(sel==='p:'+b.dataset.del)sel='contents';changed(true);
-    status(`Deleted "${t}". Click Undo to bring it back, or Publish to make it final.`)});
+    const i=C.projects.findIndex(P=>P.id===b.dataset.del);if(i<0)return;const t=C.projects[i].title;C.projects.splice(i,1);if(sel==='p:'+b.dataset.del)sel='contents';note=`Deleted "${t}". Click Undo to bring it back, or Publish to make it final.`;changed(true)});
   $('impw').onclick=()=>{wordTarget=null;$('wordfile').value='';$('wordfile').click()};
   $('wordfile').onchange=e=>{const f=e.target.files[0];if(f)importWord(f,wordTarget)};
   $('addp').onclick=()=>{const id='project-'+Date.now().toString(36);C.projects.push(blank(id));sel='p:'+id;changed(true)};
@@ -248,7 +247,7 @@ function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.page
   fitNote(F.querySelector('[data-fit]'));
   $('up').disabled=i===0;$('down').disabled=i===C.projects.length-1;
   $('up').onclick=()=>{C.projects.splice(i-1,0,C.projects.splice(i,1)[0]);changed(true)};$('down').onclick=()=>{C.projects.splice(i+1,0,C.projects.splice(i,1)[0]);changed(true)};
-  $('del').onclick=()=>{if(!$('del').dataset.sure){$('del').dataset.sure=1;$('del').textContent='Click again to delete';return}const t=p.title;C.projects.splice(i,1);sel='contents';changed(true);status(`Deleted "${t}". Click Undo to bring it back, or Publish to make it final.`)};
+  $('del').onclick=()=>{if(!$('del').dataset.sure){$('del').dataset.sure=1;$('del').textContent='Click again to delete';return}const t=p.title;C.projects.splice(i,1);sel='contents';note=`Deleted "${t}". Click Undo to bring it back, or Publish to make it final.`;changed(true)};
   part('<fieldset id="fsA"><legend>Title block</legend></fieldset>');const keep=F;F=$('fsA');
   text('Department or subject label',[...P,'department']);text('Title',[...P,'title'],{max:TITLE_MAX});text('Subtitle',[...P,'subtitle'],{max:15});
   text('Authors',[...P,'authors'],{ph:'Name, Name',help:'shown in the Contact box at the end'});text('Line in the contents page',[...P,'contentsLine'],{help:'short, optional'});
