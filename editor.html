@@ -236,7 +236,7 @@ function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.page
   $('del').onclick=()=>{if(!$('del').dataset.sure){$('del').dataset.sure=1;$('del').textContent='Click again to delete';return}C.projects.splice(i,1);sel='contents';changed(true)};
   part('<fieldset id="fsA"><legend>Title block</legend></fieldset>');const keep=F;F=$('fsA');
   text('Department or subject label',[...P,'department']);text('Title',[...P,'title'],{max:TITLE_MAX});text('Subtitle',[...P,'subtitle'],{max:15});
-  text('Authors',[...P,'authors'],{ph:'Name, Name'});text('Institution line',[...P,'affiliation']);text('Line in the contents page',[...P,'contentsLine'],{help:'short, optional'});
+  text('Authors',[...P,'authors'],{ph:'Name, Name',help:'shown in the Contact box at the end'});text('Institution',[...P,'affiliation'],{help:'shown in the Contact box at the end'});text('Line in the contents page',[...P,'contentsLine'],{help:'short, optional'});
   choose('Length',[...P,'pages'],[[4,'4 pages (agreed format)'],[2,'2 pages (short project)']],true);
   choose('Status',[...P,'sample'],[[false,'Real project'],[true,'Sample text (shows "Sample text" on its pages)']]);F=keep;
   part('<fieldset id="fsI"><legend>Pictures</legend><p class="hint" style="margin-top:0">Up to 2 in all. The first is the main picture at the top of the first page. The second is a block diagram shown large on the last page.</p></fieldset>');F=$('fsI');
@@ -251,7 +251,7 @@ function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.page
   SECTIONS.forEach(h=>{let j=p.sections.findIndex(s=>s.heading===h||(h==='Outline of the Innovation'&&['Outline','Abstract'].includes(s.heading)));if(j<0){p.sections.push({heading:h,paragraphs:[]});j=p.sections.length-1}
     paras(h,[...P,'sections',j,'paragraphs'],{max:lim[h],rows:h==='Introduction'?10:6})});
   const extra=p.sections.filter(s=>!SECTIONS.includes(s.heading)&&!['Outline','Abstract'].includes(s.heading));if(extra.length)part(`<p class="note">Other sections kept from the original: ${extra.map(s=>esc(s.heading)).join(', ')}.</p>`);F=keep;
-  pairs('Details at the end',[...P,'end'],'Label','Text');
+  pairs('More contact details (email, guide, department)',[...P,'end'],'Label','Text');
   const total=p.sections.reduce((n,s)=>n+words((s.paragraphs||[]).join(' ')),0),max=Object.values(lim).reduce((a,b)=>a+b);
   part(`<p class="hint">Total: <b>${total}</b> of about ${max} words.</p>`)}
 function fitNote(el){if(!el)return;const f=fit[el.dataset.fit],p=C.projects.find(x=>x.id===el.dataset.fit);if(!f){el.className='fit';el.textContent='Checking how it fits…';return}

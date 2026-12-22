@@ -21,14 +21,14 @@
     ${F.idea?.src ? `<p class="step">${esc(F.idea.label || 'Imagination')}</p><button class="zoom" aria-label="Enlarge: ${esc(F.idea.label || 'Imagination')}"><img src="${esc(F.idea.src)}" alt="${esc(F.idea.alt)}"></button>` : ''}</div>
   <div class="infig" data-top="${P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"></button>` : ''}
     ${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
-    const by = `<b>${esc(P.authors)}</b>${P.affiliation ? ', ' + esc(P.affiliation) : ''}`;
-    const end = (P.end || []).filter(r => r[0] || r[1]);
+    // Author and college go in the Contact box at the end, not in the title block
+    const end = [[/,| and /.test(P.authors || '') ? 'Authors' : 'Author', P.authors], ['Institution', P.affiliation], ...(P.end || [])].filter(r => r[0] && r[1]);
     return `
 <article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}>
   <header>${head}
-  <span class="dep">${esc(P.department)}</span><h2>${esc(P.title)}</h2><p class="dek">${esc(P.subtitle)}</p><p class="by">${by}</p></header>${figs}
+  <span class="dep">${esc(P.department)}</span><h2>${esc(P.title)}</h2><p class="dek">${esc(P.subtitle)}</p></header>${figs}
   ${(P.sections || []).map(s => `<h3>${esc(s.heading)}</h3>${paras(s.paragraphs)}`).join('\n  ')}
-  ${end.length ? `<dl class="end">${end.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` : ''}
+  ${end.length ? `<div class="end contact-end"><h3>Contact</h3><dl>${end.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>` : ''}
 </article>`;
   }
 
