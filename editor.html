@@ -87,6 +87,7 @@ dialog h2{margin:0 0 8px;font-size:21px}dialog ol{padding-left:20px}dialog li{ma
     <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="pubcancel">Cancel</button><button type="submit" class="go" id="pubgo">Publish now</button></div>
   </form>
 </dialog>
+<dialog id="wordrep"><h2 id="wrt">Word document imported</h2><div id="wrb"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="dark" id="wrok">Review the project</button></div></dialog>
 <dialog id="tokenhelp">
   <h2>Getting a GitHub access token</h2>
   <ol>
@@ -152,10 +153,12 @@ function side(){
   const it=(k,t,d='')=>`<a href="#" data-k="${esc(k)}"${sel===k?' aria-current="true"':''}>${d?`<span class="dot ${d}"></span>`:'<span class="dot"></span>'}${esc(t)}</a>`;
   $('side').innerHTML=`<h2>Issue</h2>${it('issue','Issue details and cover')}
   <h2>Opening pages</h2>${C.leaders.map(L=>it('l:'+L.id,L.label||L.name)).join('')}${it('welcome','Welcome page')}${it('contents','Contents page')}
-  <h2>Projects</h2>${C.projects.map(P=>it('p:'+P.id,P.title||'Untitled project',projState(P))).join('')}<button class="add small" id="addp">+ Add a project</button>
+  <h2>Projects</h2>${C.projects.map(P=>it('p:'+P.id,P.title||'Untitled project',projState(P))).join('')}<button class="add small" id="addp">+ Add a project</button><button class="add small dark" id="impw">Upload a Word document</button><input type="file" id="wordfile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
   <h2>Closing pages</h2>${it('submit','Send us your project')}${it('back','Back cover')}
   <p style="font-size:12px;color:#7a6e69;margin:14px 8px">Green: fits. Orange: needs attention. Grey: sample text.</p>`;
   $('side').querySelectorAll('[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();sel=a.dataset.k;draw();document.body.classList.remove('show-pv');$('frame').contentWindow?.postMessage({type:'magazine:go',ref:refOf(sel)},location.origin)});
+  $('impw').onclick=()=>{wordTarget=null;$('wordfile').value='';$('wordfile').click()};
+  $('wordfile').onchange=e=>{const f=e.target.files[0];if(f)importWord(f,wordTarget)};
   $('addp').onclick=()=>{const id='project-'+Date.now().toString(36);C.projects.push(blank(id));sel='p:'+id;changed(true)};
 }
 const blank=id=>({id,pages:4,sample:false,department:'',title:'New project',subtitle:'',authors:'',affiliation:'Dr. RVR NRI Institute of Technology, Deemed to be University',contentsLine:'',image:null,
@@ -229,7 +232,8 @@ function portrait(P){const L=get(P);part(`<fieldset><legend>Portrait</legend><di
 
 function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.pages===2?2:4];
   part(`<h2>${esc(p.title||'Untitled project')}</h2><p class="hint">Agreed format: 4 pages, title up to ${TITLE_MAX} words, at most ${MAX_IMAGES} pictures in 16:9 landscape.</p><div class="fit" data-fit="${esc(p.id)}"></div>
-    <div class="tools"><button type="button" class="small" id="up">Move up</button><button type="button" class="small" id="down">Move down</button><button type="button" class="small" id="del" style="color:var(--warn)">Delete project</button></div>`);
+    <div class="tools"><button type="button" class="small" id="up">Move up</button><button type="button" class="small" id="down">Move down</button><button type="button" class="small" id="del" style="color:var(--warn)">Delete project</button><button type="button" class="small dark" id="repw">Replace from a Word document</button></div>`);
+  $('repw').onclick=()=>{wordTarget=p.id;$('wordfile').value='';$('wordfile').click()};
   fitNote(F.querySelector('[data-fit]'));
   $('up').disabled=i===0;$('down').disabled=i===C.projects.length-1;
   $('up').onclick=()=>{C.projects.splice(i-1,0,C.projects.splice(i,1)[0]);changed(true)};$('down').onclick=()=>{C.projects.splice(i+1,0,C.projects.splice(i,1)[0]);changed(true)};
@@ -259,6 +263,72 @@ function fitNote(el){if(!el)return;const f=fit[el.dataset.fit],p=C.projects.find
   else if(f.scale<94){el.className='fit mid';el.textContent=`Fits ${f.target} pages, but the text is shrunk to ${f.scale}% on this screen. Cutting about ${Math.round((100-f.scale)*1.6*(f.target===4?10:5))} words would bring it back to full size.`}
   else{el.className='fit ok';el.textContent=`Fits exactly ${f.target} pages at ${f.scale}% text size on this screen.`}
   if(p&&imgCount(p)>MAX_IMAGES){el.textContent+=` It has ${imgCount(p)} pictures; the format allows ${MAX_IMAGES}.`;if(el.className==='fit ok')el.className='fit mid'}}
+
+// ---------- Importing a Word document (.docx) ----------
+// Reads the title, the six sections, pictures, author and email. Section headings are found by their names.
+let wordTarget=null;
+const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
+const loadMammoth=()=>window.mammoth?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=MAMMOTH;s.onload=ok;s.onerror=()=>no(new Error('The Word reader could not load. Check your internet connection.'));document.head.append(s)});
+const NAMES=[['Outline of the Innovation',/^(outline( of the innovation)?|abstract)$/],['Introduction',/^introduction$/],['Conceptual Model',/^conceptual model$/],['Experimental Validation',/^experimental validation$/],
+  ['Technology Model',/^technology model$/],['Economic and Social Impact',/^economic and social impact$/],['FIG',/^from imagination to implementation$/],['References',/^references?$/]];
+const clean=s=>s.replace(/\s+/g,' ').replace(/([a-z])\.([A-Z][a-z])/g,'$1. $2').trim();
+const key=s=>clean(s).toLowerCase().replace(/^[\d.\s)]+/,'').replace(/[:.]$/,'').trim();
+const titleCase=s=>s===s.toUpperCase()&&/[A-Z]{3}/.test(s)?s.toLowerCase().replace(/\b([a-z])/g,(m,c)=>c.toUpperCase()).replace(/\b(Ai|Gps|Iot|Ml|Ui|Api)\b/g,m=>m.toUpperCase()):s;
+async function toPicture(dataUrl,name){const b=await (await fetch(dataUrl)).blob();return shrink(new File([b],name,{type:b.type}),2000)}
+async function importWord(file,targetId){
+  status('Reading '+file.name+'…');
+  try{await loadMammoth();
+    const res=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});
+    const doc=new DOMParser().parseFromString(res.value,'text/html');
+    const post=[],pre=[],secs={},order=[],figs={imgs:[],labels:[],caption:''},mainImgs=[];let cur=null,lastLabel='';
+    for(const n of doc.body.children){
+      const imgs=[...n.querySelectorAll('img')],t=clean(n.textContent||'');
+      for(const im of imgs){if(cur==='FIG'||(cur&&mainImgs.length))figs.imgs.push({src:im.src,label:lastLabel});else mainImgs.push(im.src);lastLabel=''}
+      if(!t)continue;
+      const hit=NAMES.find(([,re])=>re.test(key(t)));
+      if(hit&&t.split(' ').length<=6){cur=hit[0];if(cur!=='FIG'&&!secs[cur]){secs[cur]=[];order.push(cur)}continue}
+      if(cur==='FIG'){const k=key(t).replace(/^[\u2193\s]+/,'');if(/^(imagination|implementation|\u2193)$/.test(k)||t==='\u2193'){if(k!=='\u2193'&&k)lastLabel=k[0].toUpperCase()+k.slice(1);continue}
+        if(n.querySelector('em')&&clean(n.querySelector('em').textContent)===t){figs.caption=t;continue}
+        post.push(t);continue}
+      if(cur&&cur!=='FIG')secs[cur].push(t);else if(!cur)pre.push(t)}
+    // Name and email at the very end of the document
+    const contact={};const tail=post.length?post:order.length?secs[order.at(-1)]:[];
+    while(tail.length){const t=tail.at(-1);if(/\S+@\S+\.\S+/.test(t)&&t.split(' ').length<=4){contact.email=t.match(/\S+@\S+\.\S+/)[0];tail.pop()}else if(t.split(' ').length<=6&&!/[.!?]$/.test(t)){contact.name=contact.name||t.replace(/\s*\.\s*$/,'');tail.pop()}else break}
+    const em=pre.find(t=>/\S+@\S+\.\S+/.test(t));if(em&&!contact.email)contact.email=em.match(/\S+@\S+\.\S+/)[0];
+    // Title and subtitle: the first lines before the first section
+    const lines=pre.filter(t=>!/\S+@\S+\.\S+/.test(t));let title='',subtitle='',authors=contact.name||'';
+    if(lines[0]){const m=lines[0].match(/^([^:]{2,60}):\s*(.+)$/);if(m){title=titleCase(m[1]);subtitle=m[2]}else title=titleCase(lines[0])}
+    if(lines[1]&&!authors){authors=lines[1].split(',')[0].trim()}
+    const P=targetId?C.projects.find(x=>x.id===targetId):blank('project-'+Date.now().toString(36));
+    const keepTitle=!title&&P.title&&P.title!=='New project';
+    if(title)P.title=title;if(subtitle)P.subtitle=subtitle;if(authors)P.authors=authors.replace(/\s*\.(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+    P.sections=SECTIONS.map(h=>({heading:h,paragraphs:secs[h]||[]}));if(secs.References?.length)P.sections.push({heading:'References',paragraphs:secs.References});
+    P.end=(P.end||[]).filter(r=>!/^(contact|email)$/i.test(r[0]));if(contact.email)P.end.unshift(['Contact',contact.email]);
+    P.sample=false;
+    const base=(title||P.title||'project').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
+    if(mainImgs[0]){const r=await toPicture(mainImgs[0],base+'-main');P.image={src:r.url,alt:(title||P.title)+' main picture',file:r.name}}
+    const fi=figs.imgs.concat(mainImgs.slice(1).map(src=>({src,label:''})));
+    P.figures={heading:'From Imagination to Implementation',idea:null,flow:null,caption:figs.caption};
+    if(fi.length===1){const r=await toPicture(fi[0].src,base+'-diagram');P.figures.flow={label:fi[0].label||'',src:r.url,alt:(title||P.title)+' block diagram',file:r.name}}
+    else if(fi.length>=2){const a=await toPicture(fi[0].src,base+'-idea'),b=await toPicture(fi[1].src,base+'-workflow');
+      P.figures.idea={label:fi[0].label||'Imagination',src:a.url,alt:(title||P.title)+': the idea',file:a.name};P.figures.flow={label:fi[1].label||'',src:b.url,alt:(title||P.title)+': how it works',file:b.name}}
+    if(!targetId)C.projects.push(P);sel='p:'+P.id;changed(true);
+    // Report
+    const lim=FORMAT[P.pages===2?2:4],warn=[];
+    SECTIONS.forEach(h=>{if(!secs[h]?.length)warn.push(`No "${h}" section was found. Check the heading is spelled exactly like this.`)});
+    if(!title&&!keepTitle)warn.push('No title was found at the top. Type it in the Title box.');
+    if(!P.department)warn.push('Add the subject label (for example "Healthcare and artificial intelligence").');
+    const n=mainImgs.length+figs.imgs.length;if(n>MAX_IMAGES)warn.push(`The document has ${n} pictures; the agreed format allows ${MAX_IMAGES}. Remove one in the Pictures box.`);if(!n)warn.push('No pictures were found in the document.');
+    if(!contact.email)warn.push('No email address was found at the end.');
+    const rows=SECTIONS.map(h=>{const w=words((secs[h]||[]).join(' '));return `<tr><td>${esc(h)}</td><td style="text-align:right">${countBadge(w,lim[h])}</td></tr>`}).join('');
+    $('wrt').textContent=(targetId?'Project replaced from ':'Project added from ')+file.name;
+    $('wrb').innerHTML=`<p style="margin:0 0 8px"><b>${esc(P.title)}</b>${P.subtitle?': '+esc(P.subtitle):''}<br>Author: ${esc(P.authors||'not found')} · Email: ${esc(contact.email||'not found')} · Pictures: ${n}</p>
+      <table style="width:100%;border-collapse:collapse;font-size:14px">${rows}</table>
+      ${warn.length?`<p style="margin:12px 0 4px;font-weight:700">Please check</p><ul style="margin:0;padding-left:20px;color:var(--warn)">${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:'<p class="note good">Everything was found.</p>'}
+      <p class="hint" style="margin:10px 0 0">Nothing is live yet. Review the project and the preview, then click Publish.</p>`;
+    $('wordrep').showModal();status();
+  }catch(err){status('Could not read that Word document: '+(err.message||err))}}
+$('wrok').onclick=()=>$('wordrep').close();
 
 // ---------- Backups ----------
 $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,1)],{type:'application/json'}));a.download='content.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
