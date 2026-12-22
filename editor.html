@@ -236,7 +236,7 @@ function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.page
   $('del').onclick=()=>{if(!$('del').dataset.sure){$('del').dataset.sure=1;$('del').textContent='Click again to delete';return}C.projects.splice(i,1);sel='contents';changed(true)};
   part('<fieldset id="fsA"><legend>Title block</legend></fieldset>');const keep=F;F=$('fsA');
   text('Department or subject label',[...P,'department']);text('Title',[...P,'title'],{max:TITLE_MAX});text('Subtitle',[...P,'subtitle'],{max:15});
-  text('Authors',[...P,'authors'],{ph:'Name, Name',help:'shown in the Contact box at the end'});text('Institution',[...P,'affiliation'],{help:'shown in the Contact box at the end'});text('Line in the contents page',[...P,'contentsLine'],{help:'short, optional'});
+  text('Authors',[...P,'authors'],{ph:'Name, Name',help:'shown in the Contact box at the end'});text('Line in the contents page',[...P,'contentsLine'],{help:'short, optional'});
   choose('Length',[...P,'pages'],[[4,'4 pages (agreed format)'],[2,'2 pages (short project)']],true);
   choose('Status',[...P,'sample'],[[false,'Real project'],[true,'Sample text (shows "Sample text" on its pages)']]);F=keep;
   part('<fieldset id="fsI"><legend>Pictures</legend><p class="hint" style="margin-top:0">Up to 2 in all. The first is the main picture at the top of the first page. The second is a block diagram shown large on the last page.</p></fieldset>');F=$('fsI');

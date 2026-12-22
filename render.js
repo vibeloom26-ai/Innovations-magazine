@@ -21,8 +21,8 @@
     ${F.idea?.src ? `<p class="step">${esc(F.idea.label || 'Imagination')}</p><button class="zoom" aria-label="Enlarge: ${esc(F.idea.label || 'Imagination')}"><img src="${esc(F.idea.src)}" alt="${esc(F.idea.alt)}"></button>` : ''}</div>
   <div class="infig" data-top="${P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"></button>` : ''}
     ${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
-    // Author and college go in the Contact box at the end, not in the title block
-    const end = [[/,| and /.test(P.authors || '') ? 'Authors' : 'Author', P.authors], ['Institution', P.affiliation], ...(P.end || [])].filter(r => r[0] && r[1]);
+    // The author goes in the Contact box at the end, not in the title block
+    const end = [[/,| and /.test(P.authors || '') ? 'Authors' : 'Author', P.authors], ...(P.end || [])].filter(r => r[0] && r[1]);
     return `
 <article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}>
   <header>${head}
