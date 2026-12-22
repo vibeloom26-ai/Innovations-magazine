@@ -18,17 +18,17 @@ button,a{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--orang
 #fit{position:absolute;left:50%;top:50%;width:0;height:0}
 #book{position:absolute;left:calc(var(--pw)*-1);top:calc(var(--ph)/-2);width:calc(var(--pw)*2);height:var(--ph);perspective:3000px}
 .leaf{position:absolute;left:var(--pw);top:0;width:var(--pw);height:var(--ph);transform-origin:0 50%;transform-style:preserve-3d}
-.pg{position:absolute;inset:0;background:var(--paper);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:72px var(--pad) 68px;font-size:var(--text);line-height:var(--line);cursor:pointer;display:flex;flex-direction:column;clip-path:path("M0 9C50 2 120 0 220 0L600 2V798L220 800C120 800 50 798 0 791Z")}
+.pg{position:absolute;inset:0;background:var(--paper);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:72px var(--pad) 68px;font-size:var(--text);line-height:var(--line);cursor:pointer;display:flex;flex-direction:column}
 #book>.pg{right:auto;width:var(--pw)}
 .pg>*{flex:none}
-.pg:nth-child(2){transform:rotateY(180deg);clip-path:path("M600 9C550 2 480 0 380 0L0 2V798L380 800C480 800 550 798 600 791Z")}
+.pg:nth-child(2){transform:rotateY(180deg)}
 .pg[data-plain]{clip-path:none}
 .pg::after{content:"";position:absolute;inset:0;pointer-events:none;--g:rgb(74 62 56/.42),rgb(74 62 56/.2) 2.5%,rgb(74 62 56/.09) 7%,rgb(74 62 56/.03) 14%,transparent 24%,transparent 90%,rgb(74 62 56/.05);background:linear-gradient(90deg,var(--g))}
 .pg:nth-child(2)::after{background:linear-gradient(270deg,var(--g))}
 .pg[data-plain]::after{background:linear-gradient(90deg,rgb(74 62 56/.2),transparent 1.2%,rgb(74 62 56/.13) 2.4%,transparent 5%)}
 .pg[data-plain]:nth-child(2)::after{transform:scaleX(-1)}
-.stack{position:absolute;top:3px;height:800px;width:calc(600px + var(--w));background:repeating-linear-gradient(90deg,#fbf8f6 0 1.5px,#c9c2be 1.5px 2.5px);border-radius:2px;box-shadow:0 20px 22px -16px rgb(70 60 54/.45);transition:width .9s,opacity 0s .8s}
-#sr{left:600px}#sl{right:600px}.stack::before{content:"";position:absolute;top:0;bottom:0;width:599px;background:#ddd5d1}#sr::before{left:0}#sl::before{right:0}
+.stack{position:absolute;top:3px;height:var(--ph);width:calc(var(--pw) + var(--w));background:repeating-linear-gradient(90deg,#fbf8f6 0 1.5px,#c9c2be 1.5px 2.5px);border-radius:2px;box-shadow:0 20px 22px -16px rgb(70 60 54/.45);transition:width .9s,opacity 0s .8s}
+#sr{left:var(--pw)}#sl{right:var(--pw)}.stack::before{content:"";position:absolute;top:0;bottom:0;width:calc(var(--pw) - 1px);background:#ddd5d1}#sr::before{left:0}#sl::before{right:0}
 .stack.off{opacity:0;transition:width .9s,opacity 0s}
 /* On every page */
 .logo{display:block;height:auto}
@@ -49,13 +49,13 @@ h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);marg
 .pg .by{border-bottom:1px solid var(--rule);padding-bottom:9px;margin-bottom:11px}
 .flow{flex:1 1 0;min-height:0;column-fill:auto}.last .flow{flex:none;column-fill:balance}
 .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid}.flow .zoom{margin-bottom:10px}.zoom img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
-.zoom.top{width:auto;margin-top:-14px}.zoom.top img{mix-blend-mode:normal}
-.figs{margin-bottom:12px}.pg .step{font-weight:700;margin:4px 0}.infig{break-inside:avoid;margin-bottom:12px}.pg .infig .zoom{margin:0}.pg .cap{font:italic 500 14px/1.3 "Source Serif 4",Georgia,serif;text-align:center;margin:4px 0 0}.figs h3{font-size:var(--head)}
+.zoom.top{width:auto;margin-top:-14px;background:#eaf3df}.zoom.top img{mix-blend-mode:normal;width:auto;max-width:100%;max-height:330px;margin:0 auto}
+.figs{margin-bottom:12px}.pg .step{font-weight:700;margin:4px 0}.infig{margin-bottom:12px}.infig .flowimg img{width:auto;max-width:100%;max-height:440px;margin:0 auto}.pg .infig .zoom{margin:0}.pg .cap{font:italic 500 14px/1.3 "Source Serif 4",Georgia,serif;text-align:center;margin:4px 0 0}.figs h3{font-size:var(--head)}
 /* Leadership pages */
 .lead .band{position:relative;margin:-10px calc(var(--pad)*-1) 0;height:216px;background:var(--orange);color:#1d1c1b;padding:24px var(--pad)}
-.lead .band p{font-size:20px;line-height:1.3;margin:0}.lead .band b{font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-.02em;display:block;max-width:250px}
-.lead .band img{position:absolute;right:var(--pad);top:22px;width:220px;height:268px;object-fit:cover;object-position:50% 20%;border:6px solid var(--paper)}
-.lead h2{font-size:32px;margin:22px 250px 6px 0}.pg .role{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--rule)}.lead .band .quote{font-size:18px;line-height:1.3;max-width:262px;margin-top:12px}.pg .thanks p{font-size:16px;line-height:1.5;margin-bottom:12px}
+.lead .band p{font-size:20px;line-height:1.3;margin:0}.lead .band b{font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-.02em;display:block;max-width:calc(var(--pw) - 2*var(--pad) - min(220px,40%) - 24px)}
+.lead .band img{position:absolute;right:var(--pad);top:22px;width:min(220px,40%);height:auto;aspect-ratio:220/268;object-fit:cover;object-position:50% 20%;border:6px solid var(--paper)}
+.lead h2{font-size:32px;margin:22px calc(min(220px,40% + 0px) + 30px) 6px 0}.pg .role{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--rule)}.lead .band .quote{font-size:18px;line-height:1.3;max-width:calc(var(--pw) - 2*var(--pad) - min(220px,40%) - 14px);margin-top:12px}.pg .thanks p{font-size:16px;line-height:1.5;margin-bottom:12px}
 /* Contents, submit, covers */
 .pg.cover{padding:0;background:#f8f2f0;display:grid;place-items:center}.sheet{position:relative;width:min(var(--pw),calc(var(--ph)*.75));aspect-ratio:3/4;background:var(--cover) center/100% 100%}.sheet .logo{position:absolute;left:3.67%;top:92.4%;width:13.3%}
 .welcome .pic{margin-top:-14px}.welcome h2{margin-top:20px}
@@ -71,7 +71,7 @@ nav button:hover{background:#45423f}nav button:disabled{opacity:.35;cursor:defau
 #where{min-width:112px;text-align:center;font-variant-numeric:tabular-nums}
 .wide nav{position:fixed;inset:0;pointer-events:none;padding:0;display:block}.wide nav>*{position:absolute;pointer-events:auto}
 .wide nav button{width:44px;padding:0;font-size:0;border-radius:50%}.wide nav button::before{font-size:22px;line-height:1;content:attr(data-i)}
-.wide #prev{left:5px;top:calc(50% - 22px)}.wide #next{right:5px;top:calc(50% - 22px)}.wide #view{right:5px;bottom:58px}.wide #full{right:5px;bottom:8px}.wide #zoom{right:5px;top:8px}.wide #rot{right:5px;top:58px}
+.wide #stage{--pad:58px}.wide #prev{left:5px;top:calc(50% - 22px)}.wide #next{right:5px;top:calc(50% - 22px)}.wide #view{right:5px;bottom:58px}.wide #full{right:5px;bottom:8px}.wide #zoom{right:5px;top:8px}.wide #rot{right:5px;top:58px}
 .small:not(.wide) nav{gap:4px;padding:6px 6px max(8px,env(safe-area-inset-bottom))}.small:not(.wide) nav button{width:44px;padding:0;font-size:0;border-radius:50%}.small:not(.wide) nav button::before{font-size:21px;line-height:1;content:attr(data-i)}.small:not(.wide) #where{min-width:0;flex:1;font-size:13px}
 #stage{touch-action:none}.zoomed #stage{cursor:grab}
 /* Turned sideways by the page itself, where the phone cannot lock its rotation */
@@ -126,7 +126,7 @@ title and text, and add a line to the contents list. Pages are made automaticall
   <span class="dep">Agriculture and digital platforms</span><h2>AgriLease</h2><p class="dek">Connecting Idle Farmland with Willing Cultivators</p><p class="by"><b>Manaswini Yasam</b>, NRI Institute of Technology- DTBU</p></header>
   <div class="figs" data-top="4"><h3>From Imagination to Implementation</h3>
     <p class="step">Imagination</p><button class="zoom" aria-label="Enlarge: imagination"><img src="agrilease-idea.png" width="1600" height="153" alt="Land owner with idle land, to the AgriLease app (lease, learn, buy), to a cultivator who wants to farm, to crops, income and jobs"></button></div>
-  <div class="infig" data-column="4"><p class="step"><span aria-hidden="true">↓</span> Implementation</p><button class="zoom flowimg" aria-label="Enlarge: implementation"><img src="agrilease-workflow.png" width="1600" height="1850" alt="Work flow in four parts: land listing and search; lease approval and payment; learn, buy and grow; technology behind the app"></button>
+  <div class="infig" data-top="4"><p class="step"><span aria-hidden="true">↓</span> Implementation</p><button class="zoom flowimg" aria-label="Enlarge: implementation"><img src="agrilease-workflow.png" width="1600" height="1850" alt="Work flow in four parts: land listing and search; lease approval and payment; learn, buy and grow; technology behind the app"></button>
     <p class="cap">Illustrative prototype and work flow of AgriLease</p></div>
   <h3>Abstract</h3><p>India has a large amount of farmable land that is not growing crops, while many people who wish to farm have no land of their own. Land owners and cultivators often fail to find each other because lease information is scattered and trust is difficult to build. Beginners also lack simple farming guidance and easy access to inputs such as seeds, fertilizers and tools. AgriLease is a proposed early-stage digital platform that addresses these problems through three connected services. The first is land leasing, where owners list their land, an administrator checks the submitted details, and cultivators search, apply and track their requests. A lease becomes active only after the owner approves the request and the payment succeeds. The second is Learn Farming, which explains the cultivation of eight crops in simple steps. The third is a farm items marketplace, where users can order seeds, fertilizers, tools and irrigation equipment. The application is planned in English and Telugu, with role-based dashboards and securely hashed passwords. It does not verify legal ownership, so parties must still sign a proper lease agreement. The platform aims to improve land use, create rural livelihood opportunities and make farming knowledge accessible. Its actual benefits will be measured through a pilot in selected farming communities before any wider expansion.</p><h3>Introduction</h3><p>Agriculture supports a large part of India’s population, yet much farmable land remains unused. According to the provisional Land Use Statistics 2023-24, fallow land forms about 8.5 per cent and culturable waste land about 3.8 per cent of India’s land. Together they amount to about 12.3 per cent, or nearly 3.77 crore hectares. Not all of this land can be leased, since some is deliberately resting and some may have legal or practical limits. Still, it shows a clear opportunity.</p><p>Consider a land owner who works in a city and cannot farm two acres in his village. Nearby, an experienced or eager cultivator may be looking for land. The two may never meet, because information about available land moves only within small circles. Owners struggle to find dependable tenants, while cultivators struggle to find land, guidance and farm supplies.</p><p>AgriLease is proposed as a single mobile-friendly solution to this problem. A user selects English or Telugu, registers as a land owner or cultivator, and receives a dashboard suited to that role. An owner submits the survey number, area, location, soil, water, electricity, road access, lease amount, duration and photographs. After the administrator checks the listing, cultivators can view it and apply for a lease. The owner then approves or rejects the request, and payment completes an approved lease.</p><p>The platform goes beyond leasing. A beginner can learn how to prepare land, sow, manage water, care for crops, identify pests and diseases, and harvest. A marketplace named Farm Mart lets users search for items, add them to a cart, pay and track orders. Only approved sellers can list products, and stock is checked before every order. Together, these services form one connected journey: find land, learn what to grow and obtain what is needed.</p><h3>Conceptual Model</h3><p>The system follows a role-based workflow connecting owners, cultivators, sellers and an administrator. Each user is authenticated and shown only the functions permitted for that role. A submitted land record remains hidden until the administrator has checked it. When a cultivator applies, the request is stored as Pending. A rejection ends the request, whereas approval opens the payment stage, and only a successful payment changes the lease to Active. A failed payment leaves the lease unstarted. The learning module retrieves stage-wise guidance for the selected crop, explaining what to do, when, how and one useful tip. Advice on pesticides, fertilizers or exact quantities is shown only after expert checking. The marketplace module checks stock before accepting an order, updates stock after a successful one and records its status.</p><h3>Experimental Validation</h3><p>AgriLease is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which an owner can list land, a cultivator can find it, apply and follow the request, and an approved and paid request appears as an active lease. A beginner should receive clear crop guidance, and a buyer should be able to order items and track delivery status. Validation will check that rejected requests and failed payments never activate a lease, that unapproved land stays hidden and that stock updates correctly. A pilot will then measure usage, completed leases, user satisfaction and practical difficulties.</p><h3>Technology Model</h3><p>The application uses a three-layer design. The frontend provides screens, forms, buttons and English and Telugu text. The backend handles registration, login, permissions, data checks and the lease and order rules. A PostgreSQL database stores users, lands, images, lease requests, leases, crop guides, crop records, products, orders, payments, notifications and language preferences. Security measures include password hashing, role-based access, input validation and proper record keeping. Artificial intelligence is not used at present; crop suggestions based on it are only a future idea.</p><h3>Economic and Social Impact</h3><p>Agriculture and allied activities contribute about 15 per cent of India’s GDP, and for agriculture it is 13 per cent. About 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. AgriLease can help bring idle land into use, give owners possible lease income and give landless cultivators a chance to farm. Local sellers, workers and service providers may gain more business, and better land use can support food production. As an illustration, using just 1 per cent of the 3.77 crore hectares would mean about 3.8 lakh hectares under use. Socially, the platform can encourage digital adoption, spread farming knowledge in a familiar language and strengthen rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence.</p>
 </article>
@@ -198,14 +198,14 @@ const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=docum
 const items=[...$('source').children];$('source').remove();
 // Pictures cut from the cover: data-crop="x y width height"
 for(const p of items)p.querySelectorAll('[data-crop]').forEach(e=>{const [x,y,w,h]=e.dataset.crop.split(' ').map(Number);e.style.aspectRatio=w+'/'+h;e.style.backgroundSize=108600/w+'% auto';e.style.backgroundPosition=(w<1086?x/(1086-w)*100:0)+'% '+y/(1448-h)*100+'%';if(e.ariaLabel)e.setAttribute('role','img')});
-let pages=[],leaves=[],owner=[],page=1,mode='',want=null,wasLand=null,z=1,px=0,py=0,base=1,bw=1236,busy=false,run=0,shift=0;
+let pages=[],leaves=[],owner=[],page=1,mode='',want=null,wasLand=null,z=1,px=0,py=0,base=1,bw=1236,PW=600,busy=false,run=0,shift=0;
 const el=(t,c)=>{const e=document.createElement(t);e.className=c||'';return e};
 function newPage(cls,from){const p=el('section','pg '+cls);for(const k of ['plain','real','note'])if(from&&k in from.dataset)p.dataset[k]=from.dataset[k];return p}
 // Pour a project into pages. Text continues on the next page until it ends.
 function flow(item,out){
   const kids=[...item.cloneNode(true).children],head=kids.shift(),end=kids.at(-1).matches('.end')?kids.pop():null;
   const tops=kids.filter(k=>k.dataset.top||k.dataset.column);let q=kids.filter(k=>!tops.includes(k)),pg,box,no=0;
-  const open=first=>{pg=newPage('project',item);no++;if(first)pg.append(head);const f=tops.findIndex(k=>+k.dataset.top===no);if(f>=0)pg.append(tops.splice(f,1)[0]);box=el('div','cols flow');pg.append(box);const c=tops.findIndex(k=>+k.dataset.column===no);if(c>=0)box.append(tops.splice(c,1)[0]);book.append(pg);out.push(pg)};
+  const open=first=>{pg=newPage('project',item);no++;if(first)pg.append(head);for(let f;(f=tops.findIndex(k=>+k.dataset.top===no))>=0;)pg.append(tops.splice(f,1)[0]);box=el('div','cols flow');pg.append(box);const c=tops.findIndex(k=>+k.dataset.column===no);if(c>=0)box.append(tops.splice(c,1)[0]);book.append(pg);out.push(pg)};
   open(true);
   if(mode==='phone'){const last=q.findLastIndex(k=>k.matches('h3'));q.splice(last,0,...tops);box.append(...q);if(end)pg.append(end);return}
   const over=()=>box.scrollWidth>box.clientWidth+2;
@@ -230,6 +230,9 @@ function build(m){
   pages.forEach((p,i)=>{
     p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
     if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>INN<i>O</i>VATIONS</b><img class="logo" src="logo.png" alt=""></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>January 2027${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
+  // Pages with fixed content (leaders, welcome, contents, submit) shrink their text slightly if a narrow page makes them too long
+  for(const p of pages){if(p.matches('.project')||'plain' in p.dataset||p.querySelector('.notes'))continue;const k=[...p.children].filter(c=>!c.matches('.run,.foot')),room=()=>{const R=p.getBoundingClientRect(),q=R.height/p.offsetHeight||1;return p.offsetHeight-62-Math.max(...k.map(c=>(c.getBoundingClientRect().bottom-R.top)/q))};
+    for(let f=1,n=0;room()<0&&n<12;n++){f-=.03;k.forEach(c=>c.style.zoom=f)}}
   leaves=[];for(let i=0;i<N;i+=m==='two'?2:1){const d=el('div','leaf');d.append(pages[i],m==='two'?pages[i+1]:el('section','pg'));book.append(d);leaves.push(d)}
   page=keep===undefined?1:Math.max(1,Math.min(owner.lastIndexOf(keep)+1,owner.indexOf(keep)+1+off));
   shift=place();book.style.transform=`translateX(${shift}px)`;leaves.forEach((l,i)=>bend(l,i,i<turned()?180:0));rest()}
@@ -238,16 +241,19 @@ const turned=()=>mode==='two'?Math.floor(page/2):page-1;
 function bend(l,i,a){l.style.transform=`rotateY(${-a}deg)`;const o=mode==='two'?1:Math.max(0,Math.min(1,(180-a)/60));for(const f of l.children)f.style.opacity=o}
 // Sheets next to the open pages stay drawn, so the next turn starts at once
 function rest(){const s=turned();leaves.forEach((l,i)=>{l.style.zIndex=i<s?i+1:leaves.length-i;l.style.visibility=i<s-2||i>s+1?'hidden':''})}
-function sizes(){const ph=mode==='phone';stage.style.setProperty('--pw',(ph?stage.clientWidth:600)+'px');stage.style.setProperty('--ph',(ph?stage.clientHeight:800)+'px')}
+// Page width follows the screen's shape, so the open book fills the whole screen. Text reflows to fit.
+const dyn=document.head.appendChild(document.createElement('style'));
+function sizes(){stage.style.setProperty('--pw',PW+'px');stage.style.setProperty('--ph','800px');const P=PW;
+  dyn.textContent=`.pg{clip-path:path("M0 9C50 2 120 0 220 0L${P} 2V798L220 800C120 800 50 798 0 791Z")}.pg:nth-child(2){clip-path:path("M${P} 9C${P-50} 2 ${P-120} 0 ${P-220} 0L0 2V798L${P-220} 800C${P-120} 800 ${P-50} 798 ${P} 791Z")}.pg[data-plain],.phone .pg{clip-path:none}`}
 function place(){
   sizes();const s=turned(),L=leaves.length,N=pages.length,ph=mode==='phone',two=mode==='two',wide=body.classList.contains('wide');
-  base=Math.min((stage.clientWidth-(wide?108:12))/(two?1236:624),(stage.clientHeight-6)/822);bw=two?1236:624;apply();
+  bw=two?2*PW+6:PW+6;base=Math.min(stage.clientWidth/bw,stage.clientHeight/806);apply();
   $('sl').style.setProperty('--w',s*1.4+'px');$('sr').style.setProperty('--w',(L-s)*1.4+'px');$('sl').classList.toggle('off',!two||s===0);$('sr').classList.toggle('off',s===L);
   pages.forEach((p,i)=>p.inert=two?Math.floor((i+1)/2)!==s:i+1!==page);
   $('where').textContent=page===1?(matchMedia('(pointer:coarse)').matches?'Tap the cover':'Click the cover'):page===N?'Back cover':two?`Pages ${2*s}\u2013${2*s+1}`:`Page ${page} of ${N}`;
   $('prev').disabled=page===1;$('next').disabled=page===N;$('next').textContent=page===1?'Open':'Next';
   $('view').title=$('view').textContent=two?'One page':'Two pages';$('full').title='Full screen';$('prev').title='Previous page';$('next').title='Next page';$('zoom').dataset.i=z>=3?'−':'+';$('zoom').title=z>=3?'Zoom out':'Zoom in';
-  return ph?-stage.clientWidth/2:!two||s===0?-300:s===L?300:0}
+  return !two||s===0?-PW/2:s===L?PW/2:0}
 // One tap = one turn. Exactly one sheet moves; every other sheet is still or hidden,
 // even when the contents page jumps far ahead. Taps during a turn are ignored.
 function go(p){
@@ -264,7 +270,7 @@ function go(p){
   draw(fwd?0:180);requestAnimationFrame(()=>requestAnimationFrame(frame))}
 const step=d=>go(mode==='two'?Math.max(1,(turned()+d)*2):page+d);
 // Zoom: pinch, Ctrl + scroll, or the zoom button. While zoomed, drag to move around the page.
-function apply(){const W=bw*base*z,H=822*base*z,lx=Math.max(0,(W-stage.clientWidth)/2+20),ly=Math.max(0,(H-stage.clientHeight)/2+20);
+function apply(){const W=bw*base*z,H=806*base*z,lx=Math.max(0,(W-stage.clientWidth)/2+20),ly=Math.max(0,(H-stage.clientHeight)/2+20);
   px=Math.max(-lx,Math.min(lx,px));py=Math.max(-ly,Math.min(ly,py));
   $('fit').style.transform=`translate(${px}px,${py}px) scale(${base*z})`;body.classList.toggle('zoomed',z>1.01)}
 function zoomTo(n,cx=0,cy=0){n=Math.max(1,Math.min(4,n));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;if(z<1.01){z=1;px=py=0}apply();
@@ -274,7 +280,8 @@ function layout(force){const R=rotated(),w=R?innerHeight:innerWidth,h=R?innerWid
   body.classList.toggle('wide',w/h>=1.5);body.classList.toggle('small',small);
   if(land!==wasLand){want=null;wasLand=land}
   $('rot').hidden=!(R||(small&&!land)||(matchMedia('(pointer:coarse)').matches&&!land));
-  const m=want||(land?'two':'one');if(force||m!==mode)build(m);else if(!busy){shift=place();book.style.transform=`translateX(${shift}px)`}}
+  const m=want||(land?'two':'one'),sw=stage.clientWidth||w,sh=stage.clientHeight||h,np=Math.round(Math.max(m==='two'?520:480,Math.min(m==='two'?940:900,800*sw/sh/(m==='two'?2:1)-3)));
+  if(Math.abs(np-PW)>12){PW=np;force=true}if(force||m!==mode)build(m);else if(!busy){shift=place();book.style.transform=`translateX(${shift}px)`}}
 $('next').onclick=e=>{if(e.detail<2)step(1)};$('prev').onclick=e=>{if(e.detail<2)step(-1)};
 $('view').onclick=()=>{want=mode==='two'?'one':'two';layout()};
 $('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{$('full').hidden=true})};
