@@ -136,6 +136,8 @@ function flow(item,out){
   while(q.length){const n=q.shift();box.append(n);if(!over())continue;
     if(n.matches('p')){const w=n.textContent.split(' ');let lo=0,hi=w.length;
       while(lo<hi){const m=(lo+hi+1)>>1;n.textContent=w.slice(0,m).join(' ');over()?hi=m-1:lo=m}
+      // Never leave only a few words to carry over: carry the last 6 words or more, instead of moving the whole paragraph
+      if(lo>7&&w.length-lo<6)lo=Math.max(0,w.length-6);
       if(lo>7&&w.length-lo>5){n.textContent=w.slice(0,lo).join(' ');const r=el('p');if(n.dataset.k)r.dataset.k=n.dataset.k;r.textContent=w.slice(lo).join(' ');q.unshift(r)}
       else{n.textContent=w.join(' ');n.remove();q.unshift(n)}
     }else{n.remove();q.unshift(n)}
