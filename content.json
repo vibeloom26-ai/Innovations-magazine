@@ -90,82 +90,6 @@
  },
  "projects": [
   {
-   "id": "agrilease",
-   "pages": 4,
-   "sample": false,
-   "department": "Agriculture and digital platforms",
-   "title": "AgriLease",
-   "subtitle": "Connecting Idle Farmland with Willing Cultivators",
-   "contentsLine": "Connecting idle farmland with willing cultivators",
-   "image": {
-    "src": "images/agrilease-banner-16x9.jpg",
-    "alt": "AgriLease banner in English and Telugu: a land owner and young cultivators connected through the AgriLease app. Easy land lease, find land for cultivation, secure and trusted, simple app."
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "India has a large amount of farmable land that is not growing crops, while many people who wish to farm have no land of their own. Land owners and cultivators often fail to find each other because lease information is scattered and trust is difficult to build. Beginners also lack simple farming guidance and easy access to inputs such as seeds, fertilizers and tools. AgriLease is a proposed early-stage digital platform that addresses these problems through three connected services. The first is land leasing, where owners list their land, an administrator checks the submitted details, and cultivators search, apply and track their requests. A lease becomes active only after the owner approves the request and the payment succeeds. The second is Learn Farming, which explains the cultivation of eight crops in simple steps. The third is a farm items marketplace, where users can order seeds, fertilizers, tools and irrigation equipment. The application is planned in English and Telugu, with role-based dashboards and securely hashed passwords. It does not verify legal ownership, so parties must still sign a proper lease agreement. The platform aims to improve land use, create rural livelihood opportunities and make farming knowledge accessible. Its actual benefits will be measured through a pilot in selected farming communities before any wider expansion."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Agriculture supports a large part of India’s population, yet much farmable land remains unused. According to the provisional Land Use Statistics 2023-24, fallow land forms about 8.5 per cent and culturable waste land about 3.8 per cent of India’s land. Together they amount to about 12.3 per cent, or nearly 3.77 crore hectares. Not all of this land can be leased, since some is deliberately resting and some may have legal or practical limits. Still, it shows a clear opportunity.",
-      "Consider a land owner who works in a city and cannot farm two acres in his village. Nearby, an experienced or eager cultivator may be looking for land. The two may never meet, because information about available land moves only within small circles. Owners struggle to find dependable tenants, while cultivators struggle to find land, guidance and farm supplies.",
-      "AgriLease is proposed as a single mobile-friendly solution to this problem. A user selects English or Telugu, registers as a land owner or cultivator, and receives a dashboard suited to that role. An owner submits the survey number, area, location, soil, water, electricity, road access, lease amount, duration and photographs. After the administrator checks the listing, cultivators can view it and apply for a lease. The owner then approves or rejects the request, and payment completes an approved lease.",
-      "The platform goes beyond leasing. A beginner can learn how to prepare land, sow, manage water, care for crops, identify pests and diseases, and harvest. A marketplace named Farm Mart lets users search for items, add them to a cart, pay and track orders. Only approved sellers can list products, and stock is checked before every order. Together, these services form one connected journey: find land, learn what to grow and obtain what is needed."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The system follows a role-based workflow connecting owners, cultivators, sellers and an administrator. Each user is authenticated and shown only the functions permitted for that role. A submitted land record remains hidden until the administrator has checked it. When a cultivator applies, the request is stored as Pending. A rejection ends the request, whereas approval opens the payment stage, and only a successful payment changes the lease to Active. A failed payment leaves the lease unstarted. The learning module retrieves stage-wise guidance for the selected crop, explaining what to do, when, how and one useful tip. Advice on pesticides, fertilizers or exact quantities is shown only after expert checking. The marketplace module checks stock before accepting an order, updates stock after a successful one and records its status."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "AgriLease is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which an owner can list land, a cultivator can find it, apply and follow the request, and an approved and paid request appears as an active lease. A beginner should receive clear crop guidance, and a buyer should be able to order items and track delivery status. Validation will check that rejected requests and failed payments never activate a lease, that unapproved land stays hidden and that stock updates correctly. A pilot will then measure usage, completed leases, user satisfaction and practical difficulties."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "The application uses a three-layer design. The frontend provides screens, forms, buttons and English and Telugu text. The backend handles registration, login, permissions, data checks and the lease and order rules. A PostgreSQL database stores users, lands, images, lease requests, leases, crop guides, crop records, products, orders, payments, notifications and language preferences. Security measures include password hashing, role-based access, input validation and proper record keeping. Artificial intelligence is not used at present; crop suggestions based on it are only a future idea."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Agriculture and allied activities contribute about 15 per cent of India’s GDP, and for agriculture it is 13 per cent. About 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. AgriLease can help bring idle land into use, give owners possible lease income and give landless cultivators a chance to farm. Local sellers, workers and service providers may gain more business, and better land use can support food production. As an illustration, using just 1 per cent of the 3.77 crore hectares would mean about 3.8 lakh hectares under use. Socially, the platform can encourage digital adoption, spread farming knowledge in a familiar language and strengthen rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "agrilease-idea.png",
-     "alt": "Land owner with idle land, to the AgriLease app (lease, learn, buy), to a cultivator who wants to farm, to crops, income and jobs"
-    },
-    "flow": {
-     "label": "Implementation",
-     "src": "agrilease-workflow.png",
-     "alt": "Work flow in four parts: land listing and search; lease approval and payment; learn, buy and grow; technology behind the app"
-    },
-    "caption": "Illustrative prototype and work flow of AgriLease"
-   },
-   "end": [
-    [
-     "Contact",
-     "manaswiniyasam617@gmail.com"
-    ]
-   ],
-   "authors": "Manaswini Yasam",
-   "affiliation": ""
-  },
-  {
    "id": "health-guard",
    "pages": 4,
    "sample": false,
@@ -240,7 +164,84 @@
    ]
   },
   {
-   "id": "project-mxyd6m83",
+   "id": "project-mxyd7cfb",
+   "pages": 4,
+   "sample": false,
+   "department": "",
+   "title": "AI Agents",
+   "subtitle": "The Gap Between a Demo and a Product",
+   "authors": "U.Amrutha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/ai-agents-main-mxyd7cga.png",
+    "alt": "AI Agents main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "AI agents are programs that use a language model to plan steps, call tools and finish a task with little help. Building a demo of one has become fairly easy. A few prompts and a couple of connected tools can produce something that books a meeting or answers a support query in front of an audience. Turning that demo into a product people rely on is much harder. Real users type unclear requests, tools fail, data is incomplete, and a small mistake in an early step can spoil everything after it. This concept focuses on that gap. It proposes a staged path in which an agent is given a narrow task, tested against real cases, restricted by guardrails, watched after release and improved using its own failures. Risky actions, such as sending money or deleting records, wait for human approval. The main aim is to help students, developers and organisations judge whether an agent is ready for real use, and to show what work is still left when it isn’t."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "AI agents have drawn a great deal of attention because they can act as well as answer. In a June 2025 press release, Gartner predicted that over 40% of agentic AI projects will be cancelled by the end of 2027, citing rising costs, unclear business value and inadequate risk controls. That forecast suggests that a promising demo does not guarantee a useful product. A demo only has to succeed once, on an example chosen by the person showing it. A product has to succeed again and again, on inputs nobody planned for. Consider a college that builds an agent to answer student queries about fees. In the demo it replies correctly to five prepared questions. After launch, a student asks about a late fee using half English and half a regional language, the fee database is slow to respond, and the agent guesses an amount. The student trusts it and misses the deadline. This is where the gap between a demo and a product shows itself. The proposed approach treats the demo as the starting point. It asks what the agent is allowed to do, how its answers will be checked, what happens when a tool fails, how much each task costs and who steps in when it is unsure. By answering these questions before release, the objective is to build agents that are dependable, safe to use and worth their running cost."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The model follows five stages: define, build, evaluate, release and monitor. First, a single narrow task is chosen along with clear success criteria. The agent is then built so that it plans a step, calls a tool and checks the result before moving on. Next, it is tested on a set of real and difficult cases, and guardrails limit what it can access or change. Release happens gradually, starting with a shadow mode in which the agent suggests actions but does not carry them out. After that comes a small pilot and then wider use. Logs from real use show where it fails, and those cases are added back into the test set. An agent moves to the next stage only when it meets the criteria set for the current one."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "The concept can be validated with a prototype agent for one task, such as answering student queries from official college documents. A test set would include normal questions, vague questions, questions with missing information and attempts to misuse the agent. The same set would be run on the basic demo version and on the improved version with guardrails and result checking. The two would be compared on task success rate, number of made-up answers, correct hand-over to a human, response time and cost per task. Each case should be run several times, since an agent can behave differently on the same input. These tests are proposed and have not yet been carried out. Feedback from real users during a pilot would help judge how useful the agent is in practice."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The system uses a web-based architecture. A React.js and TypeScript frontend lets users send requests and see what the agent did. A Python backend runs the agent loop and connects to a large language model through an API. Tools such as database search, document retrieval and email have limited permissions. A guardrail layer checks inputs and outputs and holds sensitive actions for approval. Logs record every step, and an evaluation module reruns the test set whenever the prompt, model or tools change."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "An agent that works only in a demo costs money and saves none. Teams spend on development, model usage and infrastructure, then drop the project when users lose trust. Checking readiness early can prevent part of this waste, because weak ideas are found while they are still cheap to change. A dependable agent can take over repetitive work such as sorting requests, finding information and filling routine forms, leaving people more time for work that needs judgement. Socially, clear limits and human approval protect users from confident but wrong actions, particularly in areas like education, health and banking. It also keeps responsibility with people, who can see what the agent did and correct it. By closing the gap between demo and product, AI agents can become tools that ordinary users trust in daily work."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": null,
+    "flow": {
+     "label": "",
+     "src": "images/ai-agents-diagram-mxyd7ch7.png",
+     "alt": "AI Agents block diagram"
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "amruthaubbapalli@gmail.com"
+    ],
+    [
+     "Department",
+     ""
+    ],
+    [
+     "Guide",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "project-mxydkuro",
    "pages": 4,
    "sample": false,
    "department": "",
@@ -250,7 +251,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/cyber-shield-main-mxyd6m8q.jpg",
+    "src": "images/cyber-shield-main-mxydkuss.jpg",
     "alt": "Cyber Shield main picture"
    },
    "sections": [
@@ -296,7 +297,7 @@
     "idea": null,
     "flow": {
      "label": "",
-     "src": "images/cyber-shield-diagram-mxyd6m9i.png",
+     "src": "images/cyber-shield-diagram-mxydkuu1.png",
      "alt": "Cyber Shield block diagram"
     },
     "caption": ""
@@ -317,72 +318,77 @@
    ]
   },
   {
-   "id": "project-mxyg4s47",
+   "id": "project-mxygnnv0",
    "pages": 4,
    "sample": false,
    "department": "",
-   "title": "AI Agents",
-   "subtitle": "The Gap Between a Demo and a Product",
-   "authors": "U.Amrutha",
+   "title": "AgriLease",
+   "subtitle": "Connecting Idle Farmland with Aspiring Cultivator",
+   "authors": "",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/ai-agents-main-mxyg4s6l.png",
-    "alt": "AI Agents main picture"
+    "src": "images/agrilease-main-mxygnnwh.jpg",
+    "alt": "AgriLease main picture"
    },
    "sections": [
     {
      "heading": "Outline of the Innovation",
      "paragraphs": [
-      "AI agents are programs that use a language model to plan steps, call tools and finish a task with little help. Building a demo of one has become fairly easy. A few prompts and a couple of connected tools can produce something that books a meeting or answers a support query in front of an audience. Turning that demo into a product people rely on is much harder. Real users type unclear requests, tools fail and data is often incomplete. A small mistake in an early step can also spoil everything that follows. This concept focuses on that gap. It proposes a staged path. The agent first gets a narrow task and is tested against real cases. Guardrails then limit what it can do. After release, the team watches how it behaves and uses its failures to improve it. Risky actions, such as sending money or deleting records, wait for a human to approve them. The main aim is to help students, developers and organisations judge whether an agent is ready for real use. And if it isn't, to show what work is left."
+      "India has a large amount of farmable land that is not growing crops, while many people who wish to farm have no land of their own. Land owners and cultivators often fail to find each other because lease information is scattered and trust is difficult to build. Beginners also lack simple farming guidance and easy access to inputs such as seeds, fertilizers and tools. AgriLease is a proposed early-stage digital platform that addresses these problems through three connected services. The first is land leasing, where owners list their land, an administrator checks the submitted details, and cultivators search, apply and track their requests. A lease becomes active only after the owner approves the request and the payment succeeds. The second is Learn Farming, which explains the cultivation of eight crops in simple steps. The third is a farm items marketplace, where users can order seeds, fertilizers, tools and irrigation equipment. The application is planned in English and Telugu, with role-based dashboards and securely hashed passwords. It does not verify legal ownership, so parties must still sign a proper lease agreement. The platform aims to improve land use, create rural livelihood opportunities and make farming knowledge accessible. Its actual benefits will be measured through a pilot in selected farming communities before any wider expansion."
      ]
     },
     {
      "heading": "Introduction",
      "paragraphs": [
-      "AI agents have drawn a great deal of attention because they can act as well as answer. In a June 2025 press release, Gartner predicted that over 40% of agentic AI projects will be cancelled by the end of 2027. It cited rising costs, unclear business value and inadequate risk controls. That forecast suggests that a promising demo doesn't guarantee a useful product. A demo only has to succeed once, on an example chosen by the person showing it. A product has to succeed again and again, on inputs nobody planned for. Consider a college that builds an agent to answer student queries about fees. In the demo, it replies correctly to five prepared questions, and everyone is satisfied. After launch, a student asks about a late fee using half English and half a regional language. At that moment, the fee database is slow to respond. Instead of saying it can't check, the agent guesses an amount. The student trusts the answer and misses the deadline. This is where the gap between a demo and a product shows itself. The proposed approach treats the demo as the starting point. Before release, it asks a few practical questions. What is the agent allowed to do? How will its answers be checked? What happens when a tool fails or responds too slowly? How much does each task cost? Who steps in when the agent is unsure? In the college example, clear answers to these questions would change the outcome. The agent could tell the student that it can't confirm the fee right now and pass the query straight to the college accounts office. By settling such matters early, the aim is to build agents that are dependable, safe to use and worth what they cost to keep running."
+      "Agriculture supports a large part of India’s population, yet much farmable land remains unused. According to the provisional Land Use Statistics 2023-24, fallow land forms about 8.5 per cent and culturable waste land about 3.8 per cent of India’s land. Together they amount to about 12.3 per cent, or nearly 3.77 crore hectares. Not all of this land can be leased, since some is deliberately resting and some may have legal or practical limits. Still, it shows a clear opportunity.",
+      "Consider a land owner who works in a city and cannot farm two acres in his village. Nearby, an experienced or eager cultivator may be looking for land. The two may never meet, because information about available land moves only within small circles. Owners struggle to find dependable tenants, while cultivators struggle to find land, guidance and farm supplies.",
+      "AgriLease is proposed as a single mobile-friendly solution to this problem. A user selects English or Telugu, registers as a land owner or cultivator, and receives a dashboard suited to that role. An owner submits the survey number, area, location, soil, water, electricity, road access, lease amount, duration and photographs. After the administrator checks the listing, cultivators can view it and apply for a lease. The owner then approves or rejects the request, and payment completes an approved lease.",
+      "The platform goes beyond leasing. A beginner can learn how to prepare land, sow, manage water, care for crops, identify pests and diseases, and harvest. A marketplace named Farm Mart lets users search for items, add them to a cart, pay and track orders. Only approved sellers can list products, and stock is checked before every order. Together, these services form one connected journey: find land, learn what to grow and obtain what is needed."
      ]
     },
     {
      "heading": "Conceptual Model",
      "paragraphs": [
-      "The model follows five stages: define, build, evaluate, release and monitor. First, a single narrow task is chosen along with clear success criteria. The agent is then built so that it plans a step, calls a tool and checks the result before moving on. Next, it is tested on a set of real and difficult cases, and guardrails limit what it can access or change. Release happens gradually, starting with a shadow mode in which the agent suggests actions but does not carry them out. After that comes a small pilot and then wider use. Logs from real use show where it fails, and those cases are added back into the test set. An agent moves to the next stage only when it meets the criteria set for the current one."
+      "The system follows a role-based workflow connecting owners, cultivators, sellers and an administrator. Each user is authenticated and shown only the functions permitted for that role. A submitted land record remains hidden until the administrator has checked it. When a cultivator applies, the request is stored as Pending. A rejection ends the request, whereas approval opens the payment stage, and only a successful payment changes the lease to Active. A failed payment leaves the lease unstarted. The learning module retrieves stage-wise guidance for the selected crop, explaining what to do, when, how and one useful tip. Advice on pesticides, fertilizers or exact quantities is shown only after expert checking. The marketplace module checks stock before accepting an order, updates stock after a successful one and records its status."
      ]
     },
     {
      "heading": "Experimental Validation",
      "paragraphs": [
-      "The concept can be validated with a prototype agent for one task, such as answering student queries from official college documents. A test set would include normal questions, vague questions, questions with missing information and attempts to misuse the agent. The same set would be run on the basic demo version and on the improved version with guardrails and result checking. The two would be compared on task success rate, number of made-up answers, correct hand-over to a human, response time and cost per task. Each case should be run several times, since an agent can behave differently on the same input. These tests are proposed and have not yet been carried out. Feedback from real users during a pilot would help judge how useful the agent is in practice."
+      "AgriLease is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which an owner can list land, a cultivator can find it, apply and follow the request, and an approved and paid request appears as an active lease. A beginner should receive clear crop guidance, and a buyer should be able to order items and track delivery status. Validation will check that rejected requests and failed payments never activate a lease, that unapproved land stays hidden and that stock updates correctly. A pilot will then measure usage, completed leases, user satisfaction and practical difficulties."
      ]
     },
     {
      "heading": "Technology Model",
      "paragraphs": [
-      "The system uses a web-based architecture. A React.js and TypeScript frontend lets users send requests and see what the agent did. A Python backend runs the agent loop and connects to a large language model through an API. Tools such as database search, document retrieval and email have limited permissions. A guardrail layer checks inputs and outputs and holds sensitive actions for approval. Logs record every step, and an evaluation module reruns the test set whenever the prompt, model or tools change."
+      "The application uses a three-layer design. The frontend provides screens, forms, buttons and English and Telugu text. The backend handles registration, login, permissions, data checks and the lease and order rules. A PostgreSQL database stores users, lands, images, lease requests, leases, crop guides, crop records, products, orders, payments, notifications and language preferences. Security measures include password hashing, role-based access, input validation and proper record keeping. Artificial intelligence is not used at present; crop suggestions based on it are only a future idea."
      ]
     },
     {
      "heading": "Economic and Social Impact",
      "paragraphs": [
-      "An agent that works only in a demo costs money and saves none. Teams spend on development, model usage and infrastructure, then drop the project when users lose trust. Checking readiness early can prevent part of this waste, because weak ideas are found while they are still cheap to change. A dependable agent can take over repetitive work such as sorting requests, finding information and filling routine forms, leaving people more time for work that needs judgement. Socially, clear limits and human approval protect users from confident but wrong actions, particularly in areas like education, health and banking. It also keeps responsibility with people, who can see what the agent did and correct it. By closing the gap between demo and product, AI agents can become tools that ordinary users trust in daily work."
+      "Agriculture and allied activities contribute about 15 per cent of India’s GDP, and for agriculture it is 13 per cent. About 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. AgriLease can help bring idle land into use, give owners possible lease income and give landless cultivators a chance to farm. Local sellers, workers and service providers may gain more business, and better land use can support food production. As an illustration, using just 1 per cent of the 3.77 crore hectares would mean about 3.8 lakh hectares under use. Socially, the platform can encourage digital adoption, spread farming knowledge in a familiar language and strengthen rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence. AgriLease creates economic opportunities by connecting unused farmland with cultivators who need land. It helps landowners earn additional income through leasing and enables landless farmers to start cultivation. The Farm Mart marketplace supports local sellers by providing access to more customers. Overall, AgriLease promotes rural employment, supports food production and contributes to sustainable agricultural development.",
+      "Manaswini Yasam",
+      "manaswiniyasam617@gmail.com"
      ]
     }
    ],
    "figures": {
     "heading": "From Imagination to Implementation",
-    "idea": null,
+    "idea": {
+     "label": "Imagination",
+     "src": "images/agrilease-idea-mxygnnx1.png",
+     "alt": "AgriLease: the idea"
+    },
     "flow": {
-     "label": "",
-     "src": "images/ai-agents-diagram-mxyg4s7v.png",
-     "alt": "AI Agents block diagram"
+     "label": "Implementation",
+     "src": "images/agrilease-workflow-mxygnnxy.png",
+     "alt": "AgriLease: how it works"
     },
     "caption": ""
    },
    "end": [
-    [
-     "Contact",
-     "amruthaubbapalli@gmail.com"
-    ],
     [
      "Department",
      ""
