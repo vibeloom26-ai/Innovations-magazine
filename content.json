@@ -1,0 +1,603 @@
+{
+ "issue": {
+  "name": "Innovations",
+  "tagline": "Science, engineering and technology",
+  "date": "January 2027",
+  "motto": "Think, innovate, excel.",
+  "university": "Dr. RVR NRI Institute of Technology",
+  "universityLine": "Deemed to be University",
+  "website": "www.rvrnriuniversity.edu.in",
+  "logo": "logo.png",
+  "cover": "cover.jpg"
+ },
+ "leaders": [
+  {
+   "id": "chancellor",
+   "label": "Chairman & Chancellor",
+   "quote": "Education is the guiding light that illuminates the path to success.",
+   "image": "chancellor.jpg",
+   "name": "Dr. Ravi Venkat Rao",
+   "role": "Chairman & Chancellor",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University, India",
+   "paragraphs": [
+    "We sincerely thank Dr. Ravi Venkat Rao, our Chairman and Chancellor, for his support and encouragement.",
+    "He wants every student to have knowledge, new ideas and good opportunities. This magazine is one small result of that wish. It gives our students a place to share their work with readers in India and around the world.",
+    "Sir, thank you for believing in our students. We are proud to present this first issue of Innovations."
+   ],
+   "signoff": "The Innovations team"
+  },
+  {
+   "id": "vc",
+   "label": "Vice Chancellor",
+   "quote": "We are committed to empowering young minds through quality education.",
+   "image": "vice-chancellor.jpg",
+   "name": "Dr. K. R. S. Sambasiva Rao",
+   "role": "Vice Chancellor",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University, India",
+   "paragraphs": [
+    "We sincerely thank Dr. K. R. S. Sambasiva Rao, our founding Vice Chancellor, for his guidance and support.",
+    "He encourages students to do research, learn from different subjects and work with good values. The projects in this magazine follow the same path. Each one starts with a real problem and looks for a useful answer.",
+    "Sir, thank you for guiding us. We hope this first issue is a good beginning for many more student ideas."
+   ],
+   "signoff": "The Innovations team"
+  }
+ ],
+ "welcome": {
+  "image": {
+   "crop": "0 965 1086 345",
+   "alt": "University campus"
+  },
+  "title": "Built here, by our students",
+  "intro": "Welcome to the first issue of Innovations, a magazine about what happens when coursework leaves the notebook.",
+  "paragraphs": [
+   "Every project in this issue starts with a problem that someone noticed: farmland lying idle, a form nobody could read, a visitor lost on campus, a laboratory computer that was too slow.",
+   "What follows is how student teams took those problems on. Each article keeps the same order, from the idea to its expected impact, so you can compare projects easily.",
+   "Some of them are still at an early stage, and the authors say so. We think that is worth printing too. A clear question, honestly tested, is where every useful invention begins.",
+   "We hope one of these pages gives you the idea for your own project. When it does, the last page tells you how to send it to us."
+  ],
+  "credits": [
+   [
+    "Chancellor",
+    "Dr. Ravi Venkat Rao"
+   ],
+   [
+    "Vice Chancellor",
+    "Dr. K. R. S. Sambasiva Rao"
+   ],
+   [
+    "Chief editor",
+    "Name to be added"
+   ],
+   [
+    "Student editors",
+    "Names to be added"
+   ]
+  ]
+ },
+ "contents": {
+  "title": "In this issue",
+  "leadersEntry": {
+   "title": "With gratitude",
+   "line": "To our Chancellor and Vice Chancellor",
+   "crop": "560 1020 420 267"
+  }
+ },
+ "projects": [
+  {
+   "id": "agrilease",
+   "pages": 4,
+   "sample": false,
+   "department": "Agriculture and digital platforms",
+   "title": "AgriLease",
+   "subtitle": "Connecting Idle Farmland with Willing Cultivators",
+   "contentsLine": "Connecting idle farmland with willing cultivators",
+   "image": {
+    "src": "images/agrilease-banner-16x9.jpg",
+    "alt": "AgriLease banner in English and Telugu: a land owner and young cultivators connected through the AgriLease app. Easy land lease, find land for cultivation, secure and trusted, simple app."
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "India has a large amount of farmable land that is not growing crops, while many people who wish to farm have no land of their own. Land owners and cultivators often fail to find each other because lease information is scattered and trust is difficult to build. Beginners also lack simple farming guidance and easy access to inputs such as seeds, fertilizers and tools. AgriLease is a proposed early-stage digital platform that addresses these problems through three connected services. The first is land leasing, where owners list their land, an administrator checks the submitted details, and cultivators search, apply and track their requests. A lease becomes active only after the owner approves the request and the payment succeeds. The second is Learn Farming, which explains the cultivation of eight crops in simple steps. The third is a farm items marketplace, where users can order seeds, fertilizers, tools and irrigation equipment. The application is planned in English and Telugu, with role-based dashboards and securely hashed passwords. It does not verify legal ownership, so parties must still sign a proper lease agreement. The platform aims to improve land use, create rural livelihood opportunities and make farming knowledge accessible. Its actual benefits will be measured through a pilot in selected farming communities before any wider expansion."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Agriculture supports a large part of India’s population, yet much farmable land remains unused. According to the provisional Land Use Statistics 2023-24, fallow land forms about 8.5 per cent and culturable waste land about 3.8 per cent of India’s land. Together they amount to about 12.3 per cent, or nearly 3.77 crore hectares. Not all of this land can be leased, since some is deliberately resting and some may have legal or practical limits. Still, it shows a clear opportunity.",
+      "Consider a land owner who works in a city and cannot farm two acres in his village. Nearby, an experienced or eager cultivator may be looking for land. The two may never meet, because information about available land moves only within small circles. Owners struggle to find dependable tenants, while cultivators struggle to find land, guidance and farm supplies.",
+      "AgriLease is proposed as a single mobile-friendly solution to this problem. A user selects English or Telugu, registers as a land owner or cultivator, and receives a dashboard suited to that role. An owner submits the survey number, area, location, soil, water, electricity, road access, lease amount, duration and photographs. After the administrator checks the listing, cultivators can view it and apply for a lease. The owner then approves or rejects the request, and payment completes an approved lease.",
+      "The platform goes beyond leasing. A beginner can learn how to prepare land, sow, manage water, care for crops, identify pests and diseases, and harvest. A marketplace named Farm Mart lets users search for items, add them to a cart, pay and track orders. Only approved sellers can list products, and stock is checked before every order. Together, these services form one connected journey: find land, learn what to grow and obtain what is needed."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The system follows a role-based workflow connecting owners, cultivators, sellers and an administrator. Each user is authenticated and shown only the functions permitted for that role. A submitted land record remains hidden until the administrator has checked it. When a cultivator applies, the request is stored as Pending. A rejection ends the request, whereas approval opens the payment stage, and only a successful payment changes the lease to Active. A failed payment leaves the lease unstarted. The learning module retrieves stage-wise guidance for the selected crop, explaining what to do, when, how and one useful tip. Advice on pesticides, fertilizers or exact quantities is shown only after expert checking. The marketplace module checks stock before accepting an order, updates stock after a successful one and records its status."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "AgriLease is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which an owner can list land, a cultivator can find it, apply and follow the request, and an approved and paid request appears as an active lease. A beginner should receive clear crop guidance, and a buyer should be able to order items and track delivery status. Validation will check that rejected requests and failed payments never activate a lease, that unapproved land stays hidden and that stock updates correctly. A pilot will then measure usage, completed leases, user satisfaction and practical difficulties."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The application uses a three-layer design. The frontend provides screens, forms, buttons and English and Telugu text. The backend handles registration, login, permissions, data checks and the lease and order rules. A PostgreSQL database stores users, lands, images, lease requests, leases, crop guides, crop records, products, orders, payments, notifications and language preferences. Security measures include password hashing, role-based access, input validation and proper record keeping. Artificial intelligence is not used at present; crop suggestions based on it are only a future idea."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Agriculture and allied activities contribute about 15 per cent of India’s GDP, and for agriculture it is 13 per cent. About 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. AgriLease can help bring idle land into use, give owners possible lease income and give landless cultivators a chance to farm. Local sellers, workers and service providers may gain more business, and better land use can support food production. As an illustration, using just 1 per cent of the 3.77 crore hectares would mean about 3.8 lakh hectares under use. Socially, the platform can encourage digital adoption, spread farming knowledge in a familiar language and strengthen rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "agrilease-idea.png",
+     "alt": "Land owner with idle land, to the AgriLease app (lease, learn, buy), to a cultivator who wants to farm, to crops, income and jobs"
+    },
+    "flow": {
+     "label": "Implementation",
+     "src": "agrilease-workflow.png",
+     "alt": "Work flow in four parts: land listing and search; lease approval and payment; learn, buy and grow; technology behind the app"
+    },
+    "caption": "Illustrative prototype and work flow of AgriLease"
+   },
+   "end": [
+    [
+     "Contact",
+     "manaswiniyasam617@gmail.com"
+    ]
+   ],
+   "authors": "Manaswini Yasam",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University"
+  },
+  {
+   "id": "health-guard",
+   "pages": 4,
+   "sample": false,
+   "department": "Healthcare and artificial intelligence",
+   "title": "Health Guard",
+   "subtitle": "AI-Driven Geospatial Intelligence for Community Health Protection",
+   "contentsLine": "AI risk mapping for rural community health",
+   "authors": "Santhi Priya K",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "image": {
+    "src": "images/health-guard-banner.jpg",
+    "alt": "Health Guard banner: a health volunteer with a tablet, a laptop showing a village health risk map in green, yellow and red zones, and villagers. Steps: health data collection, AI risk analysis, geographical risk mapping, early alerts and preventive action."
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "People in rural villages and remote areas often have limited access to healthcare and awareness of health problems. As a result, symptoms may go unnoticed, and people may not receive medical attention on time. Health Guard addresses this issue by connecting community health volunteers, AI-based analysis and geographical mapping. Volunteers conduct health camps, interact with residents, note their symptoms and enter the details into the website. AI agents analyse the recorded symptoms to identify possible health concerns and assess the health-risk status of each area. Health Guard displays locations on a GPS-based map using three colour zones: green for low risk, yellow for medium risk and red for high risk. This visual representation helps users identify areas that may need attention. The platform is designed to share area-wise reports with government authorities so they can review the risk status and plan suitable action. Based on these reports, authorities may arrange medical camps, provide healthcare support and take preventive measures. The main aim of Health Guard is to improve health awareness, support early identification of possible health risks and help communities receive timely medical attention."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Healthcare is one of the major concerns in rural villages and remote areas, where people often have limited access to medical facilities and health awareness. According to the Ministry of Health and Family Welfare's 2023–24 report, India has 1,67,230 rural Sub-Centres, 25,785 Primary Health Centres and 5,639 Community Health Centres. However, many people still face difficulties in accessing timely medical support and regular health check-ups. Common symptoms may remain unnoticed until their condition becomes serious. Health volunteers conduct medical camps to identify health problems, but maintaining records and identifying areas that need more attention can be difficult. Without proper information about health status of each area, it becomes challenging for government authorities to plan medical camps and provide necessary healthcare support.",
+      "Consider a village where several people are experiencing similar symptoms, but the problem is not identified or reported properly. The people may not know where to seek medical help, and authorities may not be aware that the area needs attention. This is where Health Guard comes into the picture. Health Guard is proposed as an AI-powered health risk mapping system that connects community health volunteers, AI agents and geographical mapping. Volunteers can visit villages, conduct health camps, collect people's symptoms and enter the information into the website. AI agents analyse recorded information to identify possible health concerns and assess the risk level of the area. Based on the analysis, displays locations on a GPS-based map using green, yellow and red zones to represent low, medium and high risk respectively. The platform aims to share area-wise reports with government authorities so they can identify locations requiring attention, arrange medical camps and take suitable preventive measures. Through Health Guard, our objective is to improve health awareness, support early identification of potential health risks and help rural communities receive timely healthcare attention."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "Health Guard follows a workflow connecting community health volunteers, AI agents, geographical mapping and government authorities. Health volunteers visit rural villages, conduct health camps, collect residents' symptoms and enter the details into the website. AI agents analyse the recorded information to identify possible health concerns and assess the risk level of each area. The locations are then classified into three categories on a GPS-based interactive map: green for low risk, yellow for medium risk and red for high risk. Area-wise reports help government authorities identify locations that need attention and plan medical camps, healthcare support and preventive measures. Through this process, Health Guard connects ground-level health information with AI analysis and geographical mapping to support better healthcare planning and timely action."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "Health Guard is developed as a prototype to support community health monitoring and early identification of possible health risks. Health volunteers can enter symptoms collected during village health camps, and AI agents analyse the information to identify possible health concerns. Based on the available data, geographical areas are classified into low-, medium- and high-risk zones and displayed in green, yellow and red on the interactive GPS map. The platform also provides area-wise reports to help authorities understand the risk status of different locations and plan medical camps and preventive measures. Validation focuses on checking data entry, AI analysis, risk-zone display and report generation. Further testing with real community health data and feedback from healthcare workers will help evaluate the system's accuracy, usefulness and practical challenges."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "Health Guard uses a web-based architecture connecting the frontend, backend, AI analysis and geographical mapping. React.js and TypeScript provide an interactive interface for volunteers to enter and view health information. The backend manages data processing and communication between system components. AI agents analyse the collected information to identify possible health concerns and assess area-wise risk levels. Leaflet.js displays locations as colour-coded risk zones on an interactive map, making community health information easier to understand and helping identify areas that may need attention."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Timely healthcare is important for rural communities, where access to medical support can be difficult. Health Guard aims to help make better use of available resources by allowing volunteers to record possible health concerns and display risk-prone areas through geographical mapping. Instead of checking scattered records manually, authorities can use area-wise reports to identify where medical camps, medicines and healthcare support may be needed. This can support better planning, reduce unnecessary travel and make more effective use of limited resources. Socially, Health Guard encourages villagers to participate in health camps, understand common health problems and seek medical attention at the right time. It also connects local volunteers with government authorities, helping community health concerns receive attention. By combining health awareness, AI-based analysis and location mapping, Health Guard aims to support preventive healthcare and healthier rural communities."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/health-guard-idea.png",
+     "alt": "The idea of Health Guard, from community health data to healthier communities"
+    },
+    "flow": {
+     "label": "",
+     "src": "images/health-guard-workflow.png",
+     "alt": "Implementation in four parts: community health data collection; AI-based health risk analysis; risk classification and GPS mapping in green, yellow and red; government authorities and preventive action"
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "kagitha.brightyevangeline@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "telugu",
+   "pages": 2,
+   "sample": true,
+   "department": "AI and machine learning",
+   "title": "Teaching a machine to read Telugu",
+   "subtitle": "Turning handwritten forms into text that a computer can search",
+   "contentsLine": "Turning handwritten forms into text",
+   "image": {
+    "crop": "270 520 545 264",
+    "alt": "Glowing neural network in the shape of a brain"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Many offices still collect information on handwritten Telugu forms, and every form must be typed again before it can be used. This project proposes a tool that reads a photo of the form and returns editable text. A person checks the result before it is saved, so the tool assists the clerk and does not replace them. The first version covers printed form fields filled in by hand, not free writing such as letters."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Printed text is easy for a computer to read. Handwriting is harder, because every person shapes letters differently. Telugu adds another challenge: vowel signs join the consonant they follow, so one written shape can carry two sounds.",
+      "A clerk typing hundreds of forms a week will make mistakes, and a wrong digit in a phone number or survey number can delay a service for months. A tool that types the easy parts leaves the clerk free to check the difficult ones."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The user takes a photo with a phone. The system straightens the page, removes shadows and finds each field. It then separates the writing into syllables, not single letters, and a neural network suggests the most likely text for each one. Anything it is unsure about is highlighted. The clerk corrects those words and saves the form."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "The team will test the tool on forms written by people who were not part of the training set. The target is nine syllables in ten read correctly before any office trial begins. The time taken to complete a form with and without the tool will also be compared."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The recognition model is a convolutional neural network trained on labelled images of handwritten syllables. The interface runs in a web browser, so no special equipment is needed. Images are deleted once the clerk approves the text, which keeps personal details from being stored longer than necessary."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Faster data entry can shorten queues and reduce repeat visits. Support for Telugu also means that people can fill in forms in the language they are most comfortable with. The same method could later be adapted to other Indian scripts. These are expected benefits, and the office trial will show how far they hold."
+     ]
+    }
+   ],
+   "end": [
+    [
+     "Department",
+     "AI and machine learning"
+    ],
+    [
+     "Guide",
+     "Name to be added"
+    ]
+   ],
+   "authors": "Author names to be added",
+   "affiliation": ""
+  },
+  {
+   "id": "robot",
+   "pages": 2,
+   "sample": true,
+   "department": "Robotics",
+   "title": "Follow the robot",
+   "subtitle": "A campus guide that walks visitors to the right door",
+   "contentsLine": "A campus guide for visitors",
+   "image": {
+    "crop": "195 408 310 150",
+    "alt": "White robot with glowing orange eyes"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "New students and parents often lose time finding the right building during admissions week. This project proposes a small wheeled robot that asks where a visitor wants to go and leads the way. It speaks Telugu, Hindi and English, slows down when the visitor falls behind and returns to the gate when the trip is over. The first version works on level paths and ground floors only."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "A campus map helps only when you know where you are standing. Signboards help only when you can read the language they are written in. Volunteers do a good job, but they are few and the busiest days are also the hottest.",
+      "A guide that moves with the visitor solves a simple problem in a direct way. It also gives students a working machine on which to study sensors, planning and human interaction."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The visitor speaks or taps a destination. The robot finds its own position on a stored map, plans the shortest safe path and begins to move. A laser sensor watches for people and obstacles. If someone steps in front, the robot stops, waits and plans again. A rear camera checks that the visitor is still following."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "Testing will begin in an empty corridor and move to a busy one only after the robot stops safely every time. The team will record how many trips finish without help, how long each takes and whether visitors would use the robot again."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The base uses two powered wheels and one support wheel. A single-board computer handles mapping and speech, while a separate controller looks after the motors and the emergency stop button. Keeping these apart means the robot can always be halted, even if the main program fails."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "The robot can support visitors who find signs hard to read, including older people and those new to the language. It can also free volunteers for questions that need a person. The design uses common parts, so other colleges could build their own version."
+     ]
+    }
+   ],
+   "end": [
+    [
+     "Department",
+     "Robotics"
+    ],
+    [
+     "Guide",
+     "Name to be added"
+    ]
+   ],
+   "authors": "Author names to be added",
+   "affiliation": ""
+  },
+  {
+   "id": "arm",
+   "pages": 2,
+   "sample": true,
+   "department": "Mechanical engineering",
+   "title": "The arm that sorts",
+   "subtitle": "A desktop robot that picks, checks and places small parts",
+   "contentsLine": "Picks, checks and places small parts",
+   "image": {
+    "crop": "700 436 386 187",
+    "alt": "Robotic arm reaching towards a glass panel"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Small workshops usually sort parts by hand, which is slow and tiring. This project proposes a desktop robotic arm with a camera that picks up a part, checks its shape and places it in the correct tray. It is meant for light parts such as washers, clips and plastic caps. The aim is a machine that a small workshop could afford to build and repair."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Sorting looks simple, but attention drops after an hour of repeating the same movement. That is when a bent clip slips into the good tray and causes trouble later on the assembly line.",
+      "Large factories use industrial robots for this work. These machines are too costly and too big for a small unit. A light arm, built from parts that can be replaced locally, could fill the gap."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "Parts arrive on a flat tray under a camera. The software finds the outline of each part and compares it with a stored reference. The arm then moves above the part, closes its two-finger grip, lifts and turns to the right tray. A part that matches nothing goes to a separate tray for a person to inspect."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "The team will sort a mixed batch of good and faulty parts by hand and then by machine. Speed, missed faults and good parts wrongly rejected will be counted for both. The arm will also run for a full working day to check for overheating and loose joints."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The arm has five joints driven by servo motors and a frame made from 3D-printed and aluminium parts. Image processing runs on a small computer beside the arm. A guard stops the motors at once if a hand enters the working area."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "A machine that takes over dull work can reduce strain and let workers move to checking and assembly. Fewer faulty parts also means less waste. Because the drawings and part list will be shared, students and local workshops can improve the design together."
+     ]
+    }
+   ],
+   "end": [
+    [
+     "Department",
+     "Mechanical engineering"
+    ],
+    [
+     "Guide",
+     "Name to be added"
+    ]
+   ],
+   "authors": "Author names to be added",
+   "affiliation": ""
+  },
+  {
+   "id": "cloud",
+   "pages": 2,
+   "sample": true,
+   "department": "Computer science",
+   "title": "A small cloud of our own",
+   "subtitle": "Retired lab computers, joined together for student projects",
+   "contentsLine": "Retired lab computers, joined together",
+   "image": {
+    "crop": "480 346 490 237",
+    "alt": "Server rack with orange lights"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Final-year projects often need more computing power than a laptop can give, and rented servers cost money every month. This project proposes a shared campus cluster built from computers that laboratories have already retired. Students book a time slot, upload their program and collect the results. The system is meant for learning and research, not for storing personal or official records."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "When a laboratory is upgraded, the old computers usually go into storage. One of them alone is slow. Eight of them, sharing the work, can finish a job that would keep a laptop busy all night.",
+      "A cluster also teaches skills that are hard to learn from a book. Students see how work is divided, what happens when a machine fails and why cooling matters."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "A student signs in, chooses a free slot and submits a job. A main computer places the job in a queue and sends parts of it to the machines that are free. If one machine stops, its share is passed to another. When the job is complete, the student receives a message and downloads the result."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "The team will run the same set of programs on a laptop and on the cluster and compare the time taken. One machine will be switched off in the middle of a job to confirm that the work still finishes. Power use will be measured throughout."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "All machines run Linux and are linked by a wired network. Programs run inside containers, so one student's work cannot affect another's. Accounts are limited by time and storage to keep the queue fair, and files are removed after a fixed period."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Reusing old computers delays electronic waste and lowers the cost of advanced project work. Students without a powerful laptop gain the same chance as everyone else. Older machines use more electricity for the work they do, so the study will weigh the savings against the power bill."
+     ]
+    }
+   ],
+   "end": [
+    [
+     "Department",
+     "Computer science"
+    ],
+    [
+     "Guide",
+     "Name to be added"
+    ]
+   ],
+   "authors": "Author names to be added",
+   "affiliation": ""
+  },
+  {
+   "id": "hill",
+   "pages": 2,
+   "sample": true,
+   "department": "Civil engineering",
+   "title": "Mapping the hill",
+   "subtitle": "Using drone photos to measure land that is hard to walk on",
+   "contentsLine": "Measuring difficult land with drone photos",
+   "image": {
+    "crop": "30 715 340 164",
+    "alt": "Orange wireframe model of a hill"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Before a road or drain is built on a slope, the ground has to be measured. Walking a steep site with survey equipment is slow and can be unsafe after rain. This project proposes a method that turns overlapping drone photos into a 3D surface model. Engineers can then study slopes and water flow on a screen and plan the ground survey better."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "A traditional survey records selected points, and the ground between them is estimated. On an uneven hill, the estimate can miss a gully that later washes out the road.",
+      "A drone can photograph the same hill in a single visit. Because each point appears in several photos, software can work out its height. The result is a surface with far more detail than a set of separate points."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The team marks a few control points on the ground and measures them accurately. The drone flies a planned grid and takes photos that overlap. Software matches common features, builds the 3D surface and fits it to the control points. The final model gives contours, slopes and likely paths for rainwater."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "Several extra points will be measured on the ground but kept out of the model. Comparing their true height with the height shown by the model will give a fair measure of error. The flight will be repeated after the rains to see whether changes in the slope can be detected."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The method uses a camera drone, satellite positioning for the control points and photogrammetry software. Flights will follow the current drone rules and take place only with permission from the land owner. Results are saved in formats that common design software can open."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Better maps can lead to safer roads and drains, and survey teams spend less time on unstable ground. Villages on slopes could be checked again after heavy rain. The method supports the work of trained surveyors and does not replace a certified survey."
+     ]
+    }
+   ],
+   "end": [
+    [
+     "Department",
+     "Civil engineering"
+    ],
+    [
+     "Guide",
+     "Name to be added"
+    ]
+   ],
+   "authors": "Author names to be added",
+   "affiliation": ""
+  }
+ ],
+ "submit": {
+  "title": "Send us your project",
+  "intro": "Finished or half finished, if you learned something from it, we want to print it.",
+  "items": [
+   [
+    "Title and authors",
+    "Full names, department and guide"
+   ],
+   [
+    "Images",
+    "One main picture and up to two diagrams, sent as original files"
+   ],
+   [
+    "Outline",
+    "The whole project in about 150 words"
+   ],
+   [
+    "Introduction",
+    "The problem, and who it affects"
+   ],
+   [
+    "Conceptual Model",
+    "How your idea works, step by step"
+   ],
+   [
+    "Experimental Validation",
+    "What you tested, or plan to test"
+   ],
+   [
+    "Technology Model",
+    "Tools, materials and software"
+   ],
+   [
+    "Economic and Social Impact",
+    "Who benefits, with sources for any figures"
+   ]
+  ],
+  "contactTitle": "Send it to the editors",
+  "contactText": "Email address and closing date to be added"
+ },
+ "back": {
+  "image": {
+   "crop": "0 965 1086 345",
+   "alt": "University campus"
+  }
+ }
+}

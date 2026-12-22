@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Innovations editor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--o:#de6618;--deep:#b04605;--ink:#272725;--mist:#f6efec;--line:#ddd3cf;--ok:#2f7d32;--warn:#a3281b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:15px/1.45 Commissioner,"Open Sans",system-ui,sans-serif;color:var(--ink);background:#fff;display:grid;grid-template-rows:auto 1fr;height:100dvh}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:1px}
+button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;font-weight:500}
+button:hover{background:var(--mist)}button.go{background:var(--o);border-color:var(--o);color:#1d1c1b;font-weight:700}button.go:hover{background:#ef7a2c}
+button.dark{background:var(--ink);border-color:var(--ink);color:#fff}button.small{min-height:32px;padding:0 10px;font-size:13px}
+button:disabled{opacity:.4;cursor:default}
+header.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);background:#fff}
+header.bar h1{font-size:19px;font-weight:900;letter-spacing:-.02em;margin:0 12px 0 0}header.bar h1 i{font-style:normal;color:var(--o)}
+#status{flex:1;font-size:13.5px;color:#6b605b}
+main{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.05fr);min-height:0}
+nav.side{border-right:1px solid var(--line);overflow:auto;padding:10px 8px;background:#fbf8f7}
+nav.side h2{font-size:12.5px;font-weight:700;color:#7a6e69;margin:14px 8px 4px}
+nav.side a{display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.side a:hover{background:var(--mist)}nav.side a[aria-current]{background:var(--ink);color:#fff}
+nav.side a .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ok)}nav.side a .dot.w{background:var(--o)}nav.side a .dot.s{background:#b9aea9}
+nav.side .add{margin:6px 8px;width:calc(100% - 16px)}
+#form{overflow:auto;padding:18px 22px 60px}
+#form h2{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:0 0 4px}
+#form .hint{color:#6b605b;font-size:13.5px;margin:0 0 14px}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:12px 14px 14px;margin:0 0 14px}
+legend{font-weight:700;padding:0 6px}
+label.f{display:block;margin:0 0 12px}label.f>span{display:flex;justify-content:space-between;gap:8px;font-weight:500;font-size:14px;margin-bottom:4px}
+label.f small{font-weight:400;color:#6b605b}
+input[type=text],input[type=password],input:not([type]),textarea,select{width:100%;border:1px solid #cfc4c0;border-radius:6px;padding:9px 10px;font-size:16px;background:#fff}
+textarea{resize:vertical;min-height:90px;line-height:1.5}
+.count{font-size:12.5px;font-weight:700;border-radius:20px;padding:1px 8px;background:#e8f2e8;color:var(--ok);white-space:nowrap}
+.count.over{background:#fbe5e2;color:var(--warn)}.count.under{background:#fdf0e3;color:var(--deep)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:6px;margin-bottom:6px;align-items:center}
+.img{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
+.img .thumb{width:150px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:6px;background:#f1ebe8 center/contain no-repeat}
+.img .note{font-size:12.5px;margin:4px 0 0}
+.note.bad{color:var(--warn)}.note.good{color:var(--ok)}
+.fit{border-radius:8px;padding:10px 12px;margin:0 0 14px;font-size:14px}
+.fit.ok{background:#e8f2e8;color:#1f5a22}.fit.bad{background:#fbe5e2;color:#7d1f15}.fit.mid{background:#fdf0e3;color:#7a3a0e}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+#pv{display:flex;flex-direction:column;border-left:1px solid var(--line);min-height:0;background:#d9d8d5}
+#pv .ph{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--line);font-size:13.5px}
+#pv iframe{flex:1;border:0;width:100%;min-height:0}
+dialog{border:0;border-radius:10px;padding:22px;max-width:560px;width:calc(100% - 24px);box-shadow:0 20px 60px rgb(0 0 0/.3)}
+dialog::backdrop{background:rgb(30 25 22/.45)}
+dialog h2{margin:0 0 8px;font-size:21px}dialog ol{padding-left:20px}dialog li{margin-bottom:6px}
+.banner{background:#fdf0e3;border-bottom:1px solid #f0cfb3;padding:8px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+#tabs{display:none}
+@media (max-width:1100px){main{grid-template-columns:200px minmax(0,1fr)}#pv{display:none}body.show-pv #pv{display:flex;position:fixed;inset:0;z-index:5}body.show-pv #pvclose{display:inline-flex}#pvbtn{display:inline-flex}}
+@media (min-width:1101px){#pvbtn,#pvclose{display:none}}
+@media (max-width:700px){main{grid-template-columns:1fr}nav.side{border-right:0;border-bottom:1px solid var(--line);max-height:34vh}#form{padding:14px}}
+</style></head><body>
+<header class="bar">
+  <h1>INN<i>O</i>VATIONS editor</h1>
+  <span id="status" aria-live="polite">Loading…</span>
+  <button id="undo" class="small" title="Undo (Ctrl+Z)">Undo</button>
+  <button id="pvbtn" class="small">Preview</button>
+  <button id="download" class="small" title="Download content.json as a backup">Download backup</button>
+  <button id="openfile" class="small" title="Load a content.json backup">Load backup</button><input id="file" type="file" accept=".json,application/json" hidden>
+  <button id="publish" class="go">Publish</button>
+</header>
+<main>
+  <nav class="side" id="side" aria-label="Magazine parts"></nav>
+  <section id="form" aria-live="off"></section>
+  <section id="pv" aria-label="Live preview"><div class="ph"><b>Live preview</b><span id="pvinfo" style="flex:1;color:#6b605b"></span><button id="pvclose" class="small" style="display:none">Close preview</button></div><iframe id="frame" title="Magazine preview" src="index.html?preview"></iframe></section>
+</main>
+
+<dialog id="pub">
+  <h2>Publish to the live site</h2>
+  <p style="margin:0 0 12px">This saves your changes to GitHub. GitHub Pages then updates the magazine in 1–2 minutes.</p>
+  <form id="pubform" method="dialog">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <label class="f"><span>GitHub owner</span><input id="owner" autocomplete="off"></label>
+      <label class="f"><span>Repository</span><input id="repo" autocomplete="off"></label>
+    </div>
+    <label class="f"><span>Branch</span><input id="branch" autocomplete="off"></label>
+    <label class="f"><span>GitHub access token <small><a href="#" id="howtoken">How to get one</a></small></span><input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+    <label style="display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:14px"><input type="checkbox" id="remember" style="width:20px;height:20px"> Remember the token on this computer only</label>
+    <label class="f"><span>What did you change? <small>optional</small></span><input id="msg" placeholder="For example: Added the drone mapping project"></label>
+    <p id="puberr" class="note bad" style="margin:0 0 10px"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="pubcancel">Cancel</button><button type="submit" class="go" id="pubgo">Publish now</button></div>
+  </form>
+</dialog>
+<dialog id="tokenhelp">
+  <h2>Getting a GitHub access token</h2>
+  <ol>
+    <li>Sign in to GitHub, then open <b>Settings</b>, <b>Developer settings</b>, <b>Personal access tokens</b>, <b>Fine-grained tokens</b>, and click <b>Generate new token</b>.</li>
+    <li>Give it a name, such as <i>Innovations editor</i>, and an expiry date.</li>
+    <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick the magazine's repository.</li>
+    <li>Under <b>Permissions</b>, set <b>Contents</b> to <b>Read and write</b>. Nothing else is needed.</li>
+    <li>Click <b>Generate token</b> and paste it into the editor.</li>
+  </ol>
+  <p>Treat the token like a password. Only tick "Remember" on your own computer. If it leaks, delete it in the same GitHub page.</p>
+  <div style="text-align:right"><button class="dark" id="tokenok">Got it</button></div>
+</dialog>
+
+<script src="render.js"></script>
+<script>
+{
+// ---------- The agreed project format ----------
+const FORMAT={4:{'Outline of the Innovation':200,Introduction:300,'Conceptual Model':150,'Experimental Validation':150,'Technology Model':100,'Economic and Social Impact':150},
+              2:{'Outline of the Innovation':75,Introduction:95,'Conceptual Model':65,'Experimental Validation':55,'Technology Model':50,'Economic and Social Impact':60}};
+const SECTIONS=Object.keys(FORMAT[4]),TITLE_MAX=12,MAX_IMAGES=2;
+const KEY='innovations-editor-draft',SET='innovations-editor-settings';
+const $=i=>document.getElementById(i),esc=Magazine.esc,words=Magazine.word;
+let C=null,live='',sel='issue',hist=[],fit={},frameReady=false;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+// ---------- Loading ----------
+fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{
+  live=t;const draft=store.get(KEY);C=JSON.parse(t);
+  if(draft&&JSON.stringify(draft.content)!==JSON.stringify(C)){
+    const b=document.createElement('div');b.className='banner';b.innerHTML=`<span>You have unpublished changes from <b>${esc(new Date(draft.at).toLocaleString())}</b>.</span><button class="small dark" id="keep">Continue editing them</button><button class="small" id="drop">Start again from the live magazine</button>`;
+    document.body.insertBefore(b,document.querySelector('main'));document.body.style.gridTemplateRows='auto auto 1fr';
+    $('keep').onclick=()=>{C=draft.content;hist=[JSON.stringify(C)];b.remove();document.body.style.gridTemplateRows='';draw();send()};
+    $('drop').onclick=()=>{store.del(KEY);b.remove();document.body.style.gridTemplateRows='';draw()};
+  }
+  hist=[JSON.stringify(C)];draw();send();status();
+}).catch(e=>{$('status').textContent='Could not load content.json. Open the editor from the magazine\'s website, not as a file.'});
+
+// ---------- Saving drafts and undo ----------
+let saveT;
+function changed(redraw){
+  clearTimeout(saveT);saveT=setTimeout(()=>{const s=JSON.stringify(C);if(hist.at(-1)!==s){hist.push(s);if(hist.length>60)hist.shift()}
+    const ok=store.set(KEY,{at:Date.now(),content:C});status(ok?'':'Draft too large to keep in this browser (big pictures). Publish or download a backup soon.')},400);
+  if(redraw)draw();else side();send();
+}
+function status(extra){const dirty=JSON.stringify(C)!==JSON.stringify(JSON.parse(live||'{}'));
+  $('status').textContent=extra||(dirty?'Unpublished changes, saved as a draft in this browser':'Up to date with the live magazine');$('undo').disabled=hist.length<2}
+$('undo').onclick=()=>{if(hist.length<2)return;hist.pop();C=JSON.parse(hist.at(-1));store.set(KEY,{at:Date.now(),content:C});draw();send();status()};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('undo').click()}});
+addEventListener('beforeunload',e=>{clearTimeout(saveT);store.set(KEY,{at:Date.now(),content:C})});
+
+// ---------- Live preview ----------
+let sendT;
+function send(){clearTimeout(sendT);sendT=setTimeout(()=>{if(frameReady&&C)$('frame').contentWindow.postMessage({type:'magazine:content',content:C,ref:refOf(sel)},location.origin)},500)}
+const refOf=s=>s.startsWith('p:')?s.slice(2):s.startsWith('l:')?s.slice(2):({welcome:'welcome',contents:'contents',submit:'submit'})[s]||'';
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};
+  if(d.type==='magazine:ready'){frameReady=true;send()}
+  if(d.type==='magazine:report'){fit=d.fit||{};$('pvinfo').textContent=d.pages+' pages';side();const f=document.querySelector('[data-fit]');if(f)fitNote(f)}});
+$('pvbtn').onclick=()=>document.body.classList.add('show-pv');$('pvclose').onclick=()=>document.body.classList.remove('show-pv');
+
+// ---------- Side list ----------
+function projState(P){const f=fit[P.id];if(P.sample)return 's';if(!f)return '';return f.pages>f.target||f.scale<94||imgCount(P)>MAX_IMAGES?'w':''}
+function side(){
+  const it=(k,t,d='')=>`<a href="#" data-k="${esc(k)}"${sel===k?' aria-current="true"':''}>${d?`<span class="dot ${d}"></span>`:'<span class="dot"></span>'}${esc(t)}</a>`;
+  $('side').innerHTML=`<h2>Issue</h2>${it('issue','Issue details and cover')}
+  <h2>Opening pages</h2>${C.leaders.map(L=>it('l:'+L.id,L.label||L.name)).join('')}${it('welcome','Welcome page')}${it('contents','Contents page')}
+  <h2>Projects</h2>${C.projects.map(P=>it('p:'+P.id,P.title||'Untitled project',projState(P))).join('')}<button class="add small" id="addp">+ Add a project</button>
+  <h2>Closing pages</h2>${it('submit','Send us your project')}${it('back','Back cover')}
+  <p style="font-size:12px;color:#7a6e69;margin:14px 8px">Green: fits. Orange: needs attention. Grey: sample text.</p>`;
+  $('side').querySelectorAll('[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();sel=a.dataset.k;draw();document.body.classList.remove('show-pv');$('frame').contentWindow?.postMessage({type:'magazine:go',ref:refOf(sel)},location.origin)});
+  $('addp').onclick=()=>{const id='project-'+Date.now().toString(36);C.projects.push(blank(id));sel='p:'+id;changed(true)};
+}
+const blank=id=>({id,pages:4,sample:false,department:'',title:'New project',subtitle:'',authors:'',affiliation:'Dr. RVR NRI Institute of Technology, Deemed to be University',contentsLine:'',image:null,
+  sections:SECTIONS.map(h=>({heading:h,paragraphs:[]})),figures:null,end:[['Department',''],['Guide','']]});
+
+// ---------- Form helpers ----------
+// A field is bound to a path inside the content, such as ['projects',2,'title']
+const get=p=>p.reduce((o,k)=>o?.[k],C),put=(p,v)=>{const o=get(p.slice(0,-1));o[p.at(-1)]=v};
+let F;const part=html=>F.insertAdjacentHTML('beforeend',html);let uid=0;
+function countBadge(n,max,min){if(!max)return `<span class="count">${n} words</span>`;const c=n>max*1.1?'over':min&&n<min?'under':'';return `<span class="count ${c}">${n} / ${max} words</span>`}
+function text(label,path,o={}){const id='f'+(uid++),v=get(path)??'';part(`<label class="f"><span>${esc(label)}${o.max?countBadge(words(v),o.max):o.help?`<small>${esc(o.help)}</small>`:''}</span><input id="${id}" value="${esc(v)}"${o.ph?` placeholder="${esc(o.ph)}"`:''}></label>`);
+  const i=$(id);i.oninput=()=>{put(path,i.value);if(o.max)i.previousElementSibling.lastElementChild.outerHTML=countBadge(words(i.value),o.max);changed()}}
+function paras(label,path,o={}){const id='f'+(uid++),v=(get(path)||[]).join('\n\n');
+  part(`<label class="f"><span>${esc(label)}${countBadge(words(v),o.max,o.max?Math.round(o.max*.75):0)}</span><textarea id="${id}" rows="${o.rows||6}" placeholder="${esc(o.ph||'Leave an empty line between paragraphs.')}">${esc(v)}</textarea></label>`);
+  const t=$(id);t.oninput=()=>{put(path,t.value.split(/\n\s*\n/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean));t.previousElementSibling.lastElementChild.outerHTML=countBadge(words(t.value),o.max,o.max?Math.round(o.max*.75):0);changed()}}
+function pairs(label,path,a='Label',b='Text'){const id='f'+(uid++);part(`<fieldset id="${id}"><legend>${esc(label)}</legend></fieldset>`);
+  const fs=$(id),list=()=>get(path)||[],drawRows=()=>{fs.querySelectorAll('.row,.addrow').forEach(x=>x.remove());
+    list().forEach((r,i)=>{fs.insertAdjacentHTML('beforeend',`<div class="row"><input aria-label="${esc(a)}" value="${esc(r[0])}" placeholder="${esc(a)}"><input aria-label="${esc(b)}" value="${esc(r[1])}" placeholder="${esc(b)}"><button type="button" class="small" aria-label="Remove row">Remove</button></div>`);
+      const row=fs.lastElementChild,[x,y]=row.querySelectorAll('input');x.oninput=()=>{r[0]=x.value;changed()};y.oninput=()=>{r[1]=y.value;changed()};row.querySelector('button').onclick=()=>{list().splice(i,1);drawRows();changed()}});
+    fs.insertAdjacentHTML('beforeend','<button type="button" class="small addrow">+ Add a row</button>');fs.querySelector('.addrow').onclick=()=>{if(!get(path))put(path,[]);list().push(['','']);drawRows();changed()}};drawRows()}
+function choose(label,path,opts,after){const id='f'+(uid++),v=get(path);part(`<label class="f"><span>${esc(label)}</span><select id="${id}">${opts.map(([k,t])=>`<option value="${esc(k)}"${String(v)===String(k)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`);
+  const s=$(id);s.onchange=()=>{put(path,typeof v==='number'?+s.value:s.value==='true'?true:s.value==='false'?false:s.value);changed(after)}}
+// Pictures: upload a file (resized in the browser), or keep a part cut from the cover
+function image(label,path,o={}){const id='f'+(uid++),im=get(path);
+  const src=im?.src||'',isCrop=!!im?.crop;
+  part(`<fieldset><legend>${esc(label)}</legend><div class="img"><div class="thumb" id="${id}t"></div><div>
+    <div class="tools"><button type="button" class="small dark" id="${id}u">${src||isCrop?'Replace picture':'Add picture'}</button>${o.optional&&(src||isCrop)?`<button type="button" class="small" id="${id}x">Remove</button>`:''}<input type="file" id="${id}f" accept="image/png,image/jpeg,image/webp" hidden></div>
+    <label class="f" style="margin:0"><span>Description for screen readers <small>what the picture shows</small></span><input id="${id}a" value="${esc(im?.alt||'')}"></label>
+    <p class="note" id="${id}n">${isCrop?'This picture is a part of the cover.':''}</p></div></div></fieldset>`);
+  const t=$(id+'t');
+  if(src)t.style.backgroundImage=`url("${src.replace(/"/g,'')}")`;else if(isCrop){t.textContent='Part of cover';t.style.cssText+=';display:grid;place-items:center;font-size:12px;color:#7a6e69'}
+  if(src&&o.ratio){const p=new Image();p.onload=()=>ratioNote($(id+'n'),p.naturalWidth,p.naturalHeight,o.ratio);p.src=src}
+  $(id+'a').oninput=e=>{if(!get(path))return;get(path).alt=e.target.value;changed()};
+  $(id+'u').onclick=()=>$(id+'f').click();
+  if($(id+'x'))$(id+'x').onclick=()=>{put(path,null);changed(true)};
+  $(id+'f').onchange=async e=>{const f=e.target.files[0];if(!f)return;$(id+'n').textContent='Preparing the picture…';
+    try{const r=await shrink(f,o.maxW||2000);put(path,{src:r.url,alt:get(path)?.alt||'',file:r.name});changed(true)}catch(err){$(id+'n').textContent='That file could not be read as a picture.';$(id+'n').className='note bad'}}}
+function ratioNote(n,w,h,r){const ok=Math.abs(w/h-r)<.08;n.className='note '+(ok?'good':'bad');n.textContent=`${w} × ${h} pixels. `+(ok?'Good 16:9 landscape shape.':'Not 16:9 landscape. It still works, but crop it to 16:9 (for example 1920 × 1080) for the agreed format.')+(w<1600?' It is quite small; use one at least 1600 pixels wide.':'')}
+function shrink(file,maxW){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),p=new Image();p.onerror=rej;p.onload=()=>{
+  const k=Math.min(1,maxW/p.naturalWidth),w=Math.round(p.naturalWidth*k),h=Math.round(p.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(p,0,0,w,h);URL.revokeObjectURL(u);
+  const png=file.type==='image/png'&&file.size<1.5e6,url=png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.86);
+  const base=file.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'picture';
+  res({url,name:`images/${base}-${Date.now().toString(36)}.${png?'png':'jpg'}`})};p.src=u})}
+const imgCount=P=>(P.image?1:0)+(P.figures?.idea?.src?1:0)+(P.figures?.flow?.src?1:0);
+
+// ---------- One form per part of the magazine ----------
+function draw(){if(!C)return;side();F=$('form');F.innerHTML='';uid=0;
+  const I=['issue'];
+  if(sel==='issue'){part(`<h2>Issue details and cover</h2><p class="hint">These appear on the cover, the top of every page and the back cover.</p>`);
+    text('Magazine name',[...I,'name']);text('Issue date',[...I,'date'],{help:'shown at the bottom of every page'});text('Tagline',[...I,'tagline']);text('Motto (back cover)',[...I,'motto']);
+    text('University name',[...I,'university']);text('Second line',[...I,'universityLine']);text('Website',[...I,'website']);
+    coverField();logoField();return}
+  if(sel.startsWith('l:')){const i=C.leaders.findIndex(L=>L.id===sel.slice(2)),P=['leaders',i];if(i<0){sel='issue';return draw()}
+    part(`<h2>${esc(C.leaders[i].label)}</h2><p class="hint">A thank-you page. Keep the three paragraphs short: about 100 words in all.</p>`);
+    text('Title shown in the orange band',[...P,'label']);text('Name',[...P,'name']);text('Role',[...P,'role']);text('University line',[...P,'affiliation']);
+    text('Quote beside the photo',[...P,'quote'],{max:14});paras('Thank-you message',[...P,'paragraphs'],{max:110,rows:7});text('Signed by',[...P,'signoff']);
+    portrait(P);return}
+  if(sel==='welcome'){const P=['welcome'];part(`<h2>Welcome page</h2>`);text('Headline',[...P,'title'],{max:TITLE_MAX});text('Intro line',[...P,'intro'],{max:25});paras('Welcome text',[...P,'paragraphs'],{max:180,rows:8});pairs('Editors and credits',[...P,'credits'],'Role','Name');return}
+  if(sel==='contents'){part(`<h2>Contents page</h2><p class="hint">Page numbers and the list of projects update by themselves. Change each project's line in the contents from its own form.</p>`);
+    text('Heading',['contents','title']);text('Leaders entry: title',['contents','leadersEntry','title']);text('Leaders entry: line',['contents','leadersEntry','line']);text('Send-us entry: line',['submit','tocLine'],{ph:'What to include for the next issue'});return}
+  if(sel==='submit'){const P=['submit'];part(`<h2>Send us your project</h2>`);text('Heading',[...P,'title']);text('Intro line',[...P,'intro']);pairs('What to include',[...P,'items'],'Item','Details');text('Contact heading',[...P,'contactTitle']);text('Contact details',[...P,'contactText'],{help:'email address and closing date'});return}
+  if(sel==='back'){part(`<h2>Back cover</h2><p class="hint">The name, motto, university and website come from Issue details.</p>`);image('Picture above the university name',['back','image'],{ratio:16/5});return}
+  if(sel.startsWith('p:')){const i=C.projects.findIndex(P=>P.id===sel.slice(2));if(i<0){sel='issue';return draw()}projectForm(i)}}
+
+function coverField(){const im={src:C.issue.cover,alt:'Cover'};part(`<fieldset><legend>Cover picture</legend><div class="img"><div class="thumb" style="aspect-ratio:3/4;background-image:url('${esc(C.issue.cover)}')"></div><div><div class="tools"><button type="button" class="small dark" id="cu">Replace cover</button><input type="file" id="cf" accept="image/png,image/jpeg" hidden></div><p class="note">Portrait, 3:4, at least 1500 × 2000 pixels. Some inside pictures are cut from the cover, so check them in the preview after replacing it.</p></div></div></fieldset>`);
+  $('cu').onclick=()=>$('cf').click();$('cf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const r=await shrink(f,1800);C.issue.cover=r.url;C.issue._coverFile=r.name;changed(true)}}
+function logoField(){part(`<fieldset><legend>Logo</legend><div class="img"><div class="thumb" style="background-image:url('${esc(C.issue.logo)}')"></div><div><div class="tools"><button type="button" class="small dark" id="lu">Replace logo</button><input type="file" id="lf" accept="image/png" hidden></div><p class="note">A PNG with a transparent background, at least 1000 pixels wide.</p></div></div></fieldset>`);
+  $('lu').onclick=()=>$('lf').click();$('lf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const r=await shrink(f,1400);C.issue.logo=r.url;C.issue._logoFile=r.name;changed(true)}}
+function portrait(P){const L=get(P);part(`<fieldset><legend>Portrait</legend><div class="img"><div class="thumb" style="aspect-ratio:4/5;background-image:url('${esc(L.image)}')"></div><div><div class="tools"><button type="button" class="small dark" id="pu">Replace portrait</button><input type="file" id="pf" accept="image/png,image/jpeg" hidden></div><p class="note">Upright photo, head and shoulders, at least 800 pixels wide.</p></div></div></fieldset>`);
+  $('pu').onclick=()=>$('pf').click();$('pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const r=await shrink(f,1000);L.image=r.url;L._file=r.name;changed(true)}}
+
+function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.pages===2?2:4];
+  part(`<h2>${esc(p.title||'Untitled project')}</h2><p class="hint">Agreed format: 4 pages, title up to ${TITLE_MAX} words, at most ${MAX_IMAGES} pictures in 16:9 landscape.</p><div class="fit" data-fit="${esc(p.id)}"></div>
+    <div class="tools"><button type="button" class="small" id="up">Move up</button><button type="button" class="small" id="down">Move down</button><button type="button" class="small" id="del" style="color:var(--warn)">Delete project</button></div>`);
+  fitNote(F.querySelector('[data-fit]'));
+  $('up').disabled=i===0;$('down').disabled=i===C.projects.length-1;
+  $('up').onclick=()=>{C.projects.splice(i-1,0,C.projects.splice(i,1)[0]);changed(true)};$('down').onclick=()=>{C.projects.splice(i+1,0,C.projects.splice(i,1)[0]);changed(true)};
+  $('del').onclick=()=>{if(!$('del').dataset.sure){$('del').dataset.sure=1;$('del').textContent='Click again to delete';return}C.projects.splice(i,1);sel='contents';changed(true)};
+  part('<fieldset id="fsA"><legend>Title block</legend></fieldset>');const keep=F;F=$('fsA');
+  text('Department or subject label',[...P,'department']);text('Title',[...P,'title'],{max:TITLE_MAX});text('Subtitle',[...P,'subtitle'],{max:15});
+  text('Authors',[...P,'authors'],{ph:'Name, Name'});text('Institution line',[...P,'affiliation']);text('Line in the contents page',[...P,'contentsLine'],{help:'short, optional'});
+  choose('Length',[...P,'pages'],[[4,'4 pages (agreed format)'],[2,'2 pages (short project)']],true);
+  choose('Status',[...P,'sample'],[[false,'Real project'],[true,'Sample text (shows "Sample text" on its pages)']]);F=keep;
+  part('<fieldset id="fsI"><legend>Pictures</legend><p class="hint" style="margin-top:0">Up to 2 in all. The first is the main picture at the top of the first page. The second is a block diagram shown large on the last page.</p></fieldset>');F=$('fsI');
+  image('Main picture (16:9 landscape)',[...P,'image'],{ratio:16/9,optional:true});
+  if(!p.figures)p.figures={heading:'From Imagination to Implementation',idea:null,flow:null,caption:''};
+  image('Block diagram (16:9 landscape)',[...P,'figures','flow'],{ratio:16/9,optional:true});
+  text('Label above the diagram',[...P,'figures','flow','label'],{help:'leave empty if the picture has its own title'});
+  if(p.figures.idea){image('Extra diagram (older layout: counts as a third picture)',[...P,'figures','idea'],{optional:true});}
+  text('Diagram heading',[...P,'figures','heading']);text('Caption under the diagram',[...P,'figures','caption'],{max:15});
+  if(imgCount(p)>MAX_IMAGES)part(`<p class="note bad">This project has ${imgCount(p)} pictures. The agreed format allows ${MAX_IMAGES}. Remove one.</p>`);F=keep;
+  part('<fieldset id="fsT"><legend>Sections</legend><p class="hint" style="margin-top:0">Leave an empty line between paragraphs. The count turns orange below 75 per cent of the limit and red above 110 per cent.</p></fieldset>');F=$('fsT');
+  SECTIONS.forEach(h=>{let j=p.sections.findIndex(s=>s.heading===h||(h==='Outline of the Innovation'&&['Outline','Abstract'].includes(s.heading)));if(j<0){p.sections.push({heading:h,paragraphs:[]});j=p.sections.length-1}
+    paras(h,[...P,'sections',j,'paragraphs'],{max:lim[h],rows:h==='Introduction'?10:6})});
+  const extra=p.sections.filter(s=>!SECTIONS.includes(s.heading)&&!['Outline','Abstract'].includes(s.heading));if(extra.length)part(`<p class="note">Other sections kept from the original: ${extra.map(s=>esc(s.heading)).join(', ')}.</p>`);F=keep;
+  pairs('Details at the end',[...P,'end'],'Label','Text');
+  const total=p.sections.reduce((n,s)=>n+words((s.paragraphs||[]).join(' ')),0),max=Object.values(lim).reduce((a,b)=>a+b);
+  part(`<p class="hint">Total: <b>${total}</b> of about ${max} words.</p>`)}
+function fitNote(el){if(!el)return;const f=fit[el.dataset.fit],p=C.projects.find(x=>x.id===el.dataset.fit);if(!f){el.className='fit';el.textContent='Checking how it fits…';return}
+  if(f.pages>f.target){el.className='fit bad';el.textContent=`Too long: it needs more than ${f.target} pages even with smaller text. Shorten the text.`}
+  else if(f.scale<94){el.className='fit mid';el.textContent=`Fits ${f.target} pages, but the text is shrunk to ${f.scale}% on this screen. Cutting about ${Math.round((100-f.scale)*1.6*(f.target===4?10:5))} words would bring it back to full size.`}
+  else{el.className='fit ok';el.textContent=`Fits exactly ${f.target} pages at ${f.scale}% text size on this screen.`}
+  if(p&&imgCount(p)>MAX_IMAGES){el.textContent+=` It has ${imgCount(p)} pictures; the format allows ${MAX_IMAGES}.`;if(el.className==='fit ok')el.className='fit mid'}}
+
+// ---------- Backups ----------
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,1)],{type:'application/json'}));a.download='content.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('openfile').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.projects||!j.issue)throw 0;C=j;changed(true);status('Backup loaded. Publish to make it live.')}catch(err){status('That file is not a magazine backup.')}};
+
+// ---------- Publishing to GitHub (one commit with all changed files) ----------
+const guess=()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/);return {owner:m?m[1]:'',repo:m?location.pathname.split('/')[1]:''}};
+$('publish').onclick=()=>{const s=store.get(SET)||{},g=guess();$('owner').value=s.owner||g.owner;$('repo').value=s.repo||g.repo;$('branch').value=s.branch||'main';$('token').value=s.token||'';$('remember').checked=!!s.token;$('puberr').textContent='';$('pubgo').disabled=false;$('pub').showModal()};
+$('pubcancel').onclick=()=>$('pub').close();
+$('howtoken').onclick=e=>{e.preventDefault();$('tokenhelp').showModal()};$('tokenok').onclick=()=>$('tokenhelp').close();
+const b64=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=32768)o+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(o)};
+$('pubform').onsubmit=async e=>{e.preventDefault();const o=$('owner').value.trim(),r=$('repo').value.trim(),br=$('branch').value.trim()||'main',tk=$('token').value.trim();
+  if(!o||!r||!tk){$('puberr').textContent='Fill in the owner, repository and token.';return}
+  store.set(SET,{owner:o,repo:r,branch:br,token:$('remember').checked?tk:''});
+  $('pubgo').disabled=true;$('puberr').className='note';$('puberr').textContent='Publishing…';
+  const api=(path,opt={})=>fetch(`https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}/${path}`,{...opt,headers:{Authorization:'Bearer '+tk,Accept:'application/vnd.github+json','Content-Type':'application/json'}}).then(async x=>{if(!x.ok){const t=await x.json().catch(()=>({}));throw new Error(x.status+' '+(t.message||''))}return x.json()});
+  try{
+    const out=JSON.parse(JSON.stringify(C)),files=[];
+    const take=(holder,key,name)=>{const v=holder?.[key];if(typeof v==='string'&&v.startsWith('data:')){files.push([name,v.split(',')[1]]);holder[key]=name}};
+    take(out.issue,'cover',out.issue._coverFile||'images/cover.jpg');take(out.issue,'logo',out.issue._logoFile||'images/logo.png');delete out.issue._coverFile;delete out.issue._logoFile;
+    out.leaders.forEach(L=>{take(L,'image',L._file||`images/${L.id}.jpg`);delete L._file});
+    const im=x=>{if(x?.src?.startsWith('data:')){take(x,'src',x.file||`images/picture-${Date.now().toString(36)}.jpg`)}if(x)delete x.file};
+    out.projects.forEach(P=>{im(P.image);im(P.figures?.idea);im(P.figures?.flow);if(P.figures&&!P.figures.idea&&!P.figures.flow)P.figures=null});
+    im(out.welcome?.image);im(out.back?.image);
+    const json=JSON.stringify(out,null,1);files.push(['content.json',b64(json)]);
+    const ref=await api(`git/ref/heads/${encodeURIComponent(br)}`),head=await api(`git/commits/${ref.object.sha}`);
+    const tree=[];for(const [path,content] of files){const bl=await api('git/blobs',{method:'POST',body:JSON.stringify({content,encoding:'base64'})});tree.push({path,mode:'100644',type:'blob',sha:bl.sha})}
+    const t=await api('git/trees',{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree})});
+    const c=await api('git/commits',{method:'POST',body:JSON.stringify({message:$('msg').value.trim()||'Update magazine content from the editor',tree:t.sha,parents:[ref.object.sha]})});
+    await api(`git/refs/heads/${encodeURIComponent(br)}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+    C=out;live=json;store.del(KEY);hist=[json];draw();send();status('Published. The live magazine updates in 1–2 minutes.');$('pub').close();$('msg').value='';
+  }catch(err){$('puberr').className='note bad';$('puberr').textContent='Could not publish: '+err.message+'. Check the token has Contents read and write access to this repository.';$('pubgo').disabled=false}};
+}
+</script>
+</body></html>
