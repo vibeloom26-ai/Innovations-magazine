@@ -55,14 +55,18 @@ dialog h2{margin:0 0 8px;font-size:21px}dialog ol{padding-left:20px}dialog li{ma
 .banner{background:#fdf0e3;border-bottom:1px solid #f0cfb3;padding:8px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
 #tabs{display:none}
 @media (max-width:1100px){main{grid-template-columns:200px minmax(0,1fr)}#pv{display:none}body.show-pv #pv{display:flex;position:fixed;inset:0;z-index:5}body.show-pv #pvclose{display:inline-flex}#pvbtn{display:inline-flex}}
-@media (min-width:1101px){#pvbtn,#pvclose{display:none}}
+@media (min-width:1101px){body.show-pv #pv{position:fixed;inset:0;z-index:5;display:flex}body.show-pv #pvclose{display:inline-flex}}
+#pvclose{display:none}body.show-pv #pvclose{display:inline-flex}
+#status.unsaved{color:var(--deep);font-weight:700}#status.saved{color:var(--ok);font-weight:500}
+.steps{display:flex;gap:4px;font-size:12.5px;color:#7a6e69;margin-right:6px}.steps b{color:var(--ink)}
+@keyframes nudge{50%{box-shadow:0 0 0 4px rgb(222 102 24/.5)}}#save.nudge{animation:nudge .5s 3}
 @media (max-width:700px){main{grid-template-columns:1fr}nav.side{border-right:0;border-bottom:1px solid var(--line);max-height:34vh}#form{padding:14px}}
 </style></head><body>
 <header class="bar">
   <h1>INN<i>O</i>VATIONS editor</h1>
-  <span id="status" aria-live="polite">Loading…</span>
+  <span id="status" aria-live="polite">Loading…</span><span class="steps" aria-hidden="true">Edit › Preview › <b>Save</b> › Publish</span>
   <button id="undo" class="small" title="Undo (Ctrl+Z)">Undo</button>
-  <button id="pvbtn" class="small">Preview</button>
+  <button id="pvbtn" class="small" title="See the magazine full size">Preview</button><button id="save" class="dark" title="Save (Ctrl+S)">Save</button>
   <button id="download" class="small" title="Download content.json as a backup">Download backup</button>
   <button id="openfile" class="small" title="Load a content.json backup">Load backup</button><input id="file" type="file" accept=".json,application/json" hidden>
   <button id="publish" class="go">Publish</button>
@@ -70,7 +74,7 @@ dialog h2{margin:0 0 8px;font-size:21px}dialog ol{padding-left:20px}dialog li{ma
 <main>
   <nav class="side" id="side" aria-label="Magazine parts"></nav>
   <section id="form" aria-live="off"></section>
-  <section id="pv" aria-label="Live preview"><div class="ph"><b>Live preview</b><span id="pvinfo" style="flex:1;color:#6b605b"></span><button id="pvclose" class="small" style="display:none">Close preview</button></div><iframe id="frame" title="Magazine preview" src="index.html?preview"></iframe></section>
+  <section id="pv" aria-label="Live preview"><div class="ph"><b>Live preview</b><span id="pvinfo" style="flex:1;color:#6b605b"></span><button id="pvclose" class="small dark">Close preview</button></div><iframe id="frame" title="Magazine preview" src="index.html?preview"></iframe></section>
 </main>
 
 <dialog id="pub">
@@ -112,7 +116,7 @@ const FORMAT={4:{'Outline of the Innovation':200,Introduction:300,'Conceptual Mo
 const SECTIONS=Object.keys(FORMAT[4]),TITLE_MAX=12,MAX_IMAGES=2;
 const KEY='innovations-editor-draft',SET='innovations-editor-settings';
 const $=i=>document.getElementById(i),esc=Magazine.esc,words=Magazine.word;
-let C=null,live='',sel='issue',hist=[],fit={},frameReady=false;
+let C=null,live='',saved='',sel='issue',hist=[],fit={},frameReady=false;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 // ---------- Loading ----------
@@ -121,24 +125,30 @@ fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw n
   if(draft&&JSON.stringify(draft.content)!==JSON.stringify(C)){
     const b=document.createElement('div');b.className='banner';b.innerHTML=`<span>You have unpublished changes from <b>${esc(new Date(draft.at).toLocaleString())}</b>.</span><button class="small dark" id="keep">Continue editing them</button><button class="small" id="drop">Start again from the live magazine</button>`;
     document.body.insertBefore(b,document.querySelector('main'));document.body.style.gridTemplateRows='auto auto 1fr';
-    $('keep').onclick=()=>{C=draft.content;hist=[JSON.stringify(C)];b.remove();document.body.style.gridTemplateRows='';draw();send()};
-    $('drop').onclick=()=>{store.del(KEY);b.remove();document.body.style.gridTemplateRows='';draw()};
+    $('keep').onclick=()=>{C=draft.content;saved=JSON.stringify(C);hist=[saved];b.remove();document.body.style.gridTemplateRows='';draw();send()};
+    $('drop').onclick=()=>{store.del(KEY);C=JSON.parse(live);saved=JSON.stringify(C);hist=[saved];b.remove();document.body.style.gridTemplateRows='';draw();send();status()};
   }
-  hist=[JSON.stringify(C)];draw();send();status();
+  saved=JSON.stringify(C);hist=[saved];draw();send();status();
 }).catch(e=>{$('status').textContent='Could not load content.json. Open the editor from the magazine\'s website, not as a file.'});
 
 // ---------- Saving drafts and undo ----------
 let saveT,note='';
 function changed(redraw){
-  clearTimeout(saveT);saveT=setTimeout(()=>{const s=JSON.stringify(C);if(hist.at(-1)!==s){hist.push(s);if(hist.length>60)hist.shift()}
-    const ok=store.set(KEY,{at:Date.now(),content:C});status(ok?note:'Draft too large to keep in this browser (big pictures). Publish or download a backup soon.')},400);
+  clearTimeout(saveT);saveT=setTimeout(()=>{const s=JSON.stringify(C);if(hist.at(-1)!==s){hist.push(s);if(hist.length>60)hist.shift()}status(note)},300);
   if(redraw)draw();else side();send();
 }
-function status(extra){if(extra&&extra===note)note='';const dirty=JSON.stringify(C)!==JSON.stringify(JSON.parse(live||'{}'));
-  $('status').textContent=extra||(dirty?'Unpublished changes, saved as a draft in this browser':'Up to date with the live magazine');$('undo').disabled=hist.length<2}
-$('undo').onclick=()=>{if(hist.length<2)return;hist.pop();C=JSON.parse(hist.at(-1));store.set(KEY,{at:Date.now(),content:C});draw();send();status()};
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('undo').click()}});
-addEventListener('beforeunload',e=>{clearTimeout(saveT);store.set(KEY,{at:Date.now(),content:C})});
+// Three states: unsaved edits, saved but not yet live, and up to date with the live magazine
+const isUnsaved=()=>C&&JSON.stringify(C)!==saved;
+function status(extra){if(extra&&extra===note)note='';if(!C)return;const un=isUnsaved(),off=saved!==JSON.stringify(JSON.parse(live||'{}'));const st=$('status');
+  st.className=un?'unsaved':off?'saved':'';
+  st.textContent=extra||(un?'Unsaved changes. Check the preview, then click Save.':off?'Saved in this browser. When the preview looks right, click Publish.':'Up to date with the live magazine.');
+  $('undo').disabled=hist.length<2;$('save').disabled=!un}
+function save(){if(!isUnsaved())return;const ok=store.set(KEY,{at:Date.now(),content:C});if(!ok){status('Could not save: the pictures are too large for this browser. Download a backup, or publish now.');return}
+  saved=JSON.stringify(C);status()}
+$('save').onclick=save;
+$('undo').onclick=()=>{if(hist.length<2)return;hist.pop();C=JSON.parse(hist.at(-1));draw();send();status()};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save();return}if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('undo').click()}});
+addEventListener('beforeunload',e=>{if(isUnsaved()){e.preventDefault();e.returnValue=''}});
 
 // ---------- Live preview ----------
 let sendT;
@@ -147,7 +157,7 @@ const refOf=s=>s.startsWith('p:')?s.slice(2):s.startsWith('l:')?s.slice(2):({wel
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};
   if(d.type==='magazine:ready'){frameReady=true;send()}
   if(d.type==='magazine:report'){fit=d.fit||{};$('pvinfo').textContent=d.pages+' pages';side();const f=document.querySelector('[data-fit]');if(f)fitNote(f)}});
-$('pvbtn').onclick=()=>document.body.classList.add('show-pv');$('pvclose').onclick=()=>document.body.classList.remove('show-pv');
+$('pvbtn').onclick=()=>{document.body.classList.add('show-pv');send()};$('pvclose').onclick=()=>document.body.classList.remove('show-pv');addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('show-pv')});
 
 // ---------- Side list ----------
 function projState(P){const f=fit[P.id];if(P.sample)return 's';if(!f)return '';return f.pages>f.target||imgCount(P)>MAX_IMAGES?'w':''}
@@ -347,7 +357,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=
 
 // ---------- Publishing to GitHub (one commit with all changed files) ----------
 const guess=()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/);return {owner:m?m[1]:'',repo:m?location.pathname.split('/')[1]:''}};
-$('publish').onclick=()=>{const s=store.get(SET)||{},g=guess();$('owner').value=s.owner||g.owner;$('repo').value=s.repo||g.repo;$('branch').value=s.branch||'main';$('token').value=s.token||'';$('remember').checked=!!s.token;$('puberr').textContent='';$('pubgo').disabled=false;$('pub').showModal()};
+$('publish').onclick=()=>{if(isUnsaved()){status('Save your changes first, then check the preview and publish.');$('save').classList.remove('nudge');void $('save').offsetWidth;$('save').classList.add('nudge');return}const s=store.get(SET)||{},g=guess();$('owner').value=s.owner||g.owner;$('repo').value=s.repo||g.repo;$('branch').value=s.branch||'main';$('token').value=s.token||'';$('remember').checked=!!s.token;$('puberr').textContent='';$('pubgo').disabled=false;$('pub').showModal()};
 $('pubcancel').onclick=()=>$('pub').close();
 $('howtoken').onclick=e=>{e.preventDefault();$('tokenhelp').showModal()};$('tokenok').onclick=()=>$('tokenhelp').close();
 const b64=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=32768)o+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(o)};
@@ -373,7 +383,7 @@ $('pubform').onsubmit=async e=>{e.preventDefault();const o=$('owner').value.trim
       const c=await api('git/commits',{method:'POST',body:JSON.stringify({message:$('msg').value.trim()||'Update magazine content from the editor',tree:t.sha,parents:[ref.object.sha]})});
       await api(`git/refs/heads/${encodeURIComponent(br)}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});break}
       catch(err){if(n<3&&/^(409|422)/.test(err.message)){$('puberr').textContent='GitHub was busy, trying again…';await new Promise(r=>setTimeout(r,1500*(n+1)));continue}throw err}}
-    C=out;live=json;store.del(KEY);hist=[json];draw();send();status('Published. The live magazine updates in 1–2 minutes.');$('pub').close();$('msg').value='';
+    C=out;live=json;saved=json;store.del(KEY);hist=[json];draw();send();status('Published. The live magazine updates in 1–2 minutes.');$('pub').close();$('msg').value='';
   }catch(err){$('puberr').className='note bad';$('puberr').textContent='Could not publish: '+err.message+(/^(401|403|404)/.test(err.message)?'. Check the token has Contents read and write access to this repository.':'. Your changes are still saved here; try Publish again in a minute.');$('pubgo').disabled=false}};
 }
 </script>
