@@ -168,8 +168,10 @@ function build(m){
   items.forEach((it,i)=>{const out=[];if(it.matches('.project'))fit(it,out);else{const p=newPage(it.className+' '+it.id,it);p.append(...it.cloneNode(true).childNodes);book.append(p);out.push(p);
       // Fixed text size on every page: a long contents list continues on the next page; any other page that is too long is reported
       if(!('plain' in p.dataset)&&bottom(p)>p.offsetHeight-62){const ol=p.querySelector('ol.toc');
-        if(ol&&ol.children.length>2){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>In this issue, continued</h2><ol class="toc"></ol>';book.append(q);
-          const ol2=q.querySelector('ol');while(bottom(p)>p.offsetHeight-62&&ol.children.length>2)ol2.prepend(ol.lastElementChild);out.push(q)}
+        if(ol&&ol.children.length>2){let cur=p,list=ol;
+          // Move entries to a "continued" page until each page fits; add more continued pages if needed
+          while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>In this issue, continued</h2><ol class="toc"></ol>';book.append(q);
+            const ol2=q.querySelector('ol');while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2)ol2.prepend(list.lastElementChild);out.push(q);cur=q;list=ol2}}
         else OVER.push((p.querySelector('h2')?.textContent||it.id).trim())}}
     // The back cover must be the back of the last sheet: if needed, an empty inside back cover goes before it (no text, header or footer)
     if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.push(n);owner.push(i-1)}

@@ -341,8 +341,8 @@ function fitNote(el){if(!el)return;const f=fit[el.dataset.fit],p=C.projects.find
 let wordTarget=null;
 const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 const loadMammoth=()=>window.mammoth?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=MAMMOTH;s.onload=ok;s.onerror=()=>no(new Error('The Word reader could not load. Check your internet connection.'));document.head.append(s)});
-const NAMES=[['Outline of the Innovation',/^(outline( of the innovation)?|abstract)$/],['Introduction',/^introduction$/],['Conceptual Model',/^conceptual model$/],['Experimental Validation',/^experimental validation$/],
-  ['Technology Model',/^technology model$/],['Economic and Social Impact',/^economic and social impact$/],['FIG',/^from imagination to implementation$/],['References',/^references?$/]];
+const NAMES=[['Outline of the Innovation',/^(outline( of)?( the)?( new)? innovation|outline|abstract)$/],['Introduction',/^introduction$/],['Conceptual Model',/^conceptual model$/],['Experimental Validation',/^experimental validation$/],
+  ['Technology Model',/^technology model$/],['Economic and Social Impact',/^economic and social impact$/],['FIG',/^(from )?imagin(ation|ary) to implementation$/],['References',/^references?$/]];
 const clean=s=>s.replace(/\s+/g,' ').replace(/([a-z])\.([A-Z][a-z])/g,'$1. $2').trim();
 const key=s=>clean(s).toLowerCase().replace(/^[\d.\s)]+/,'').replace(/[:.]$/,'').trim();
 const titleCase=s=>s===s.toUpperCase()&&/[A-Z]{3}/.test(s)?s.toLowerCase().replace(/\b([a-z])/g,(m,c)=>c.toUpperCase()).replace(/\b(Ai|Gps|Iot|Ml|Ui|Api)\b/g,m=>m.toUpperCase()):s;
@@ -352,7 +352,15 @@ async function importWord(file,targetId){if(targetId&&C.projects.find(P=>P.id===
   try{await loadMammoth();
     const res=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});
     const doc=new DOMParser().parseFromString(res.value,'text/html');
-    const post=[],pre=[],secs={},order=[],figs={imgs:[],labels:[],caption:''},mainImgs=[];let cur=null,lastLabel='';
+    // A line break inside a paragraph (often "Name ⏎ email") becomes a space, so the words don't run together
+    doc.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
+    // Bullet lists: one paragraph per point. Tables: one paragraph, each row as "first cell: other cells"
+    doc.querySelectorAll('body > ul, body > ol').forEach(l=>{const ps=[...l.querySelectorAll(':scope > li')].map(li=>{const p=doc.createElement('p');p.textContent='\u2022 '+clean(li.textContent);return p});l.replaceWith(...ps)});
+    doc.querySelectorAll('body > table').forEach(t=>{const rows=[...t.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>clean(c.textContent)).filter(Boolean));
+      const head=t.querySelector('tr')&&[...t.querySelector('tr').children].every(c=>c.tagName==='TH'||c.querySelector('strong'));const body=(head?rows.slice(1):rows).filter(r=>r.length);
+      const imgs=[...t.querySelectorAll('img')];const p=doc.createElement('p');p.textContent=body.map(r=>r[0]+(r.length>1?': '+r.slice(1).join(', '):'')).join('; ')+(body.length?'.':'');
+      t.replaceWith(...imgs.map(i=>{const q=doc.createElement('p');q.append(i);return q}),...(body.length?[p]:[]))});
+    let last=null;const post=[],pre=[],secs={},order=[],figs={imgs:[],labels:[],caption:''},mainImgs=[];let cur=null,lastLabel='';
     for(const n of doc.body.children){
       const imgs=[...n.querySelectorAll('img')],t=clean(n.textContent||'');
       for(const im of imgs){if(cur==='FIG'||(cur&&mainImgs.length))figs.imgs.push({src:im.src,label:lastLabel});else mainImgs.push(im.src);lastLabel=''}
@@ -361,15 +369,16 @@ async function importWord(file,targetId){if(targetId&&C.projects.find(P=>P.id===
       if(hit&&t.split(' ').length<=6){cur=hit[0];if(cur!=='FIG'&&!secs[cur]){secs[cur]=[];order.push(cur)}continue}
       if(cur==='FIG'){const k=key(t).replace(/^[\u2193\s]+/,'');if(/^(imagination|implementation|\u2193)$/.test(k)||t==='\u2193'){if(k!=='\u2193'&&k)lastLabel=k[0].toUpperCase()+k.slice(1);continue}
         if(n.querySelector('em')&&clean(n.querySelector('em').textContent)===t){figs.caption=t;continue}
-        post.push(t);continue}
-      if(cur&&cur!=='FIG')secs[cur].push(t);else if(!cur)pre.push(t)}
+        post.push(t);last=post;continue}
+      if(cur&&cur!=='FIG'){secs[cur].push(t);last=secs[cur]}else if(!cur)pre.push(t)}
     // Name and email at the very end of the document
-    const contact={};const tail=post.length?post:order.length?secs[order.at(-1)]:[];
-    while(tail.length){const t=tail.at(-1);if(/\S+@\S+\.\S+/.test(t)&&t.split(' ').length<=4){contact.email=t.match(/\S+@\S+\.\S+/)[0];tail.pop()}else if(t.split(' ').length<=6&&!/[.!?]$/.test(t)){contact.name=contact.name||t.replace(/\s*\.\s*$/,'');tail.pop()}else break}
+    const contact={};const tail=last||[];
+    while(tail.length){const t=tail.at(-1);if(/\S+@\S+\.\S+/.test(t)&&t.split(' ').length<=8){contact.email=t.match(/\S+@\S+\.\S+/)[0];const nm=clean(t.replace(/\S+@\S+\.\S+/,'').replace(/^(e-?mail|contact)\s*:?/i,''));if(nm&&nm.split(' ').length<=5&&!contact.name)contact.name=nm.replace(/[,;:]$/,'');tail.pop()}else if(t.split(' ').length<=6&&!/[.!?]$/.test(t)){contact.name=contact.name||t.replace(/\s*\.\s*$/,'');tail.pop()}else break}
     const em=pre.find(t=>/\S+@\S+\.\S+/.test(t));if(em&&!contact.email)contact.email=em.match(/\S+@\S+\.\S+/)[0];
     // Title and subtitle: the first lines before the first section
     const lines=pre.filter(t=>!/\S+@\S+\.\S+/.test(t));let title='',subtitle='',authors=contact.name||'';
     if(lines[0]){const m=lines[0].match(/^([^:]{2,60}):\s*(.+)$/);if(m){title=titleCase(m[1]);subtitle=m[2]}else title=titleCase(lines[0])}
+    if(!subtitle&&lines[1]&&(/[.!?]$/.test(lines[1])||lines[1].split(' ').length>6)){subtitle=lines[1].replace(/\.$/,'');lines.splice(1,1)}
     if(lines[1]&&!authors){authors=lines[1].split(',')[0].trim()}
     const P=targetId?C.projects.find(x=>x.id===targetId):blank('project-'+Date.now().toString(36));
     const keepTitle=!title&&P.title&&P.title!=='New project';
