@@ -24,6 +24,8 @@ nav.side h2{font-size:12.5px;font-weight:700;color:#7a6e69;margin:14px 8px 4px}
 nav.side a{display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px}
 nav.side a:hover{background:var(--mist)}nav.side a[aria-current]{background:var(--ink);color:#fff}
 nav.side a .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ok)}nav.side a .dot.w{background:var(--o)}nav.side a .dot.s{background:#b9aea9}
+nav.side .prow{display:flex;align-items:center;gap:2px}nav.side .prow a{flex:1}
+nav.side .pdel{min-height:30px;padding:0 8px;font-size:12px;border-color:transparent;background:none;color:#8a7f7a}nav.side .pdel:hover{color:var(--warn);border-color:#f0c2bb;background:#fdf1ef}nav.side .pdel.sure{background:var(--warn);border-color:var(--warn);color:#fff}
 nav.side .add{margin:6px 8px;width:calc(100% - 16px)}
 #form{overflow:auto;padding:18px 22px 60px}
 #form h2{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:0 0 4px}
@@ -153,10 +155,14 @@ function side(){
   const it=(k,t,d='')=>`<a href="#" data-k="${esc(k)}"${sel===k?' aria-current="true"':''}>${d?`<span class="dot ${d}"></span>`:'<span class="dot"></span>'}${esc(t)}</a>`;
   $('side').innerHTML=`<h2>Issue</h2>${it('issue','Issue details and cover')}
   <h2>Opening pages</h2>${C.leaders.map(L=>it('l:'+L.id,L.label||L.name)).join('')}${it('welcome','Welcome page')}${it('contents','Contents page')}
-  <h2>Projects</h2>${C.projects.map(P=>it('p:'+P.id,P.title||'Untitled project',projState(P))).join('')}<button class="add small" id="addp">+ Add a project</button><button class="add small dark" id="impw">Upload a Word document</button><input type="file" id="wordfile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+  <h2>Projects</h2>${C.projects.map(P=>`<div class="prow">${it('p:'+P.id,P.title||'Untitled project',projState(P))}<button type="button" class="pdel" data-del="${esc(P.id)}" title="Delete this project" aria-label="Delete ${esc(P.title||'project')}">Delete</button></div>`).join('')}<button class="add small" id="addp">+ Add a project</button><button class="add small dark" id="impw">Upload a Word document</button><input type="file" id="wordfile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
   <h2>Closing pages</h2>${it('submit','Send us your project')}${it('back','Back cover')}
   <p style="font-size:12px;color:#7a6e69;margin:14px 8px">Green: fits. Orange: needs attention. Grey: sample text.</p>`;
   $('side').querySelectorAll('[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();sel=a.dataset.k;draw();document.body.classList.remove('show-pv');$('frame').contentWindow?.postMessage({type:'magazine:go',ref:refOf(sel)},location.origin)});
+  $('side').querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();
+    if(!b.classList.contains('sure')){$('side').querySelectorAll('.pdel.sure').forEach(x=>{x.classList.remove('sure');x.textContent='Delete'});b.classList.add('sure');b.textContent='Sure?';return}
+    const i=C.projects.findIndex(P=>P.id===b.dataset.del);if(i<0)return;const t=C.projects[i].title;C.projects.splice(i,1);if(sel==='p:'+b.dataset.del)sel='contents';changed(true);
+    status(`Deleted "${t}". Click Undo to bring it back, or Publish to make it final.`)});
   $('impw').onclick=()=>{wordTarget=null;$('wordfile').value='';$('wordfile').click()};
   $('wordfile').onchange=e=>{const f=e.target.files[0];if(f)importWord(f,wordTarget)};
   $('addp').onclick=()=>{const id='project-'+Date.now().toString(36);C.projects.push(blank(id));sel='p:'+id;changed(true)};
@@ -242,7 +248,7 @@ function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.page
   fitNote(F.querySelector('[data-fit]'));
   $('up').disabled=i===0;$('down').disabled=i===C.projects.length-1;
   $('up').onclick=()=>{C.projects.splice(i-1,0,C.projects.splice(i,1)[0]);changed(true)};$('down').onclick=()=>{C.projects.splice(i+1,0,C.projects.splice(i,1)[0]);changed(true)};
-  $('del').onclick=()=>{if(!$('del').dataset.sure){$('del').dataset.sure=1;$('del').textContent='Click again to delete';return}C.projects.splice(i,1);sel='contents';changed(true)};
+  $('del').onclick=()=>{if(!$('del').dataset.sure){$('del').dataset.sure=1;$('del').textContent='Click again to delete';return}const t=p.title;C.projects.splice(i,1);sel='contents';changed(true);status(`Deleted "${t}". Click Undo to bring it back, or Publish to make it final.`)};
   part('<fieldset id="fsA"><legend>Title block</legend></fieldset>');const keep=F;F=$('fsA');
   text('Department or subject label',[...P,'department']);text('Title',[...P,'title'],{max:TITLE_MAX});text('Subtitle',[...P,'subtitle'],{max:15});
   text('Authors',[...P,'authors'],{ph:'Name, Name',help:'shown in the Contact box at the end'});text('Line in the contents page',[...P,'contentsLine'],{help:'short, optional'});
