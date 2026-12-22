@@ -8,7 +8,8 @@
 /* ---------- TEMPLATE SETTINGS: change these once, every page follows ---------- */
 :root{color-scheme:light;--text:13.5px;--line:1.415;--title:40px;--intro:18px;--head:15.5px;
 --orange:#de6618;--deep:#b04605;--ink:#272725;--paper:#fcf8f7;--mist:#f1e7e4;--rule:#cfc4c0;--cover:url("cover.jpg")}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+button,nav,#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 html,body{height:100%}
 body{margin:0;height:100dvh;background:linear-gradient(160deg,#e6e5e2,#cfcecb) #d9d8d5;color:var(--ink);font:16px/1.5 Commissioner,"Open Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden}
 button,a{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
