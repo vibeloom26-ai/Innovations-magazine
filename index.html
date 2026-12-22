@@ -70,7 +70,11 @@ nav button:hover{background:#45423f}nav button:disabled{opacity:.35;cursor:defau
 #where{min-width:112px;text-align:center;font-variant-numeric:tabular-nums}
 .wide nav{position:fixed;inset:0;pointer-events:none;padding:0;display:block}.wide nav>*{position:absolute;pointer-events:auto}
 .wide nav button{width:44px;padding:0;font-size:0;border-radius:50%}.wide nav button::before{font-size:22px;line-height:1;content:attr(data-i)}
-.wide #prev{left:5px;top:calc(50% - 22px)}.wide #next{right:5px;top:calc(50% - 22px)}.wide #view{right:5px;bottom:58px}.wide #full{right:5px;bottom:8px}.wide #where{left:3px;bottom:12px;min-width:0;width:50px;font-size:13px;line-height:1.2}
+.wide #prev{left:5px;top:calc(50% - 22px)}.wide #next{right:5px;top:calc(50% - 22px)}.wide #view{right:5px;bottom:58px}.wide #full{right:5px;bottom:8px}.wide #zoom{right:5px;top:8px}.wide #rot{right:5px;top:58px}
+.small:not(.wide) nav{gap:4px;padding:6px 6px max(8px,env(safe-area-inset-bottom))}.small:not(.wide) nav button{width:44px;padding:0;font-size:0;border-radius:50%}.small:not(.wide) nav button::before{font-size:21px;line-height:1;content:attr(data-i)}.small:not(.wide) #where{min-width:0;flex:1;font-size:13px}
+#stage{touch-action:none}.zoomed #stage{cursor:grab}
+/* Turned sideways by the page itself, where the phone cannot lock its rotation */
+html.rot body{position:fixed;top:0;left:100vw;width:100vh!important;height:100vw!important;transform:rotate(90deg);transform-origin:0 0}.wide #where{left:3px;bottom:12px;min-width:0;width:50px;font-size:13px;line-height:1.2}
 /* Phone: each article is one page that scrolls, at reading size */
 .phone{--text:16px;--line:1.55;--title:34px;--intro:20px;--head:19px}
 .phone #stage{--pad:20px}.phone .stack,.phone .pg::after,.phone #view{display:none}
@@ -87,7 +91,7 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
-<nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Click the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="full" data-i="⛶">Full screen</button></nav>
+<nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
 <dialog id="big"><button id="shut">Close</button><img alt=""></dialog>
 
 <!-- ================= MAGAZINE CONTENT =================
@@ -193,7 +197,7 @@ const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=docum
 const items=[...$('source').children];$('source').remove();
 // Pictures cut from the cover: data-crop="x y width height"
 for(const p of items)p.querySelectorAll('[data-crop]').forEach(e=>{const [x,y,w,h]=e.dataset.crop.split(' ').map(Number);e.style.aspectRatio=w+'/'+h;e.style.backgroundSize=108600/w+'% auto';e.style.backgroundPosition=(w<1086?x/(1086-w)*100:0)+'% '+y/(1448-h)*100+'%';if(e.ariaLabel)e.setAttribute('role','img')});
-let pages=[],leaves=[],owner=[],page=1,mode='',want=null,busy=false,run=0,shift=0;
+let pages=[],leaves=[],owner=[],page=1,mode='',want=null,wasLand=null,z=1,px=0,py=0,base=1,bw=1236,busy=false,run=0,shift=0;
 const el=(t,c)=>{const e=document.createElement(t);e.className=c||'';return e};
 function newPage(cls,from){const p=el('section','pg '+cls);for(const k of ['plain','real','note'])if(from&&k in from.dataset)p.dataset[k]=from.dataset[k];return p}
 // Pour a project into pages. Text continues on the next page until it ends.
@@ -236,19 +240,19 @@ function rest(){const s=turned();leaves.forEach((l,i)=>{l.style.zIndex=i<s?i+1:l
 function sizes(){const ph=mode==='phone';stage.style.setProperty('--pw',(ph?stage.clientWidth:600)+'px');stage.style.setProperty('--ph',(ph?stage.clientHeight:800)+'px')}
 function place(){
   sizes();const s=turned(),L=leaves.length,N=pages.length,ph=mode==='phone',two=mode==='two',wide=body.classList.contains('wide');
-  $('fit').style.transform=`scale(${ph?1:Math.min((stage.clientWidth-(wide?108:12))/(two?1236:624),(stage.clientHeight-6)/822)})`;
+  base=Math.min((stage.clientWidth-(wide?108:12))/(two?1236:624),(stage.clientHeight-6)/822);bw=two?1236:624;apply();
   $('sl').style.setProperty('--w',s*1.4+'px');$('sr').style.setProperty('--w',(L-s)*1.4+'px');$('sl').classList.toggle('off',!two||s===0);$('sr').classList.toggle('off',s===L);
   pages.forEach((p,i)=>p.inert=two?Math.floor((i+1)/2)!==s:i+1!==page);
-  $('where').textContent=page===1?'Click the cover':page===N?'Back cover':two?`Pages ${2*s}\u2013${2*s+1}`:`Page ${page} of ${N}`;
+  $('where').textContent=page===1?(matchMedia('(pointer:coarse)').matches?'Tap the cover':'Click the cover'):page===N?'Back cover':two?`Pages ${2*s}\u2013${2*s+1}`:`Page ${page} of ${N}`;
   $('prev').disabled=page===1;$('next').disabled=page===N;$('next').textContent=page===1?'Open':'Next';
-  $('view').title=$('view').textContent=two?'One page':'Two pages';$('full').title='Full screen';$('prev').title='Previous page';$('next').title='Next page';
+  $('view').title=$('view').textContent=two?'One page':'Two pages';$('full').title='Full screen';$('prev').title='Previous page';$('next').title='Next page';$('zoom').dataset.i=z>=3?'−':'+';$('zoom').title=z>=3?'Zoom out':'Zoom in';
   return ph?-stage.clientWidth/2:!two||s===0?-300:s===L?300:0}
 // One tap = one turn. Exactly one sheet moves; every other sheet is still or hidden,
 // even when the contents page jumps far ahead. Taps during a turn are ignored.
 function go(p){
   if(busy)return;const old=turned(),was=page;page=Math.max(1,Math.min(pages.length,p));const s=turned();
   if(s===old){if(page!==was)place();return}
-  busy=true;const me=++run,fwd=s>old,from=shift,to=place(),lo=Math.min(s,old),hi=Math.max(s,old);
+  z=1;px=py=0;busy=true;const me=++run,fwd=s>old,from=shift,to=place(),lo=Math.min(s,old),hi=Math.max(s,old);
   pages[page-1].scrollTop=0;
   const draw=a=>{const m=a<90?lo:hi-1;leaves.forEach((l,i)=>{const still=i===lo-1||i===hi;l.style.visibility=i===m||still?'':'hidden';
     if(i===m)bend(l,i,a);else if(i>=lo&&i<hi)bend(l,i,s>i?180:0);l.style.zIndex=i===m?100:still?1:0})};
@@ -258,23 +262,55 @@ function go(p){
     if(t<D)requestAnimationFrame(frame);else{shift=to;leaves.forEach((l,i)=>bend(l,i,i<s?180:0));rest();setTimeout(()=>{if(me===run)busy=false},200)}};
   draw(fwd?0:180);requestAnimationFrame(()=>requestAnimationFrame(frame))}
 const step=d=>go(mode==='two'?Math.max(1,(turned()+d)*2):page+d);
-function layout(force){const w=innerWidth,h=innerHeight,ph=w<600||h<480;body.classList.toggle('wide',!ph&&w/h>=1.5);
-  const m=ph?'phone':want||'two';if(force||m!==mode)build(m);else if(!busy){shift=place();book.style.transform=`translateX(${shift}px)`}}
+// Zoom: pinch, Ctrl + scroll, or the zoom button. While zoomed, drag to move around the page.
+function apply(){const W=bw*base*z,H=822*base*z,lx=Math.max(0,(W-stage.clientWidth)/2+20),ly=Math.max(0,(H-stage.clientHeight)/2+20);
+  px=Math.max(-lx,Math.min(lx,px));py=Math.max(-ly,Math.min(ly,py));
+  $('fit').style.transform=`translate(${px}px,${py}px) scale(${base*z})`;body.classList.toggle('zoomed',z>1.01)}
+function zoomTo(n,cx=0,cy=0){n=Math.max(1,Math.min(4,n));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;if(z<1.01){z=1;px=py=0}apply();
+  $('zoom').dataset.i=z>=3?'−':'+';$('zoom').title=z>=3?'Zoom out':'Zoom in'}
+const rotated=()=>document.documentElement.classList.contains('rot');
+function layout(force){const R=rotated(),w=R?innerHeight:innerWidth,h=R?innerWidth:innerHeight,small=w<600||h<480,land=w>h;
+  body.classList.toggle('wide',w/h>=1.5);body.classList.toggle('small',small);
+  if(land!==wasLand){want=null;wasLand=land}
+  $('rot').hidden=!(R||(small&&!land)||(matchMedia('(pointer:coarse)').matches&&!land));
+  const m=want||(land?'two':'one');if(force||m!==mode)build(m);else if(!busy){shift=place();book.style.transform=`translateX(${shift}px)`}}
 $('next').onclick=e=>{if(e.detail<2)step(1)};$('prev').onclick=e=>{if(e.detail<2)step(-1)};
 $('view').onclick=()=>{want=mode==='two'?'one':'two';layout()};
 $('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{$('full').hidden=true})};
 if(!document.fullscreenEnabled)$('full').hidden=true;
+$('zoom').onclick=()=>zoomTo(z>=3?1:z<1.9?2:3.2);
+// Rotate: real rotation where the phone allows it (full screen + landscape lock, like a video), otherwise turn the page itself
+$('rot').onclick=async()=>{const d=document,o=screen.orientation;
+  if(rotated()){d.documentElement.classList.remove('rot');return layout()}
+  if(d.fullscreenElement&&o?.type?.startsWith('landscape')){try{o.unlock?.()}catch(e){}d.exitFullscreen().catch(()=>{});return}
+  try{if(d.fullscreenEnabled&&!d.fullscreenElement)await d.documentElement.requestFullscreen({navigationUI:'hide'});await o.lock('landscape')}
+  catch(e){d.documentElement.classList.add('rot');layout()}};
+addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const P=pos(e);zoomTo(z*Math.exp(-e.deltaY/200),P.x,P.y)},{passive:false});
+// Screen position in the book's own directions (they differ when the page is turned sideways)
+function pos(e){const r=stage.getBoundingClientRect();return rotated()?{x:e.clientY-r.top-r.height/2,y:r.right-e.clientX-r.width/2}:{x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2}}
 $('shut').onclick=()=>$('big').close();
 let sx=null,swiped=false;
-stage.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
-stage.addEventListener('pointerup',e=>{const d=e.clientX-sx;if(sx!==null&&Math.abs(d)>45&&e.pointerType!=='mouse'){swiped=true;step(d<0?1:-1)}sx=null});
+const pts=new Map();let pinch=null,drag=null;
+stage.addEventListener('pointerdown',e=>{const P=pos(e);pts.set(e.pointerId,P);swiped=false;
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z,px,py,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};drag=null}
+  else if(pts.size===1){sx=P.x;drag={x:P.x,y:P.y,px,py,moved:0}}});
+stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const P=pos(e);pts.set(e.pointerId,P);
+  if(pinch&&pts.size===2){const [a,b]=[...pts.values()],n=Math.max(1,Math.min(4,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d)),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    z=n;px=mx-(pinch.mx-pinch.px)*n/pinch.z;py=my-(pinch.my-pinch.py)*n/pinch.z;if(z<1.01){z=1;px=py=0}apply();swiped=true}
+  else if(drag&&z>1){px=drag.px+P.x-drag.x;py=drag.py+P.y-drag.y;drag.moved=Math.max(drag.moved,Math.hypot(P.x-drag.x,P.y-drag.y));apply();if(drag.moved>8)swiped=true}});
+const lift=e=>{const P=pts.get(e.pointerId);pts.delete(e.pointerId);
+  if(pinch){if(pts.size<2){pinch=null;zoomTo(z);swiped=true;drag=null}return}
+  if(P&&drag&&z===1&&e.pointerType!=='mouse'&&Math.abs(P.x-sx)>45){swiped=true;step(P.x<sx?1:-1)}drag=null};
+stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);
 stage.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)e.preventDefault();if(swiped){swiped=false;return}
   if(a)return go(+a.dataset.go);
-  const z=e.target.closest('.zoom');if(z){const i=z.querySelector('img'),b=$('big').querySelector('img');b.src=i.src;b.alt=i.alt;b.style.setProperty('--r',i.naturalWidth/i.naturalHeight);return $('big').showModal()}
+  const zb=e.target.closest('.zoom');if(zb){const i=zb.querySelector('img'),b=$('big').querySelector('img');b.src=i.src;b.alt=i.alt;b.style.setProperty('--r',i.naturalWidth/i.naturalHeight);return $('big').showModal()}
   // One tap turns one page: right half goes forward, left half goes back.
-  if(busy||e.detail>1)return;const r=stage.getBoundingClientRect();
-  step(page===1?1:page===pages.length?-1:e.clientX>r.left+r.width/2?1:-1)});
-addEventListener('keydown',e=>{if($('big').open)return;if(e.repeat)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  // While zoomed in, a tap does not turn the page, so you can read and move around freely.
+  if(busy||e.detail>1||z>1)return;
+  step(page===1?1:page===pages.length?-1:pos(e).x>0?1:-1)});
+addEventListener('keydown',e=>{if($('big').open)return;if(e.key==='Escape'&&z>1)return zoomTo(1);if(e.repeat)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+screen.orientation?.addEventListener?.('change',()=>layout());
 let raf;addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>layout())});
 layout(true);
 // Pour the text again once the magazine's own fonts have arrived
