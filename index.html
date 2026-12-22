@@ -168,6 +168,7 @@ function build(m){
   pages.forEach((p,i)=>{
     p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
     if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>${Magazine.esc(ISSUE.name||'').toUpperCase().replace(/O/,'<i>O</i>')}</b><img class="logo" src="logo.png" alt=""></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>${Magazine.esc(ISSUE.date||'')}${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
+  if(PREVIEW)parent.postMessage({type:'magazine:report',fit:FIT,pages:N,over:OVER},location.origin);
   leaves=[];for(let i=0;i<N;i+=m==='two'?2:1){const d=el('div','leaf');d.append(pages[i],m==='two'?pages[i+1]:el('section','pg'));book.append(d);leaves.push(d)}
   page=keep===undefined?1:Math.max(1,Math.min(owner.lastIndexOf(keep)+1,owner.indexOf(keep)+1+off));
   shift=place();book.style.transform=`translateX(${shift}px)`;leaves.forEach((l,i)=>bend(l,i,i<turned()?180:0));rest()}
