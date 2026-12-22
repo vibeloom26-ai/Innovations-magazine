@@ -84,7 +84,7 @@ nav button:hover{background:#45423f}nav button:disabled{opacity:.35;cursor:defau
 #where{min-width:112px;text-align:center;font-variant-numeric:tabular-nums}
 .wide nav{position:fixed;inset:0;pointer-events:none;padding:0;display:block}.wide nav>*{position:absolute;pointer-events:auto}
 .wide nav button{width:44px;padding:0;font-size:0;border-radius:50%}.wide nav button::before{font-size:22px;line-height:1;content:attr(data-i)}
-.wide #stage{--pad:58px}.wide #prev{left:5px;top:calc(50% - 22px)}.wide #next{right:5px;top:calc(50% - 22px)}.wide #view{right:5px;bottom:58px}.wide #full{right:5px;bottom:8px}.wide #zoom{right:5px;top:8px}.wide #rot{right:5px;top:58px}
+.wide #prev{left:5px;top:calc(50% - 22px)}.wide #next{right:5px;top:calc(50% - 22px)}.wide #view{right:5px;bottom:58px}.wide #full{right:5px;bottom:8px}.wide #zoom{right:5px;top:8px}.wide #rot{right:5px;top:58px}
 .small:not(.wide) nav{gap:4px;padding:6px 6px max(8px,env(safe-area-inset-bottom))}.small:not(.wide) nav button{width:44px;padding:0;font-size:0;border-radius:50%}.small:not(.wide) nav button::before{font-size:21px;line-height:1;content:attr(data-i)}.small:not(.wide) #where{min-width:0;flex:1;font-size:13px}
 #stage{touch-action:none}.zoomed #stage{cursor:grab}
 /* Turned sideways by the page itself, where the phone cannot lock its rotation */
@@ -182,7 +182,7 @@ function sizes(){stage.style.setProperty('--pw',PW+'px');stage.style.setProperty
   dyn.textContent=`.pg{clip-path:path("M0 9C50 2 120 0 220 0L${P} 2V798L220 800C120 800 50 798 0 791Z")}.pg:nth-child(2){clip-path:path("M${P} 9C${P-50} 2 ${P-120} 0 ${P-220} 0L0 2V798L${P-220} 800C${P-120} 800 ${P-50} 798 ${P} 791Z")}.pg[data-plain],.phone .pg{clip-path:none}`}
 function place(){
   sizes();const s=turned(),L=leaves.length,N=pages.length,ph=mode==='phone',two=mode==='two',wide=body.classList.contains('wide');
-  bw=two?2*PW+6:PW+6;base=Math.min(stage.clientWidth/bw,stage.clientHeight/806);apply();
+  bw=two?2*PW+6:PW+6;base=Math.min((stage.clientWidth-(wide?96:8))/bw,(stage.clientHeight-6)/806);apply();
   $('sl').style.setProperty('--w',s*1.4+'px');$('sr').style.setProperty('--w',(L-s)*1.4+'px');$('sl').classList.toggle('off',!two||s===0);$('sr').classList.toggle('off',s===L);
   pages.forEach((p,i)=>p.inert=two?Math.floor((i+1)/2)!==s:i+1!==page);
   $('where').textContent=page===1?(matchMedia('(pointer:coarse)').matches?'Tap the cover':'Click the cover'):page===N?'Back cover':two?`Pages ${2*s}\u2013${2*s+1}`:`Page ${page} of ${N}`;
@@ -215,8 +215,9 @@ function layout(force){if(!items.length)return;const R=rotated(),w=R?innerHeight
   body.classList.toggle('wide',w/h>=1.5);body.classList.toggle('small',small);
   if(land!==wasLand){want=null;wasLand=land}
   $('rot').hidden=!(R||(small&&!land)||(matchMedia('(pointer:coarse)').matches&&!land));
-  const m=want||(land?'two':'one'),sw=stage.clientWidth||w,sh=stage.clientHeight||h,np=Math.round(Math.max(m==='two'?520:480,Math.min(m==='two'?940:900,800*sw/sh/(m==='two'?2:1)-3)));
-  if(Math.abs(np-PW)>12){PW=np;force=true}if(force||m!==mode)build(m);else if(!busy){shift=place();book.style.transform=`translateX(${shift}px)`}}
+  // The page size never changes (600 x 800, like a printed magazine): every device shows the same lines and page breaks.
+  // Only the scale changes, so the book fills as much of the screen as it can.
+  const m=want||(land?'two':'one');if(force||m!==mode)build(m);else if(!busy){shift=place();book.style.transform=`translateX(${shift}px)`}}
 $('next').onclick=e=>{if(e.detail<2)step(1)};$('prev').onclick=e=>{if(e.detail<2)step(-1)};
 $('view').onclick=()=>{want=mode==='two'?'one':'two';layout()};
 $('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{$('full').hidden=true})};

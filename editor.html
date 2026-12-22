@@ -272,9 +272,9 @@ function projectForm(i){const P=['projects',i],p=C.projects[i],lim=FORMAT[p.page
 function fitNote(el){if(!el)return;const f=fit[el.dataset.fit],p=C.projects.find(x=>x.id===el.dataset.fit);if(!f){el.className='fit';el.textContent='Checking how it fits…';return}
   const all=Object.values(fit).map(x=>x.need||100),low=Math.min(...all),culprit=Object.entries(fit).find(([,x])=>(x.need||100)===low)?.[0],cname=C.projects.find(x=>x.id===culprit)?.title;
   if(f.pages>f.target){el.className='fit bad';el.textContent=`Too long: it needs more than ${f.target} pages even with the smallest text. Shorten the text.`}
-  else if(f.need<f.scale+1&&f.need<94){el.className='fit mid';el.textContent=`This project is the longest: every project's text is at ${f.scale}% size on this screen because of it. Cutting about ${Math.round((100-f.need)*1.6*(f.target===4?10:5))} words would bring the whole magazine back to full size.`}
-  else if(f.scale<94){el.className='fit ok';el.textContent=`Fits ${f.target} pages. Text is at ${f.scale}% on this screen, the same as every project, because "${cname}" is longer.`}
-  else{el.className='fit ok';el.textContent=`Fits exactly ${f.target} pages at full text size on this screen.`}
+  else if(f.need<f.scale+1&&f.need<94){el.className='fit mid';el.textContent=`This project is the longest: every project's text is at ${f.scale}% size because of it. Cutting about ${Math.round((100-f.need)*1.6*(f.target===4?10:5))} words would bring the whole magazine back to full size.`}
+  else if(f.scale<94){el.className='fit ok';el.textContent=`Fits ${f.target} pages. Text is at ${f.scale}%, the same as every project, because "${cname}" is longer.`}
+  else{el.className='fit ok';el.textContent=`Fits exactly ${f.target} pages at full text size.`}
   if(p&&imgCount(p)>MAX_IMAGES){el.textContent+=` It has ${imgCount(p)} pictures; the format allows ${MAX_IMAGES}.`;if(el.className==='fit ok')el.className='fit mid'}}
 
 // ---------- Importing a Word document (.docx) ----------
