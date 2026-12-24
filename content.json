@@ -90,17 +90,17 @@
  },
  "projects": [
   {
-   "id": "agrilease",
+   "id": "project-my1drlcz",
    "pages": 4,
    "sample": false,
-   "department": "Agriculture and land use",
+   "department": "",
    "title": "AgriLease",
    "subtitle": "Connecting Idle Farmland with Aspiring Cultivator",
    "authors": "Manaswini Yasam",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/agrilease-banner-16x9.jpg",
+    "src": "images/agrilease-image.jpg",
     "alt": "AgriLease main picture"
    },
    "sections": [
@@ -128,7 +128,7 @@
     {
      "heading": "Experimental Validation",
      "paragraphs": [
-      "AgriLease is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which an owner can list land, a cultivator can find it, apply and follow the request, and an approved and paid request appears as an active lease. A beginner should receive clear crop guidance, and a buyer should be able to order items and track delivery status. Validation will check that rejected requests and failed payments never activate a lease, that unapproved land stays hidden and that stock updates correctly. A pilot will then measure usage, completed leases, user satisfaction and practical difficulties."
+      "AgriLease is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which an owner can list land, a cultivator can find it, apply and follow the request, and an approved and paid request appears as an active lease. A beginner should receive clear crop guidance, and a buyer should be able to order items and track delivery status. Validation will check that rejected requests and failed payments never activate a lease, that unapproved land stays hidden and that stock updates correctly. A pilot will then measure usage, completed leases, user satisfaction and practical difficulties. AgriSkillMart is at an early design stage, so no field results or user data are available yet, and none are claimed. Validation will begin with a prototype tested by a small group of skilled persons, farmers and customers in selected villages. We will measure search time, listing approval time, order completion rate and user feedback on language and ease of use. Payments will be tested in Razorpay test mode only. Any benefit will be reported only after real pilot evidence is collected."
      ]
     },
     {
@@ -140,7 +140,7 @@
     {
      "heading": "Economic and Social Impact",
      "paragraphs": [
-      "Agriculture and allied activities contribute about 15 per cent of India’s GDP, and for agriculture it is 13 per cent. About 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. AgriLease can help bring idle land into use, give owners possible lease income and give landless cultivators a chance to farm. Local sellers, workers and service providers may gain more business, and better land use can support food production. As an illustration, using just 1 per cent of the 3.77 crore hectares would mean about 3.8 lakh hectares under use. Socially, the platform can encourage digital adoption, spread farming knowledge in a familiar language and strengthen rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence."
+      "Agriculture and allied activities contribute about 15 per cent of India’s GDP, and for agriculture it is 13 per cent. About 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. AgriLease can help bring idle land into use, give owners possible lease income and give landless cultivators a chance to farm. Local sellers, workers and service providers may gain more business, and better land use can support food production. As an illustration, using just 1 per cent of the 3.77 crore hectares would mean about 3.8 lakh hectares under use. Socially, the platform can encourage digital adoption, spread farming knowledge in a familiar language and strengthen rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence. It can create seasonal and long-term work opportunities in rural areas. Small farmers may gain better access to land and essential inputs. Transparent listings can help owners and cultivators make informed decisions. Local suppliers may benefit from increased demand for farming products. Over time, wider adoption can support stronger and more connected rural communities."
      ]
     }
    ],
@@ -153,647 +153,15 @@
     },
     "flow": {
      "label": "Implementation",
-     "src": "images/agrilease-workflow.png",
+     "src": "images/agrilease-flow.png",
      "alt": "AgriLease: how it works"
     },
-    "caption": "Illustrative prototype and work flow of AgriLease"
+    "caption": ""
    },
    "end": [
     [
      "Contact",
      "manaswiniyasam617@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "agrisahay",
-   "pages": 4,
-   "sample": false,
-   "department": "Agriculture and shared farm equipment",
-   "title": "Agrisahay",
-   "subtitle": "Rent, Grow, Earn A New Way of Farming Together",
-   "authors": "Kannikanti Yashmitha",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/agrisahay-main.jpg",
-    "alt": "Agrisahay main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Agriculture depends on timing. A delay of a few days in ploughing, sowing, irrigation or harvesting can reduce both yield and income. Many farmers, especially those with small landholdings, face such delays because labour is scarce, machinery is costly to buy, and water pipes and other equipment are not available when needed. At the same time, many farmers who own machinery leave it unused for long periods. This project proposes a rental platform that brings these needs together in one place. Farmers can book labour, machinery, water pipes and other farming services without making heavy investments. Machinery owners can rent out idle equipment and earn additional income, creating benefits for both sides. Although rental services already exist, this platform stands out by offering multiple services together, so farmers need not search separately for each one. It is also language friendly, allowing farmers to use it comfortably in a language they understand. The importance of this idea lies in reducing cultivation delays, lowering costs, making better use of existing resources and increasing rural income. By connecting farmers who need services with those who can provide them, the platform supports timely, affordable and cooperative farming, and helps build a stronger rural economy."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Agriculture is the backbone of rural life in Andhra Pradesh, yet many farmers struggle to get the right resources at the right time. Buying tractors, harvesters and other equipment is expensive, labour is often scarce during peak seasons, and finding suitable storage or transport takes time and effort. These delays can affect cultivation, raise costs and reduce income. Meanwhile, many machinery owners have equipment lying idle for long periods . Agrisahay is an integrated agricultural resource rental platform designed to bridge this gap. It connects farmers with verified providers of agricultural machinery, labour teams, storage facilities and transport services through a single web application. Instead of searching separately for each need, farmers can browse available resources, compare them and send booking requests in one place. Providers can list their resources and earn additional income from them. The platform also offers shared rental, which allows farmers to form groups and divide the cost of expensive machinery. This is especially helpful for small and marginal farmers. AI-based recommendation and planning features are included to help farmers choose suitable resources for their work. To make the system easy to use, Agrisahay supports both English and Telugu, along with Telugu voice search. Separate dashboards for farmers, providers and administrators help manage listings, bookings and approvals. By combining multiple services, local language support and cost sharing, Agrisahay aims to reduce delays in farming, make better use of existing resources, lower expenses and strengthen the rural economy."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "Agrisahay connects farmers, providers and an administrator through a bilingual web application in English and Telugu, and its main functions depend on a few algorithms. Keyword filtering matches the farmer's search text with a resource's title, district, type or category, so that relevant listings appear quickly. The Haversine formula calculates the straight-line distance between two locations, which is used to estimate transport costs. Shared cost allocation divides the rental amount among group members according to each farmer's land area, and a discount is applied when the combined land area reaches a fixed limit. Generative artificial intelligence, through Google Gemini, recommends suitable resources from the farmer's crop, land area, location and requirement, and prepares a stage-wise farming plan using crop, soil type and sowing date. Speech recognition, provided by the browser, converts spoken Telugu into search text. Together, these methods help farmers find resources, reduce costs and plan cultivation on time."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "Agrisahay is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which a provider can list machinery, labour, storage or transport, and a farmer can find it, send a booking request and follow its status. Farmers with small landholdings should be able to join a shared rental group and see their own share of the cost, and receive resource recommendations and a farming plan in English or Telugu. Validation will check that rejected requests never become confirmed bookings, that unapproved listings stay hidden, that shared costs are divided correctly, that the discount applies only when the group reaches the required land area, that transport costs are estimated correctly and that Telugu voice search returns relevant results. A pilot with farmers and providers will then measure usage, completed bookings, user satisfaction and practical difficulties, such as internet access."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "Agrisahay uses a layered design. The frontend is built with React and TypeScript and styled with Tailwind CSS, providing screens, forms, maps and English and Telugu text, along with Telugu voice search. A Node.js server built with Express handles the artificial intelligence requests and keeps the API key hidden. Firebase Authentication manages registration and login, and role-based access separates the farmer, provider and administrator. Cloud Firestore stores users, resources, bookings, shared rental groups, reviews and notifications, with security rules controlling access to each record. Google Gemini provides resource recommendations and farm plans, and Leaflet shows resource locations on a map."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Agriculture and allied activities contribute about 15 per cent of India's GDP, and about 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. Agrisahay can help farmers, especially those with small landholdings, get machinery, labour, storage and transport on time without heavy investment. Shared rental lets several farmers divide the cost of expensive machinery, which can lower expenses and raise income. Timely farming operations can reduce delays and crop losses, protecting yield and profit. Farmers who own machinery can also earn extra income by renting out idle equipment. Local mechanics, drivers, labour groups and storage owners may gain more business. Socially, the platform can encourage digital adoption, make farming support available in Telugu and English and strengthen cooperation among rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/agrisahay-diagram.jpg",
-     "alt": "Agrisahay block diagram"
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "kannikantiyashmitha@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "pantasetu-ai",
-   "pages": 4,
-   "sample": false,
-   "department": "Agriculture and artificial intelligence",
-   "title": "Pantasetu AI",
-   "subtitle": "Intelligent Crop Care and Organic-First Agricultural Marketplace",
-   "authors": "Mattaparthi Hima Nandini",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/pantasetu-ai-main.jpg",
-    "alt": "Pantasetu AI main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Farmers often struggle to identify crop diseases, pest attacks and other plant-health problems at an early stage. Traditional approaches usually involve visiting pesticide shops, explaining crop symptoms and purchasing products based on available advice. This may result in unsuitable pesticide selection, unnecessary expenses and limited awareness of organic alternatives. PantaSetu AI introduces an integrated digital solution that connects intelligent crop analysis, sustainable treatment guidance and agricultural product purchasing. The innovation consists of three major components. First, an AI-powered crop identification system analyses uploaded plant photographs and crop information using computer vision and deep learning to identify possible diseases and pest attacks. Second, an intelligent recommendation engine evaluates crop-specific treatment options, prioritising suitable organic, biological and non-chemical methods before considering chemical alternatives when necessary. Third, a multi-vendor agricultural marketplace connects farmers with verified agricultural retailers, enabling product comparison based on suitability, price and availability. The platform also provides dedicated interfaces for farmers, sellers and administrators. Its visual-first design and regional-language accessibility aim to simplify technology adoption among farmers with limited digital literacy. By integrating crop intelligence with agricultural commerce, PantaSetu AI proposes a practical approach to informed crop protection, transparent product purchasing and sustainable agricultural development."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Agriculture plays a significant role in India's economy and supports the livelihoods of millions of farmers. However, crop diseases, pest attacks, inappropriate pesticide selection and increasing cultivation expenses remain major challenges in agricultural production. When farmers observe symptoms such as yellow leaves, dark spots, damaged fruits or insects on plants, identifying the actual cause can be difficult. In many situations, farmers depend on nearby pesticide retailers for suggestions and purchase chemical products without completely understanding the problem or exploring suitable organic and biological alternatives. Sometimes, similar symptoms may result from different diseases, pests, nutrient deficiencies or environmental conditions, making treatment selection more complicated. Additionally, farmers often lack a convenient platform to compare agricultural products, prices and availability across multiple retailers. To address these challenges, PantaSetu AI proposes an intelligent agricultural platform that combines AI-based crop problem identification, organic-first treatment recommendations and a multi-vendor agricultural marketplace. Farmers can register, select their preferred language, enter crop information such as crop variety, cultivated area and growth stage, describe visible symptoms and upload photographs of affected plants. Using computer vision, deep learning and Convolutional Neural Networks, the system analyses the submitted information to identify possible crop diseases and pest attacks. When the available information is insufficient, additional details or expert assessment can be requested. Based on the analysis, an intelligent recommendation engine evaluates appropriate treatment approaches, prioritising non-chemical, organic and biological methods wherever supported by agricultural evidence. Suitable chemical alternatives can also be considered when necessary, with attention to crop suitability, product eligibility and safety instructions. The integrated marketplace enables verified agricultural retailers to list products, manage prices and inventory, and receive orders. Farmers can compare eligible products from different sellers and select suitable purchasing options. Through its simple visual interface and regional-language accessibility, PantaSetu AI aims to bridge the gap between agricultural knowledge, intelligent crop protection and digital product purchasing."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "PantaSetu AI connects farmers, agricultural sellers and administrators through an integrated digital platform. Farmers register, select their preferred language, provide crop details, describe symptoms and upload photographs of affected plants. The system uses computer vision and a CNN-based model to identify possible crop diseases and pest attacks. Based on the analysis, an intelligent recommendation engine combines AI predictions with agricultural knowledge and treatment-suitability rules to prioritise suitable organic and biological treatments before considering chemical alternatives when necessary. Recommendations consider crop suitability, supporting evidence and safety requirements. Farmers can explore and compare eligible products, prices and availability from multiple verified sellers and place orders. Agricultural retailers manage product listings, inventory and customer orders, while administrators verify seller credentials, review product information and monitor platform activities. This integrated workflow connects crop problem identification, responsible treatment selection and transparent agricultural purchasing within a single farmer-oriented application."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "PantaSetu AI is designed to provide an integrated solution for crop problem identification, treatment recommendations and agricultural product purchasing. Farmers can upload crop photographs and provide crop information to identify possible diseases and pest attacks using a CNN-based image-classification model. The expected output includes possible crop-health identification, treatment suggestions and eligible agricultural product listings. The recommendation engine evaluates suitable organic and biological options before considering chemical alternatives when necessary. Farmers can compare products, prices and availability from multiple verified sellers. The system will be evaluated through image-classification performance testing, recommendation suitability checks, product verification and marketplace functionality testing. Additional evaluation can examine seller registration, inventory management and order processing. Agricultural expert reviews and farmer feedback will help assess the usefulness of recommendations, interface accessibility and practical effectiveness. These validation activities will help identify system limitations and improve the reliability and usability of the proposed platform."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "PantaSetu AI integrates emerging technologies such as Artificial Intelligence, Machine Learning, Deep Learning and Computer Vision. Convolutional Neural Networks (CNN) analyse uploaded crop photographs for possible disease and pest identification. Image preprocessing prepares photographs for model analysis. A rule-based recommendation engine combines AI predictions with verified agricultural knowledge to evaluate suitable treatments. Backend APIs manage authentication, crop information, seller activities, product listings and orders. A structured database stores farmer profiles, diagnosis records, products, inventory and transactions. The multi-vendor marketplace supports product comparison and purchasing, while regional-language interfaces improve accessibility. Security mechanisms protect user information and application data."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "PantaSetu AI aims to create positive economic and social benefits by making intelligent crop-care guidance and agricultural products more accessible to farmers. AI-assisted crop analysis can help farmers understand possible crop problems and explore appropriate treatment options. Organic-first recommendations encourage awareness of non-chemical and biological crop-protection methods wherever suitable. By comparing eligible products from multiple verified sellers, farmers can identify affordable purchasing options and potentially avoid unnecessary expenses. The platform also saves time by connecting crop guidance and product discovery within a single application. Agricultural retailers benefit from digital product visibility, inventory management and access to a wider customer base. Regional-language accessibility and a simple visual interface can help farmers with limited digital literacy engage with modern agricultural technology. By connecting farmers, agricultural knowledge and verified sellers, PantaSetu AI aims to encourage informed crop-protection decisions, transparent agricultural commerce and more sustainable farming practices."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/pantasetu-ai-diagram.png",
-     "alt": "Pantasetu AI block diagram"
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "mattaparthihimanandini1234@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "cropshield-ai",
-   "pages": 4,
-   "sample": false,
-   "department": "Crop protection and artificial intelligence",
-   "title": "CropShield AI",
-   "subtitle": "Intelligent Crop Threat Detection and Community Awareness for Safer Farming",
-   "authors": "Amballa Jahnavi",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/cropshield-ai-main.jpg",
-    "alt": "CropShield AI main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Crop pests and diseases are often noticed late, and news of an outbreak rarely reaches neighbouring fields in time. Many farmers also struggle to understand the information printed on seed and pesticide packets, particularly when it is not in their own language. CropShield AI is a proposed digital platform that brings help for these problems into one simple, farmer-friendly application. The platform has six core features. First, artificial intelligence examines crop images and videos and suggests a possible pest or disease with a confidence score. Second, farmers within 5 km of a reported outbreak receive an alert and can view it on a map. Third, nearby farmers can confirm or dispute the report and add their own observations. Fourth, packet scanning explains a product's purpose, advantages, disadvantages, limitations and safety precautions. Fifth, voice assistance in English and Telugu reads information aloud and repeats it on request. Sixth, location-based weather forecasts help farmers plan their daily work. CropShield AI is intended to support a farmer's judgement, not to replace agricultural experts. By keeping predictions separate from verified results, it aims to encourage earlier action, clearer communication and safer, better informed farming. The sections that follow describe its design and planned evaluation."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Agriculture provides food, raw materials and employment, and it remains the main source of livelihood for many rural families. A successful season depends on soil, water and weather, but also on how quickly a farmer recognises trouble in the field. Pests and plant diseases can spread rapidly, reducing harvest quantity and quality. Identifying the cause of damage is not always easy. Different diseases may produce similar spots, and nutrient shortages can look like infection. Expert advice may be days away. During that time, a farmer may wait, rely on guesswork or apply a product that does not address the problem. Information about outbreaks also travels informally, so one family may be dealing with an infestation while the next remains unaware of it. Product information presents another difficulty. Labels on seed and pesticide packets often use small print and technical terms. Misunderstanding them can lead to poor selection, wasted money or unsafe handling. Language barriers, limited reading ability and complicated mobile applications make useful information even harder to reach. These problems are connected, yet farmers may need several sources to solve them. One simple platform can bring detection, local awareness, product information and weather forecasts together. CropShield AI is proposed for this purpose. A farmer can upload an image or video, receive a preliminary assessment and share a report with farmers nearby. The community can respond, while experts verify cases where possible. Packet details and weather information are presented in English or Telugu, with text and voice support. The project has five objectives: to help farmers recognise possible crop threats early, warn others within 5 km, check reports through community and expert input, explain agricultural products clearly and support planning with local forecasts. Its usefulness will depend on reliable information, careful testing and the trust of the farmers who use it."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The process begins when a farmer uploads a clear image or short video of an affected crop. The app records the crop name, date and approximate location along with the upload. The AI module analyses it and displays the possible pest or disease, a confidence score and basic guidance. This result is labelled as AI-detected, not confirmed. If the picture is unclear or the confidence score is low, the farmer is asked to upload another image or seek expert advice. If the farmer chooses to report it, the case is marked on a map and awaits verification. Farmers within 5 km receive an alert. They may confirm or dispute the report and describe what they see in their own fields. The status then changes to community-supported or disputed, while expert-verified is reserved for cases checked by a qualified person. This keeps an unconfirmed guess from being treated as a real outbreak. Two supporting modules work alongside this cycle. Packet scanning explains seed and pesticide labels, flags safety concerns and suggests only verified alternatives. The weather module retrieves forecasts for the farmer's location, helping them plan spraying, irrigation and harvesting. All results appear in English or Telugu as text and voice, with an option to replay them. Together, these modules take a farmer from noticing a problem to deciding the next step and informing neighbours."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "The system has not yet been evaluated, so these activities are planned. Testing will be carried out in stages, beginning in a controlled setting and moving to real fields. The images will be divided into training, validation and testing sets, with photographs from the same plant kept in one set to avoid misleading results. The detection model will be tested on labelled crop images and video frames that were not used for training. Agricultural experts will verify the test labels. Precision, recall, F1-score and a confusion matrix will show performance for each pest and disease, including commonly confused classes. The model will also be checked on blurred, dim and partly hidden leaves. Healthy plants and unfamiliar problems will be included to see whether the system admits uncertainty instead of giving a wrong diagnosis. The app will be tried on low-cost smartphones and weak networks to measure loading time and upload failures. Alert testing will use simulated locations inside, outside and near the 5 km boundary to check who receives notifications. Alerts will be checked for delivery delay and duplicate messages. Test accounts will confirm and dispute reports to verify that statuses change correctly. False community reports will be simulated to confirm that they are not marked as expert-verified. Packet scanning will be tried on labels with varied layouts, lighting and print quality. Telugu translations and voice output, including the repeat option, will be reviewed by fluent speakers. Weather results will be compared with source data. Finally, farmers will perform typical tasks in a usability study. Their success rates, errors, completion time and comments will guide improvements. Any errors found will be recorded, corrected and tested again before the next stage begins and before wider release."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "A mobile application will provide image and video capture, packet scanning, maps and language selection. Its screens will use large buttons, clear icons and short instructions so that farmers can use it comfortably. Backend services, using secure APIs, will manage users, reports, alerts and community responses. Trained image classification or object detection models will analyse uploaded media after preprocessing, which includes resizing images, checking their clarity and selecting useful frames from videos. Each result will carry a confidence score, and uncertain cases will be marked for expert review. Optical character recognition will extract packet text for checking against verified product sources. Text-to-speech will read results in English or Telugu, and speech input will support simple commands. A database and secure media storage will hold records of uploads, report statuses and expert feedback. Map, notification and weather services will supply location features, including identifying farmers within 5 km of a reported outbreak. When the network is weak, reports will be saved on the phone and sent once the connection returns. Encryption, access control, user consent and hidden exact field locations will protect privacy."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "CropShield AI may help farmers notice possible threats earlier, when only part of a field is affected. Timely alerts could encourage neighbours to inspect their crops and share observations, strengthening village cooperation. Earlier action may reduce avoidable crop damage and unnecessary spending. Clear explanations of seed and pesticide labels can support better choices and safer handling. Telugu voice assistance may make information more accessible to farmers who find reading difficult, while weather forecasts can help them plan irrigation, spraying and harvesting. These benefits have limitations. Predictions may be wrong, photographs may be unclear and community reports may be mistaken. Poor connectivity, limited smartphone access and low participation could reduce usefulness. Forecasts also carry uncertainty. Farmers should consult agricultural experts before important treatment decisions. Actual economic effects must be established through field evaluation. Studies should compare crop damage, input costs and response times. No increase in yield or income is guaranteed."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/cropshield-ai-diagram.png",
-     "alt": "CropShield AI block diagram"
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "jahnaviamballa@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "rythuvaradhi",
-   "pages": 4,
-   "sample": false,
-   "department": "Agricultural markets and logistics",
-   "title": "RythuVaradhi",
-   "subtitle": "Direct Farm-to-Buyer AI Platform with Smart Pooled Logistics for Small Farmers",
-   "authors": "A Bhavya Sri",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/rythuvaradhi-main.jpg",
-    "alt": "RythuVaradhi main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Small farmers often sell their harvest to middlemen because they do not know prices in other markets, cannot prove crop quality to large buyers and cannot afford transport for small loads. Fresh vegetables and fruits also spoil quickly, which forces hurried sales. RythuVaradhi, meaning the farmer's bridge, is a proposed software-only platform that connects farmers directly with bulk buyers. A farmer uploads a few crop photos from a smartphone, and an AI model assigns a quality grade and estimates shelf life. A forecasting model then compares expected prices, spoilage, storage and transport costs, and advises the farmer to sell today, hold for some days or choose another market. The advice is also spoken in Telugu. Buyers can filter graded listings and place orders, while their payment is held in escrow until delivery is confirmed. Nearby farmers heading to the same destination are grouped into one shared vehicle route to reduce transport cost. The platform needs no sensors or laboratory equipment. It targets higher farmer income, lower freight cost and less post-harvest wastage. These are only project targets, which must be tested through model evaluation and field trials before any claim of benefit is made or the platform is widely expanded."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Agriculture supports many rural families, yet the person who grows the crop often earns the smallest share. A small or marginal farmer, holding one to five acres, may harvest only 50 to 500 kilograms in a cycle. Selling such a small quantity in a distant city market is difficult, so the farmer usually accepts whatever price a local agent offers.",
-      "Four problems are closely linked. First, farmers have little view of market arrivals and wholesale prices elsewhere. Second, supermarkets and hotels hesitate to buy from remote farms because quality is not checked in a standard way. Third, without cold storage, farmers must choose between selling at a low price and risking spoilage. Fourth, hiring a whole vehicle for 50 to 200 kilograms can consume much of the profit.",
-      "Consider Ramesh, a tomato and chilli farmer with two acres in Guntur district. He owns an ordinary Android phone and is more comfortable speaking Telugu than typing. Priya manages procurement for a supermarket chain in Hyderabad and needs about fifteen tonnes of fresh produce every week, with uniform quality and predictable delivery. Both would benefit from a trusted direct link.",
-      "RythuVaradhi is designed to be that link. It combines AI quality grading, shelf-life estimation, price forecasting, a direct marketplace with escrow, pooled logistics and a Telugu voice assistant in one mobile-friendly web application. Ramesh can photograph his crop, hear advice, list his produce and book a shared truck. Priya can filter graded lots, combine supplies from several farmers in one order and track pickups. The aim is to replace guesswork and distress selling with clear, evidence-based decisions for both sides. It is planned as a software-only system, so users need only a standard smartphone and web browser, which keeps the cost of joining low for small and marginal farmers across rural areas."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The platform serves three roles: farmer, buyer and administrator. The farmer uploads three or four photos, and the system grades the lot as A, B or C with an estimated shelf life. The decision engine calculates net margin for each candidate market and holding period: forecast price reduced by spoilage loss, minus storage and logistics costs. The farmer receives a simple action, namely sell today, hold or reroute, with the expected difference in profit. The graded lot is then listed in the marketplace with its quality certificate and floor price guidance. When a buyer confirms an order, the payment is locked in escrow. Orders from farms within 15 to 25 kilometres, bound for the same hub, are grouped and placed on one pickup route. After the delivery QR code is verified, the money is released to the farmer through UPI or IMPS. The administrators oversee users, listings and all transactions."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "RythuVaradhi is at the proposal stage, so no experimental results or field data are reported here. Validation will be carried out against defined targets. Quality grading should exceed 85 per cent accuracy when compared with expert manual grading. The seven to fifteen day price forecast should have a mean absolute percentage error below 12 per cent when backtested on historical Agmarknet data. Grading should finish within three seconds, forecasts within two seconds and route pooling within five seconds. At least 75 per cent of voice-guided farmer tasks should be completed successfully in Telugu usability tests. Pooled transport should cut per-kilogram cost by 30 to 40 per cent compared with hiring a separate vehicle. A complete end-to-end demonstration will also confirm that payment is released only after delivery verification. Field trials will then compare farmer receipts before and after using the platform, and will record any practical difficulties faced by users."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "The frontend uses React.js, Tailwind CSS, Recharts and React-Leaflet. Node.js with Express.js manages authentication, listings, orders and escrow states. A Python FastAPI service runs MobileNetV2 for quality grading, XGBoost for price forecasting and K-Means for grouping farms. MongoDB Atlas stores user, location, listing and order records. Agmarknet supplies market prices, Open-Meteo provides weather forecasts and OpenStreetMap supports route display. The browser Web Speech API enables Telugu voice interaction. Security includes JWT authentication and role-based access, while image compression helps on slow rural networks. The zero-hardware design works with standard smartphone cameras and web browsers, without IoT sensors or laboratory equipment."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "The main economic goal is to raise farmers' net income by 15 to 25 per cent through direct trade, better timing and shared transport. Lower freight cost can make urban markets reachable even for small batches. Buyers may gain consistent quality, one digital invoice and less effort in managing many suppliers. Timely selling can also reduce food wastage, and shared trips may lower fuel use. Local transport operators could receive more regular work. Socially, Telugu voice guidance can help farmers with limited digital literacy take part with confidence. Clear grades and recorded payments can build trust between rural producers and city buyers. Risks remain, including sudden price crashes, poor photo lighting and cancelled pooled orders. The platform plans weather alerts, confidence bands, photo framing guides and buyer deposits to reduce them. All of these benefits are only expected outcomes, not guarantees, until a small, carefully run pilot produces real evidence."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/rythuvaradhi-diagram.png",
-     "alt": "RythuVaradhi block diagram"
-    },
-    "caption": "Illustrative prototype and work flow of RythuVaradhi"
-   },
-   "end": [
-    [
-     "Contact",
-     "bhavyaalaparthi@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "swarna-rythu",
-   "pages": 4,
-   "sample": false,
-   "department": "Post-harvest storage and voice technology",
-   "title": "Swarna Rythu",
-   "subtitle": "An Offline-First Telugu Voice-Guided Harvest-to-Storage Platform for Andhra Pradesh Farmers",
-   "authors": "Chintakayala Bhargavi",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/swarna-rythu-main.jpg",
-    "alt": "Swarna Rythu main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Farmers in Andhra Pradesh often lose income after harvest because machines, transport and cold storage are arranged separately, and information about them is scattered. Poor connectivity and English-only applications make digital help harder to use. Swarna Rythu is a prototype platform that brings farmers, machinery and transport owners, and cold storage operators into one system. A farmer can find nearby services on a map, book a harvester, mini-truck and storage chamber in sequence, and compare selling immediately with storing for later. A Telugu voice assistant, a language toggle and audio read-aloud support users who find reading difficult. An ethylene compatibility check warns when crops should not share a chamber. Payments follow an escrow model released by a four-digit one-time password, although this payment step is currently only simulated. A QR produce pass helps track goods, while local storage and background synchronisation keep key functions available during weak connectivity. The application uses React, FastAPI, Python analysis modules and SQLite. It aims to reduce post-harvest wastage, lower dependence on middlemen and improve farmers' returns. These benefits are expected outcomes and still need to be measured through a field pilot with real users before wider expansion, in some selected villages of the state."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Agriculture supports millions of rural families in India, but the work does not end when a crop is ready. Produce must be harvested, moved, stored or sold within a limited time. A delay at any single step can reduce quality and price. According to a NABCONS study for 2020-22, India's harvest and post-harvest losses were valued at about Rs. 1.53 lakh crore a year. Estimated losses ranged from 6.02 to 15.05 per cent for fruits and 4.87 to 11.61 per cent for vegetables. Consider a small farmer with a ripe tomato crop. He must find a harvester, arrange a vehicle and locate a cold storage with free space, often through separate phone calls. Without knowing current mandi rates or storage charges, he may sell in a hurry. Service owners, meanwhile, may have idle machines or empty chambers because demand does not reach them. Disputes over payment can further weaken trust between both sides. Ethylene released by some fruits can also spoil sensitive vegetables stored nearby, a risk that many small farmers may not even know about. Swarna Rythu is designed to close these gaps through three connected roles. Farmers search for services, check prices and receive sell-or-store advice. Machinery and transport owners offer tractors, harvesters, drones and mini-trucks, view routes and manage booking requests. Cold storage operators manage chamber capacity, suitable temperatures, crops, tariffs and incoming bookings. Each role has its own simple onboarding and dashboard, so users see only what they need. The platform is bilingual, in English and Telugu, and offers spoken commands and screen explanations. It also saves important information on the device, so that a weak network does not completely stop the user. Together, these features form one simple journey: harvest the crop, transport it safely, store it correctly and sell it at a better time."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The system follows a role-based flow connecting farmers, service owners and storage operators. A farmer selects a language and signs in, after which the map shows machinery and cold storages within 50 kilometres. Distance is calculated using the Haversine formula. Booking follows three linked stages: harvester, mini-truck and cold storage. Neighbouring farmers can pool routes, with a projected saving of 35 per cent. Before storage, the compatibility guard flags ethylene-producing crops that may harm sensitive produce. The profit optimiser compares mandi rates with monthly storage tariffs and suggests selling or storing. A QR pass records produce details. Payment is held in a simulated escrow and released only when the farmer confirms completion with a four-digit OTP. If the network fails, actions wait in a local queue and synchronise when connectivity returns. This model keeps every participant informed and every step of the harvest journey clearly connected from start to finish."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "The Swarna Rythu prototype is complete and ready for deployment, but real field results are not yet available. Validation will therefore check whether each function behaves correctly. Each user should see only the screens for their role. Nearby services should appear with accurate distances, and the three bookings should follow the correct order. Incompatible crops should trigger a clear warning. Sell-or-store advice should be checked against manual calculations using the same prices and tariffs. Payment should remain held after a wrong OTP and be released only after the correct one. Offline actions should synchronise once, without loss or duplication. Telugu commands and audio will be tested on common phones and browsers, including noisy surroundings. A pilot with farmers, owners and operators will then measure completed bookings, task time, spoilage, actual cost savings, user satisfaction and practical difficulties. Findings will guide necessary improvements to the whole application before its wider release."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "The frontend uses React 18, Vite, Tailwind CSS and Leaflet with OpenStreetMap. A FastAPI backend written in Python handles accounts, bookings and data checks. Separate Python modules support profit advice, crop compatibility and route clustering. SQLite stores records, while local storage and a synchronisation queue support offline use. External sources include AGMARKNET prices, Open-Meteo weather and Nominatim geocoding. Browser speech features provide Telugu voice support, depending on the device and browser. All secret keys are safely kept in environment variables. The frontend is planned for Netlify and the backend for Render. UPI escrow and storage sensors are planned future additions."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Swarna Rythu can create value for every participant. Farmers may reduce spoilage, avoid distress selling and choose a better time to sell. Pooled transport can lower costs for neighbours, though actual savings must be confirmed in the field. Machinery and vehicle owners can receive more bookings and use idle equipment better. Cold storage operators can fill unused capacity and plan arrivals. These activities may also support local jobs and rural businesses. Socially, Telugu voice guidance and audio support can help people with limited reading ability use digital services with confidence. Direct connections may reduce dependence on middlemen, while OTP confirmation and produce tracking can build trust. Less wastage means better use of the water, labour and energy spent in growing food. The wider benefits depend on network access, service availability, accurate data and farmer participation. They are therefore expected gains rather than guarantees, and will be measured during a pilot."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/swarna-rythu-idea.png",
-     "alt": "Swarna Rythu: the idea"
-    },
-    "flow": {
-     "label": "Implementation",
-     "src": "images/swarna-rythu-workflow.png",
-     "alt": "Swarna Rythu: how it works"
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "bhargavichintakayala07@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "bioferment-ai",
-   "pages": 4,
-   "sample": false,
-   "department": "Food technology and artificial intelligence",
-   "title": "BioFerment AI",
-   "subtitle": "AI-Powered Smart Fermentation Monitoring and Prediction",
-   "authors": "Dey Balaji Raju Chakravaram",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/bioferment-ai-main.jpg",
-    "alt": "BioFerment AI main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Fermentation is widely used in food and beverage production, yet its progress is often monitored through periodic manual checks. These checks can miss rapid process changes and make endpoint estimation inconsistent. BioFerment AI is a proposed smart monitoring system that combines sensor readings, such as temperature, pH and a fermentation-activity proxy, with time-stamped data logging and machine-learning based analysis. The workflow cleans incoming readings, extracts trends, identifies unusual patterns and estimates the fermentation stage and remaining time when a suitable labelled training dataset is available. A dashboard can display live trends, process status and configurable alerts to support timely operator decisions. The system is a decision-support tool and does not replace validated recipes, laboratory testing or food-safety controls. No experimental dataset or measured prototype results are available yet, so performance is to be established through controlled trials using prediction error, stage-classification F1-score and alert latency. The intended outcome is more consistent, observable and data-informed fermentation management."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Fermentation is influenced by several interacting factors, including temperature, acidity, and microbial activity, which continuously change throughout the process and require regular monitoring. Traditional manual monitoring is labour-intensive and may result in delayed detection of process deviations and inaccurate identification of fermentation endpoints. To overcome these challenges, BioFerment AI is proposed as a low-cost, intelligent fermentation monitoring system that continuously records temperature, pH, and activity-proxy readings at regular intervals and displays real-time values and historical trends through a user-friendly dashboard. Using trained and validated machine learning models, the system aims to predict the current fermentation stage and estimate the remaining fermentation time while generating alerts whenever sensor readings exceed predefined process limits. The proposed system can be applied in dairy and cultured-food production, such as yogurt and cultured milk fermentation, as well as beverage production involving kombucha, vinegar, and other fermented drinks. Additionally, it provides small-scale producers with an affordable monitoring solution and enables research and educational laboratories to collect consistent time-series data for experiments and academic projects."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The system follows an end-to-end flow from the physical process to sensing, analytics and operator action. Calibrated sensors send readings to a controller, and time-stamped records are checked and stored. The model workflow has five steps: acquire sensor values with a timestamp; validate them through range checks and missing-value handling; prepare the data by smoothing signals and building trend features; infer the stage and remaining time and apply anomaly rules; and respond by displaying status and triggering alerts. The inputs are temperature, pH, time since batch start and an optional activity proxy such as CO₂ or mass change. A feedback path supports sensor checks and model improvement."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "BioFerment AI is a proposed prototype, so no measured results are available yet. Time prediction will be evaluated using mean absolute error (MAE) and root mean square error (RMSE), where lower error means a closer endpoint estimate. The stage classifier will be assessed with precision, recall and F1-score. Anomaly detection will be checked through recall and false-alarm rate, and system response through alert latency and data uptime. Multiple batches with trusted stage or endpoint labels will be collected and split by batch for validation. Predictions will be accepted only if they outperform a simple time-based or threshold-based baseline on unseen batches. Trend plots are expected to reveal process drift earlier than isolated manual readings."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "The application is organised as a connected pipeline. The sensor layer measures temperature, pH and fermentation activity. An edge or IoT microcontroller time-stamps and transmits the readings, with a local buffer and data quality check. The data and AI layer cleans the data, builds features, makes predictions and detects anomalies. Process thresholds and trend rules form the baseline, and a Random Forest or gradient-boosted model trained on labelled batches is the machine-learning option. The dashboard presents trends, status and alerts. Sensor selection and connectivity depend on the chosen fermentation setup."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "BioFerment AI can give operators better visibility of the process, more consistent records and earlier attention to deviations. It can reduce reliance on isolated manual observations, subject to sensor calibration and validation on real batches. Future work includes building and testing a sensor prototype with calibrated probes, collecting labelled data across recipes, batches and conditions, and comparing machine-learning models with transparent rule-based baselines. Mobile notifications, cloud history and multi-vessel support can then be added, with predictions validated by domain experts and laboratory measurements. The goal is to turn fermentation measurements into timely, interpretable information for the person managing the process."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/bioferment-ai-idea.png",
-     "alt": "BioFerment AI: the idea"
-    },
-    "flow": {
-     "label": "Implementation",
-     "src": "images/bioferment-ai-workflow.png",
-     "alt": "BioFerment AI: how it works"
-    },
-    "caption": "Illustrative prototype and work flow of BioFerment AI"
-   },
-   "end": []
-  },
-  {
-   "id": "health-guard",
-   "pages": 4,
-   "sample": false,
-   "department": "Healthcare and artificial intelligence",
-   "title": "Health Guard",
-   "subtitle": "AI-Driven Geospatial Intelligence for Community Health Protection",
-   "authors": "Santhi Priya K",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/health-guard-main.jpg",
-    "alt": "Health Guard main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "People in rural villages and remote areas often have limited access to healthcare and awareness of health problems. As a result, symptoms may go unnoticed, and people may not receive medical attention on time. Health Guard addresses this issue by connecting community health volunteers, AI-based analysis and geographical mapping. Volunteers conduct health camps, interact with residents, note their symptoms and enter the details into the website. AI agents analyse the recorded symptoms to identify possible health concerns and assess the health-risk status of each area. Health Guard displays locations on a GPS-based map using three colour zones: green for low risk, yellow for medium risk and red for high risk. This visual representation helps users identify areas that may need attention. The platform is designed to share area-wise reports with government authorities so they can review the risk status and plan suitable action. Based on these reports, authorities may arrange medical camps, provide healthcare support and take preventive measures. The main aim of Health Guard is to improve health awareness, support early identification of possible health risks and help communities receive timely medical attention."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Healthcare is one of the major concerns in rural villages and remote areas, where people often have limited access to medical facilities and health awareness. According to the Ministry of Health and Family Welfare's 2023–24 report, India has 1,67,230 rural Sub-Centres, 25,785 Primary Health Centres and 5,639 Community Health Centres. However, many people still face difficulties in accessing timely medical support and regular health check-ups. Common symptoms may remain unnoticed until their condition becomes serious. Health volunteers conduct medical camps to identify health problems, but maintaining records and identifying areas that need more attention can be difficult. Without proper information about health status of each area, it becomes challenging for government authorities to plan medical camps and provide necessary healthcare support. Consider a village where several people are experiencing similar symptoms, but the problem is not identified or reported properly. The people may not know where to seek medical help, and authorities may not be aware that the area needs attention. This is where Health Guard comes into the picture. Health Guard is proposed as an AI-powered health risk mapping system that connects community health volunteers, AI agents and geographical mapping. Volunteers can visit villages, conduct health camps, collect people's symptoms and enter the information into the website. AI agents analyse recorded information to identify possible health concerns and assess the risk level of the area. Based on the analysis, displays locations on a GPS-based map using green, yellow and red zones to represent low, medium and high risk respectively. The platform aims to share area-wise reports with government authorities so they can identify locations requiring attention, arrange medical camps and take suitable preventive measures. Through Health Guard, our objective is to improve health awareness, support early identification of potential health risks and help rural communities receive timely healthcare attention."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "Health Guard follows a workflow connecting community health volunteers, AI agents, geographical mapping and government authorities. Health volunteers visit rural villages, conduct health camps, collect residents' symptoms and enter the details into the website. AI agents analyse the recorded information to identify possible health concerns and assess the risk level of each area. The locations are then classified into three categories on a GPS-based interactive map: green for low risk, yellow for medium risk and red for high risk. Area-wise reports help government authorities identify locations that need attention and plan medical camps, healthcare support and preventive measures. Through this process, Health Guard connects ground-level health information with AI analysis and geographical mapping to support better healthcare planning and timely action."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "Health Guard is developed as a prototype to support community health monitoring and early identification of possible health risks. Health volunteers can enter symptoms collected during village health camps, and AI agents analyse the information to identify possible health concerns. Based on the available data, geographical areas are classified into low-, medium- and high-risk zones and displayed in green, yellow and red on the interactive GPS map. The platform also provides area-wise reports to help authorities understand the risk status of different locations and plan medical camps and preventive measures. Validation focuses on checking data entry, AI analysis, risk-zone display and report generation. Further testing with real community health data and feedback from healthcare workers will help evaluate the system's accuracy, usefulness and practical challenges."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "Health Guard uses a web-based architecture connecting the frontend, backend, AI analysis and geographical mapping. React.js and TypeScript provide an interactive interface for volunteers to enter and view health information. The backend manages data processing and communication between system components. AI agents analyse the collected information to identify possible health concerns and assess area-wise risk levels. Leaflet.js displays locations as colour-coded risk zones on an interactive map, making community health information easier to understand and helping identify areas that may need attention."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Timely healthcare is important for rural communities, where access to medical support can be difficult. Health Guard aims to help make better use of available resources by allowing volunteers to record possible health concerns and display risk-prone areas through geographical mapping. Instead of checking scattered records manually, authorities can use area-wise reports to identify where medical camps, medicines and healthcare support may be needed. This can support better planning, reduce unnecessary travel and make more effective use of limited resources. Socially, Health Guard encourages villagers to participate in health camps, understand common health problems and seek medical attention at the right time. It also connects local volunteers with government authorities, helping community health concerns receive attention. By combining health awareness, AI-based analysis and location mapping, Health Guard aims to support preventive healthcare and healthier rural communities."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/health-guard-idea.png",
-     "alt": "Health Guard: the idea"
-    },
-    "flow": {
-     "label": "",
-     "src": "images/health-guard-workflow.png",
-     "alt": "Health Guard: how it works"
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "kagitha.brightyevangeline@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "nethra-eye-care",
-   "pages": 4,
-   "sample": false,
-   "department": "Eye health and artificial intelligence",
-   "title": "Nethra Eye Care",
-   "subtitle": "AI-Based Early Screening and Prevention of Screen-Induced Eye Problem",
-   "authors": "Kannikanti Yashmitha",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/nethra-eye-care-main.jpg",
-    "alt": "Nethra Eye Care main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "The growing use of mobile phones and laptops has increased minor eye problems such as dryness, redness, irritation and strain. These problems are often ignored until they become serious and need expensive treatment or even surgery. Existing eye-care applications mainly focus on conditions such as cataract and retinal disease, and few help ordinary screen users notice early changes in their eyes. This project proposes an artificial intelligence based platform that screens for minor eye problems caused by long screen use. Eye images are captured using a low-cost USB digital microscope macro camera or a dedicated 5 megapixel USB iriscope. A trained image analysis model examines these images, together with symptoms and screen-time habits entered by the user, and predicts the possible condition and its level of risk. Each result is saved in a health history, so users can compare changes over time and take preventive steps early. The system also suggests diet and eye care habits that support eye health. If the condition appears serious, the application alerts the user and recommends a doctor and nearby eye hospitals. The platform is meant for early screening and awareness and does not replace a clinical diagnosis. By combining affordable image capture, prediction, history tracking, diet guidance and hospital recommendation in one application, the project aims to protect eye health and reduce avoidable surgeries."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "In today's digital era, continuous use of smartphones, laptops and desktop monitors has become part of daily work, education and entertainment. While digital devices improve productivity, long screen use strains the eyes and can lead to dry eye, digital eye strain, redness and eye fatigue. Many people dismiss these early symptoms as temporary tiredness until they grow into chronic problems that need costly treatment or even surgery. Most existing artificial intelligence applications in ophthalmology focus on serious conditions such as cataract, glaucoma and diabetic retinopathy, which usually need expensive hospital-grade equipment. There is a clear gap in accessible, everyday screening tools for minor screen-related eye problems at their earliest stage. To bridge this gap, Nethra Eye Care: AI-Based Early Screening and Prevention of Screen-Induced Eye Problems offers an affordable and non-invasive eye health monitoring platform. Using a low-cost USB 5MP iriscope or digital macro camera, the system captures magnified images of the external eye. Machine learning models analyse these images, along with symptoms and screen-time habits entered by the user, to estimate the possible condition and its level of risk. Beyond screening, Nethra Eye Care keeps a health history so users can compare results over time. Based on each result, it gives eye-healthy diet suggestions and simple care habits, such as regular screen breaks and blinking. When the risk appears high, the application alerts the user and recommends nearby eye hospitals and specialists, so that medical help is not delayed. The platform is designed for students, office workers and everyday screen users who may never visit an eye clinic until a problem becomes serious. It supports early screening and awareness and does not replace a clinical diagnosis. By moving eye care from treatment after damage to daily prevention, the project helps users protect their vision early and avoid preventable surgery."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The conceptual model of Nethra Eye Care follows an end-to-end pipeline of image acquisition, deep learning classification and preventive care delivery. First, external eye and iris images are captured using a USB 5MP iriscope or digital macro camera and preprocessed through noise reduction, contrast enhancement and region-of-interest cropping. Next, a Convolutional Neural Network using MobileNetV2 or EfficientNet transfer learning extracts features such as scleral redness, eyelid changes and surface irritation, and classifies minor screen-induced eye conditions with low computational cost. Symptoms and screen-time habits entered by the user support this prediction. The resulting risk level is stored in a relational health history database to track trends over time. Based on severity, a rule-based recommendation engine suggests eye-healthy diet and care habits for mild cases, while high-risk results trigger an alert that uses geolocation to recommend nearby eye hospitals and specialists, and every result is shown as screening support, not diagnosis."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "Nethra Eye Care is at an early stage, so no clinical results or user data are available yet. The expected output is an application in which a user can capture an eye image with a USB iriscope or macro camera, enter symptoms and screen-time habits, and receive a risk level, saved history, diet and care suggestions, and nearby hospital recommendations when the risk is high. Validation will first test the image model on a labelled dataset, reviewed and confirmed by an eye specialist, using accuracy, precision, recall and F1-score. It will also check that poor-quality images are rejected, that high-risk results always trigger an alert, that history is saved correctly and that every result is shown as screening support, not diagnosis. A small pilot with students and office workers will then measure usability, user satisfaction, consistency of repeated screenings and practical difficulties, such as room lighting, camera distance and handling."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "Nethra Eye Care uses emerging technologies in a layered design. A USB 5MP iriscope or digital macro camera captures eye images, which are preprocessed using computer vision. A Convolutional Neural Network with MobileNetV2 or EfficientNet transfer learning classifies the images and estimates risk, and lightweight deployment allows analysis on ordinary devices. A cross-platform mobile and web application, supported by a cloud backend, provides the user interface. A relational database stores health history, while a rule-based engine gives diet and care suggestions. Geolocation and mapping services recommend nearby eye hospitals, and encryption with consent-based access protects eye images and health data."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Screen use is now a daily part of study, work and entertainment, so minor eye problems can affect a large number of people. Nethra Eye Care can help users notice early signs of dryness, redness and strain before they become serious. Early awareness may reduce repeated clinic visits, avoidable treatment costs and time lost from work or study. Low-cost USB imaging devices can make regular screening affordable for students, office workers and families, and referrals to nearby eye hospitals can help serious cases reach a doctor sooner. The platform may also create demand for local eye clinics, device suppliers and digital health services. Socially, it can spread eye care awareness, encourage healthy screen habits such as regular breaks, support preventive care and make eye checks easier in areas with few specialists. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/nethra-eye-care-diagram.jpg",
-     "alt": "Nethra Eye Care block diagram"
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "kannikantiyashmitha@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "q-mind",
-   "pages": 4,
-   "sample": false,
-   "department": "Human–computer interaction and quantum computing",
-   "title": "Q-Mind",
-   "subtitle": "Beyond Wearables, A Quantum-Assisted Multi-Agent Framework for Human Intention Prediction Systems",
-   "authors": "Bolem Jaichandu",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/q-mind-main.jpg",
-    "alt": "Q-Mind main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Q-MIND introduces a proposed approach to human–computer interaction in which digital systems estimate a person’s next possible action without requiring a wearable device, implanted chip, or deliberate command. Instead of attempting to read thoughts, the framework analyses consented signals, including movement, posture, object interaction, interface activity, and broader environmental context. The innovation combines five elements. First, non-wearable multimodal perception gathers relevant information from approved ambient sensors and connected environments. Second, temporal artificial intelligence models identify patterns and rank possible next actions. Third, a multi-agent architecture distributes tasks among specialist agents responsible for perception, behaviour analysis, context reasoning, intention prediction, privacy checking, explanation, and response planning. An orchestrator coordinates their outputs. Fourth, quantum and quantum-inspired techniques are investigated for selected representation or optimization tasks, with results compared against classical methods. Fifth, a confidence-gated response mechanism ensures that assistance is offered or performed only when user permissions and safety conditions are satisfied. Q-MIND’s distinctive contribution is therefore not a claim of mind reading or guaranteed quantum advantage. It is an integrated research framework connecting non-wearable sensing, collaborative AI agents, carefully scoped quantum experimentation, explainable predictions, and human control. The concept aims to make future technology more responsive while remaining transparent and safe."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Human–computer interaction has traditionally depended on explicit commands such as typing, speaking, touching a screen, or pressing a control. Although these methods remain essential, emerging applications increasingly require systems that can understand context and respond before users complete every interaction. Smart homes, assistive technologies, autonomous robots, and adaptive workplaces could benefit from anticipating a person’s likely next action. Such anticipation may reduce repetitive input, improve accessibility, and support smoother collaboration between people and machines. Human intention, however, is not directly observable. A person’s movement or behaviour can have several meanings, depending on the surrounding situation, personal preferences, and immediate goals. A responsible prediction system must therefore interpret multiple signals over time, consider context, and communicate uncertainty rather than presenting an estimate as a fact. It must also avoid intrusive monitoring and preserve the individual’s right to choose whether assistance is provided. Q-MIND explores this challenge through a proposed combination of multimodal sensing, advanced artificial intelligence, multi-agent coordination, and experimental quantum-assisted computation. Unlike wearable-based approaches, its core concept investigates whether approved environmental and interaction signals can support useful predictions without requiring devices attached to the body. Possible inputs may include movement captured by permitted ambient sensors, posture, object activity, interface interactions, and contextual information. The framework further introduces multiple specialized AI agents rather than relying on a single model to perform every task. These agents can examine observations, interpret context, estimate possible intentions, review privacy requirements, explain predictions, and recommend suitable responses. A coordinating agent combines their findings before any action is considered. Q-MIND is a future research direction, not a completed or scientifically validated product. Its development requires controlled experiments, reliable datasets, transparent evaluation, and strong safeguards. The central objective is to explore more intuitive human–machine interaction while keeping prediction probabilistic, assistance permission-based, and people firmly in control."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The proposed Q-MIND model follows a sequence of connected stages. First, a sensing layer collects approved non-wearable signals from the surrounding environment, such as movement, posture, object interaction, and interface activity. A preprocessing stage filters noise, aligns observations over time, and extracts relevant features. Second, a multimodal intelligence layer uses temporal AI models to identify behavioural patterns and estimate a probability distribution over possible next actions. Third, specialist agents examine different aspects of the estimate. Perception and Behaviour Agents interpret observations; a Context Agent considers the environment; an Intention Agent ranks possible actions; and Privacy and Explainability Agents review permissions and provide understandable reasons. A central orchestrator coordinates these agents and flags disagreement. A Quantum Experiment Agent evaluates selected quantum or quantum-inspired optimization methods without assuming an advantage. Finally, a response planner checks confidence, user preferences, authorization, and risk. It may offer a suggestion or perform a permitted low-risk action."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "Validation should proceed in stages, beginning with simulation and moving to controlled studies only when the initial results justify further development. Researchers can first use suitable public activity-recognition datasets and carefully collected, consent-based recordings to train and test classical baseline models. Experiments should evaluate whether combining multiple signal types improves prediction compared with individual modalities. Researchers can measure coordination accuracy, disagreement handling, explanation quality, processing latency, and the frequency of unsafe or unnecessary responses. Relevant prediction metrics include precision, recall, F1-score, top-k accuracy, calibration, and prediction lead time. False-trigger rates, robustness across environments, resource consumption, and performance across participant groups should also be reported. Quantum-assisted experiments should focus on clearly defined subtasks, such as selected optimization or feature-mapping problems. Simulated or accessible quantum hardware results must be compared with well-tuned classical and quantum-inspired baselines under comparable conditions. A later opt-in user study may evaluate usability, trust, perceived control, and accessibility."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "Q-MIND can be developed as a software platform. Ambient sensors and approved connected devices provide input to a preprocessing service, while Python-based machine-learning components perform feature extraction and temporal prediction. Transformer or recurrent models may analyse sequences of observations. A multi-agent orchestration framework coordinates specialist agents through messages and records their decisions. Quantum experiments can be implemented with tools such as Qiskit or PennyLane, using simulators or hardware where suitable. A web dashboard may display signal status, prediction probabilities, explanations, and system alerts. Secure storage, encryption, access controls, consent management, and data-retention limits should be built into the platform early."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "If developed and validated responsibly, Q-MIND could create opportunities across assistive technology, smart environments, robotics, and healthcare support. Context-aware interfaces may reduce the number of repetitive commands required to operate digital systems. Potential economic benefits include productivity and innovation in intelligent sensing, AI software, robotics, and privacy-preserving computing. However, these benefits remain prospective.",
-      "The social implications require attention. Systems that infer actions could create risks of surveillance, biased predictions, misinterpretation, or unwanted automation. Users must understand what is being sensed, be able to withdraw consent, and retain control over consequential decisions. Data should be minimized, protected, and retained only as long as necessary. Predictions should be presented as uncertain estimates, with human confirmation required for sensitive actions. Inclusive testing must consider different abilities, environments, and patterns of movement. With transparent governance and meaningful oversight, Q-MIND could contribute to more supportive human–machine interaction without treating prediction as permission."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/q-mind-diagram.png",
-     "alt": "Q-Mind block diagram"
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "bolemjaichandu@gmail.com"
     ]
    ]
   },
@@ -871,7 +239,6 @@
       "• Faster alerts to trusted contacts.",
       "• Location sharing to guide responders.",
       "• Better coordination between users, contacts and organisations.",
-      "• Greater awareness of safety technology.",
       "• A more responsive, supportive safety ecosystem.",
       "However, it cannot guarantee personal safety or replace emergency services, police or helplines. Effectiveness depends on technical reliability, network availability, responsible implementation and support organisations' cooperation."
      ]
@@ -887,7 +254,8 @@
     "flow": {
      "label": "",
      "src": "images/her-echo-workflow.png",
-     "alt": "Her Echo: how it works"
+     "alt": "Her Echo: how it works",
+     "size": 68
     },
     "caption": ""
    },
@@ -899,54 +267,54 @@
    ]
   },
   {
-   "id": "cyber-shield",
+   "id": "nethra-eye-care",
    "pages": 4,
    "sample": false,
-   "department": "Cybersecurity and artificial intelligence",
-   "title": "Cyber Shield",
-   "subtitle": "An AI-Powered Framework for Detecting and Responding to Cyber Threats",
-   "authors": "Shaik Karee munnisha",
+   "department": "Eye health and artificial intelligence",
+   "title": "Nethra Eye Care",
+   "subtitle": "AI-Based Early Screening and Prevention of Screen-Induced Eye Problem",
+   "authors": "Kannikanti Yashmitha",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/cyber-shield-main.jpg",
-    "alt": "Cyber Shield main picture"
+    "src": "images/nethra-eye-care-main.jpg",
+    "alt": "Nethra Eye Care main picture"
    },
    "sections": [
     {
      "heading": "Outline of the Innovation",
      "paragraphs": [
-      "Students, employees and families use email, messaging and online services every day, but many cannot easily recognise modern cyber threats. Attackers now use artificial intelligence to write convincing phishing messages, create fake voices and videos, and change malware to avoid detection. Cyber Shield is a proposed system that addresses this problem by combining users, AI-based analysis and human security review. Users submit a suspicious email, message or link through a website, and the system can also collect login activity with permission. AI models analyse this information, compare it with known attack patterns and look for unusual behaviour. Based on the findings, Cyber Shield assigns a risk level using three colours: green for low risk, yellow for medium risk and red for high risk. Low-risk items are allowed, medium-risk items are sent to an analyst for review, and high-risk items are blocked. Each alert includes a short explanation in plain language, so users learn why something was flagged. The main aim of Cyber Shield is to improve cyber awareness, support early detection of threats and help people respond quickly and safely."
+      "The growing use of mobile phones and laptops has increased minor eye problems such as dryness, redness, irritation and strain. These problems are often ignored until they become serious and need expensive treatment or even surgery. Existing eye-care applications mainly focus on conditions such as cataract and retinal disease, and few help ordinary screen users notice early changes in their eyes. This project proposes an artificial intelligence based platform that screens for minor eye problems caused by long screen use. Eye images are captured using a low-cost USB digital microscope macro camera or a dedicated 5 megapixel USB iriscope. A trained image analysis model examines these images, together with symptoms and screen-time habits entered by the user, and predicts the possible condition and its level of risk. Each result is saved in a health history, so users can compare changes over time and take preventive steps early. The system also suggests diet and eye care habits that support eye health. If the condition appears serious, the application alerts the user and recommends a doctor and nearby eye hospitals. The platform is meant for early screening and awareness and does not replace a clinical diagnosis. By combining affordable image capture, prediction, history tracking, diet guidance and hospital recommendation in one application, the project aims to protect eye health and reduce avoidable surgeries."
      ]
     },
     {
      "heading": "Introduction",
      "paragraphs": [
-      "Cybersecurity has become a major concern as banking, education, healthcare and government services move online. People increasingly depend on digital platforms daily. This has given attackers more opportunities to steal money, passwords and personal information. According to information given by the Government in the Lok Sabha, CERT-In observed 29,44,248 cyber security incidents in India in 2025, compared with 20,41,360 in 2024. Artificial intelligence has made the problem more challenging. Attackers can generate fluent phishing messages without spelling mistakes, imitate the voice or face of a trusted person, and quickly modify harmful software. Traditional security tools depend mainly on fixed rules and known signatures, so new or changed attacks may go unnoticed. Security teams also receive many alerts, and checking each one manually takes time. Consider a student who receives a well-written message about a placement offer, with a link asking for a registration fee. The student may not realise that it is fake, and the college may not know that others received it. A delayed response can result in financial loss and stolen accounts. This is where Cyber Shield comes into the picture. Cyber Shield is proposed as an AI-powered threat detection system that connects users, AI models and security analysts. Users submit suspicious content through a website. The models examine the text, links and activity, then estimate the level of risk. The result is shown using green, yellow and red indicators with an explanation. Administrators can view summary reports, identify repeated attacks, block harmful sources and warn other users. The system does not replace strong passwords, multi-factor authentication, software updates or awareness training. Our objective is to support early detection, reduce response time and help users stay safe online."
+      "In today's digital era, continuous use of smartphones, laptops and desktop monitors has become part of daily work, education and entertainment. While digital devices improve productivity, long screen use strains the eyes and can lead to dry eye, digital eye strain, redness and eye fatigue. Many people dismiss these early symptoms as temporary tiredness until they grow into chronic problems that need costly treatment or even surgery. Most existing artificial intelligence applications in ophthalmology focus on serious conditions such as cataract, glaucoma and diabetic retinopathy, which usually need expensive hospital-grade equipment. There is a clear gap in accessible, everyday screening tools for minor screen-related eye problems at their earliest stage. To bridge this gap, Nethra Eye Care: AI-Based Early Screening and Prevention of Screen-Induced Eye Problems offers an affordable and non-invasive eye health monitoring platform. Using a low-cost USB 5MP iriscope or digital macro camera, the system captures magnified images of the external eye. Machine learning models analyse these images, along with symptoms and screen-time habits entered by the user, to estimate the possible condition and its level of risk. Beyond screening, Nethra Eye Care keeps a health history so users can compare results over time. Based on each result, it gives eye-healthy diet suggestions and simple care habits, such as regular screen breaks and blinking. When the risk appears high, the application alerts the user and recommends nearby eye hospitals and specialists, so that medical help is not delayed. The platform is designed for students, office workers and everyday screen users who may never visit an eye clinic until a problem becomes serious. It supports early screening and awareness and does not replace a clinical diagnosis. By moving eye care from treatment after damage to daily prevention, the project helps users protect their vision early and avoid preventable surgery."
      ]
     },
     {
      "heading": "Conceptual Model",
      "paragraphs": [
-      "Cyber Shield follows a four-stage workflow: collect, analyse, score risk and respond. In the first stage, users submit suspicious emails, messages or links, and permitted login activity is gathered. The data is cleaned and useful features are extracted. In the second stage, a classifier checks for similarity to known attacks, while an anomaly detection model looks for unusual behaviour. A language model examines the message for urgency and impersonation. In the third stage, findings are combined into a risk score, which places each item in the low, medium or high category. In the final stage, safe items are allowed, doubtful items are reviewed by an analyst, and dangerous items are blocked. Analyst feedback is stored and used to retrain models."
+      "The conceptual model of Nethra Eye Care follows an end-to-end pipeline of image acquisition, deep learning classification and preventive care delivery. First, external eye and iris images are captured using a USB 5MP iriscope or digital macro camera and preprocessed through noise reduction, contrast enhancement and region-of-interest cropping. Next, a Convolutional Neural Network using MobileNetV2 or EfficientNet transfer learning extracts features such as scleral redness, eyelid changes and surface irritation, and classifies minor screen-induced eye conditions with low computational cost. Symptoms and screen-time habits entered by the user support this prediction. The resulting risk level is stored in a relational health history database to track trends over time. Based on severity, a rule-based recommendation engine suggests eye-healthy diet and care habits for mild cases, while high-risk results trigger an alert that uses geolocation to recommend nearby eye hospitals and specialists, and every result is shown as screening support, not diagnosis."
      ]
     },
     {
      "heading": "Experimental Validation",
      "paragraphs": [
-      "Cyber Shield is presented as a proposed design and has not yet been experimentally tested. No accuracy is claimed yet. Validation will begin by building a small prototype that accepts messages and links, analyses them and displays a risk level. The detection models will be trained and tested using publicly available phishing and intrusion datasets. Performance will be measured through accuracy, precision, recall, F1-score, false-positive rate and response time. The results will be compared with a simple rule-based filter to measure any real improvement. Further testing will use new and reworded phishing messages that the trained models have never seen before. The study will also examine practical challenges, including false alarms, adversarial inputs, data poisoning, privacy protection and mixed-language messages."
+      "Nethra Eye Care is at an early stage, so no clinical results or user data are available yet. The expected output is an application in which a user can capture an eye image with a USB iriscope or macro camera, enter symptoms and screen-time habits, and receive a risk level, saved history, diet and care suggestions, and nearby hospital recommendations when the risk is high. Validation will first test the image model on a labelled dataset, reviewed and confirmed by an eye specialist, using accuracy, precision, recall and F1-score. It will also check that poor-quality images are rejected, that high-risk results always trigger an alert, that history is saved correctly and that every result is shown as screening support, not diagnosis. A small pilot with students and office workers will then measure usability, user satisfaction, consistency of repeated screenings and practical difficulties, such as room lighting, camera distance and handling."
      ]
     },
     {
      "heading": "Technology Model",
      "paragraphs": [
-      "Cyber Shield uses a web-based architecture. A React.js and TypeScript frontend lets users submit suspicious content and view alerts. A Python backend processes requests and connects the components. Machine learning classifiers identify known attack patterns, anomaly detection models recognise unusual behaviour and language models analyse message text. A database stores submissions, risk scores and analyst feedback. A dashboard presents colour-coded results and summary reports. Access controls and encryption will protect stored information, and only necessary data will be collected. The modular design allows each model to be tested, replaced or improved without rebuilding the complete system, making future expansion easier."
+      "Nethra Eye Care uses emerging technologies in a layered design. A USB 5MP iriscope or digital macro camera captures eye images, which are preprocessed using computer vision. A Convolutional Neural Network with MobileNetV2 or EfficientNet transfer learning classifies the images and estimates risk, and lightweight deployment allows analysis on ordinary devices. A cross-platform mobile and web application, supported by a cloud backend, provides the user interface. A relational database stores health history, while a rule-based engine gives diet and care suggestions. Geolocation and mapping services recommend nearby eye hospitals, and encryption with consent-based access protects eye images and health data."
      ]
     },
     {
      "heading": "Economic and Social Impact",
      "paragraphs": [
-      "Cyber fraud and data theft can cause loss of money, privacy and trust, especially for inexperienced users. Cyber Shield aims to help students, families and small institutions check suspicious content before acting on it. Early warnings may reduce financial losses, account theft and the cost of recovering damaged systems. Instead of manually examining every alert, analysts can concentrate on medium-risk and high-risk cases. This can save time and limited security resources. Socially, Cyber Shield encourages users to verify messages, understand warning signs and report threats so that others remain protected. User privacy must always be respected, and automated decisions should remain open to human review. Overall, Cyber Shield aims to make online protection accessible and build a safer digital community."
+      "Screen use is now a daily part of study, work and entertainment, so minor eye problems can affect a large number of people. Nethra Eye Care can help users notice early signs of dryness, redness and strain before they become serious. Early awareness may reduce repeated clinic visits, avoidable treatment costs and time lost from work or study. Low-cost USB imaging devices can make regular screening affordable for students, office workers and families, and referrals to nearby eye hospitals can help serious cases reach a doctor sooner. The platform may also create demand for local eye clinics, device suppliers and digital health services. Socially, it can spread eye care awareness, encourage healthy screen habits such as regular breaks, support preventive care and make eye checks easier in areas with few specialists. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence."
      ]
     }
    ],
@@ -955,7 +323,453 @@
     "idea": null,
     "flow": {
      "label": "",
-     "src": "images/cyber-shield-diagram.png",
+     "src": "images/nethra-eye-care-flow.jpg",
+     "alt": "Nethra Eye Care block diagram",
+     "size": 92
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "kannikantiyashmitha@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "bioferment-ai",
+   "pages": 4,
+   "sample": false,
+   "department": "Food technology and artificial intelligence",
+   "title": "BioFerment AI",
+   "subtitle": "AI-Powered Smart Fermentation Monitoring and Prediction",
+   "authors": "Dey Balaji Raju Chakravaram",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/bioferment-ai-main.jpg",
+    "alt": "BioFerment AI main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Fermentation is widely used in food and beverage production, yet its progress is often monitored through periodic manual checks. These checks can miss rapid process changes and make endpoint estimation inconsistent. BioFerment AI is a proposed smart monitoring system that combines sensor readings, such as temperature, pH and a fermentation-activity proxy, with time-stamped data logging and machine-learning based analysis. The workflow cleans incoming readings, extracts trends, identifies unusual patterns and estimates the fermentation stage and remaining time when a suitable labelled training dataset is available. A dashboard can display live trends, process status and configurable alerts to support timely operator decisions. The system is a decision-support tool and does not replace validated recipes, laboratory testing or food-safety controls. No experimental dataset or measured prototype results are available yet, so performance is to be established through controlled trials using prediction error, stage-classification F1-score and alert latency. The intended outcome is more consistent, observable and data-informed fermentation management."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Fermentation is influenced by several interacting factors, including temperature, acidity, and microbial activity, which continuously change throughout the process and require regular monitoring. Traditional manual monitoring is labour-intensive and may result in delayed detection of process deviations and inaccurate identification of fermentation endpoints. To overcome these challenges, BioFerment AI is proposed as a low-cost, intelligent fermentation monitoring system that continuously records temperature, pH, and activity-proxy readings at regular intervals and displays real-time values and historical trends through a user-friendly dashboard. Using trained and validated machine learning models, the system aims to predict the current fermentation stage and estimate the remaining fermentation time while generating alerts whenever sensor readings exceed predefined process limits. The system integrates multiple sensors with a microcontroller to collect fermentation data and transmit it to the monitoring application. The collected readings are stored as time-series data, allowing users to observe changes throughout different fermentation stages. Historical data can also be used to train and improve prediction models, helping the system recognize patterns associated with normal and abnormal fermentation conditions. The dashboard provides graphical representations of sensor readings, fermentation progress and predicted completion time, making the monitoring process easier to understand. Users can also configure suitable threshold values based on the type of fermentation and receive notifications when readings move outside the desired range. This helps reduce the need for continuous manual observation and supports more consistent fermentation conditions. The proposed system can be applied in dairy and cultured-food production, such as yogurt and cultured milk fermentation, as well as beverage production involving kombucha, vinegar and other fermented drinks. Additionally, it provides small-scale producers with an affordable monitoring solution and enables research and educational laboratories to collect consistent time-series data for experiments and academic projects. By combining sensor-based monitoring, machine learning predictions and automated alerts, BioFerment AI aims to improve process visibility, reduce monitoring effort and support better decision-making during fermentation."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The system follows an end-to-end flow from the physical process to sensing, analytics and operator action. Calibrated sensors send readings to a controller, and time-stamped records are checked and stored. The model workflow has five steps: acquire sensor values with a timestamp; validate them through range checks and missing-value handling; prepare the data by smoothing signals and building trend features; infer the stage and remaining time and apply anomaly rules; and respond by displaying status and triggering alerts. The inputs are temperature, pH, time since batch start and an optional activity proxy such as CO₂ or mass change. A feedback path supports sensor checks and model improvement. The interface also allows operators to compare readings with expected ranges and review batch history. Each value is linked to its time and batch, helping users trace changes, investigate causes, and make informed adjustments while maintaining a record for review."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "BioFerment AI is a proposed prototype, so no measured results are available yet. Time prediction will be evaluated using mean absolute error (MAE) and root mean square error (RMSE), where lower error means a closer endpoint estimate. The stage classifier will be assessed with precision, recall and F1-score. Anomaly detection will be checked through recall and false-alarm rate, and system response through alert latency and data uptime. Multiple batches with trusted stage or endpoint labels will be collected and split by batch for validation. Predictions will be accepted only if they outperform a simple time-based or threshold-based baseline on unseen batches. Trend plots are expected to reveal process drift earlier than isolated manual readings."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The application is organised as a connected pipeline. The sensor layer measures temperature, pH and fermentation activity. An edge or IoT microcontroller time-stamps and transmits the readings, with a local buffer and data quality check. The data and AI layer cleans the data, builds features, makes predictions and detects anomalies. Process thresholds and trend rules form the baseline, and a Random Forest or gradient-boosted model trained on labelled batches is the machine-learning option. The dashboard presents trends, status and alerts. Sensor selection and connectivity depend on the chosen fermentation setup. Communication may use wired connections or wireless protocols, depending on vessel location and network availability. Secure storage, access controls, and backups can protect batch records. The design should support sensor recalibration, component replacement, and software updates without disrupting monitoring reliably."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "BioFerment AI can give operators better visibility of the process, more consistent records and earlier attention to deviations. It can reduce reliance on isolated manual observations, subject to sensor calibration and validation on real batches. Future work includes building and testing a sensor prototype with calibrated probes, collecting labelled data across recipes, batches and conditions, and comparing machine-learning models with transparent rule-based baselines. Mobile notifications, cloud history and multi-vessel support can then be added, with predictions validated by domain experts and laboratory measurements. The goal is to turn fermentation measurements into timely, interpretable information for the person managing the process. For small producers, improved monitoring may help limit batch losses and use staff time efficiently, although savings must be confirmed through trials. Consistent records can support training, quality discussions, and process improvement, while alerts may help operators respond promptly consistently."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/bioferment-ai-idea.png",
+     "alt": "BioFerment AI: the idea"
+    },
+    "flow": {
+     "label": "Implementation",
+     "src": "images/bioferment-ai-workflow.png",
+     "alt": "BioFerment AI: how it works",
+     "size": 100
+    },
+    "caption": "Illustrative prototype and work flow of BioFerment AI"
+   },
+   "end": [
+    [
+     "Contact",
+     "deybalaji2@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "q-mind",
+   "pages": 4,
+   "sample": false,
+   "department": "Human–computer interaction and quantum computing",
+   "title": "Q-Mind",
+   "subtitle": "Beyond Wearables, A Quantum-Assisted Multi-Agent Framework for Human Intention Prediction Systems",
+   "authors": "Bolem Jaichandu",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/q-mind-main.jpg",
+    "alt": "Q-Mind main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Q-MIND introduces a proposed approach to human–computer interaction in which digital systems estimate a person’s next possible action without requiring a wearable device, implanted chip, or deliberate command. Instead of attempting to read thoughts, the framework analyses consented signals, including movement, posture, object interaction, interface activity, and broader environmental context. The innovation combines five elements. First, non-wearable multimodal perception gathers relevant information from approved ambient sensors and connected environments. Second, temporal artificial intelligence models identify patterns and rank possible next actions. Third, a multi-agent architecture distributes tasks among specialist agents responsible for perception, behaviour analysis, context reasoning, intention prediction, privacy checking, explanation, and response planning. An orchestrator coordinates their outputs. Fourth, quantum and quantum-inspired techniques are investigated for selected representation or optimization tasks, with results compared against classical methods. Fifth, a confidence-gated response mechanism ensures that assistance is offered or performed only when user permissions and safety conditions are satisfied. Q-MIND’s distinctive contribution is therefore not a claim of mind reading or guaranteed quantum advantage. It is an integrated research framework connecting non-wearable sensing, collaborative AI agents, carefully scoped quantum experimentation, explainable predictions, and human control. The concept aims to make future technology more responsive while remaining transparent and safe."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Human–computer interaction has traditionally depended on explicit commands such as typing, speaking, touching a screen, or pressing a control. Although these methods remain essential, emerging applications increasingly require systems that can understand context and respond before users complete every interaction. Smart homes, assistive technologies, autonomous robots, and adaptive workplaces could benefit from anticipating a person’s likely next action. Such anticipation may reduce repetitive input, improve accessibility, and support smoother collaboration between people and machines. Human intention, however, is not directly observable. A person’s movement or behaviour can have several meanings, depending on the surrounding situation, personal preferences, and immediate goals. A responsible prediction system must therefore interpret multiple signals over time, consider context, and communicate uncertainty rather than presenting an estimate as a fact. It must also avoid intrusive monitoring and preserve the individual’s right to choose whether assistance is provided. Q-MIND explores this challenge through a proposed combination of multimodal sensing, advanced artificial intelligence, multi-agent coordination, and experimental quantum-assisted computation. Unlike wearable-based approaches, its core concept investigates whether approved environmental and interaction signals can support useful predictions without requiring devices attached to the body. Possible inputs may include movement captured by permitted ambient sensors, posture, object activity, interface interactions, and contextual information. The framework further introduces multiple specialized AI agents rather than relying on a single model to perform every task. These agents can examine observations, interpret context, estimate possible intentions, review privacy requirements, explain predictions, and recommend suitable responses. A coordinating agent combines their findings before any action is considered. Q-MIND is a future research direction, not a completed or scientifically validated product. Its development requires controlled experiments, reliable datasets, transparent evaluation, and strong safeguards. The central objective is to explore more intuitive human–machine interaction while keeping prediction probabilistic, assistance permission-based, and people firmly in control."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The proposed Q-MIND model follows a sequence of connected stages. First, a sensing layer collects approved non-wearable signals from the surrounding environment, such as movement, posture, object interaction, and interface activity. A preprocessing stage filters noise, aligns observations over time, and extracts relevant features. Second, a multimodal intelligence layer uses temporal AI models to identify behavioural patterns and estimate a probability distribution over possible next actions. Third, specialist agents examine different aspects of the estimate. Perception and Behaviour Agents interpret observations; a Context Agent considers the environment; an Intention Agent ranks possible actions; and Privacy and Explainability Agents review permissions and provide understandable reasons. A central orchestrator coordinates these agents and flags disagreement. A Quantum Experiment Agent evaluates selected quantum or quantum-inspired optimization methods without assuming an advantage. Finally, a response planner checks confidence, user preferences, authorization, and risk. It may offer a suggestion or perform a permitted low-risk action."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "Validation should follow a phased approach, starting with simulations and progressing to controlled studies when initial results are promising. Researchers should use public datasets and consent-based recordings to test classical AI models and compare single-signal and multimodal approaches. Performance should be assessed using prediction accuracy, F1-score, latency, reliability, safety and resource consumption. Quantum-assisted methods should be tested on specific tasks and compared fairly with classical alternatives. Finally, voluntary user studies can evaluate usability, trust, accessibility and user control."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "Q-MIND can be developed as a software platform. Ambient sensors and approved connected devices provide input to a preprocessing service, while Python-based machine-learning components perform feature extraction and temporal prediction. Transformer or recurrent models may analyse sequences of observations. A multi-agent orchestration framework coordinates specialist agents through messages and records their decisions. Quantum experiments can be implemented with tools such as Qiskit or PennyLane, using simulators or hardware where suitable. A web dashboard may display signal status, prediction probabilities, explanations, and system alerts. Secure storage, encryption, access controls, consent management, and data-retention limits should be built into the platform early."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "If developed and validated responsibly, Q-MIND could create opportunities across assistive technology, smart environments, robotics, and healthcare support. Context-aware interfaces may reduce the number of repetitive commands required to operate digital systems. Potential economic benefits include productivity and innovation in intelligent sensing, AI software, robotics, and privacy-preserving computing. However, these benefits remain prospective.",
+      "The social implications require attention. Systems that infer actions could create risks of surveillance, biased predictions, misinterpretation, or unwanted automation. Users must understand what is being sensed, be able to withdraw consent, and retain control over consequential decisions. Data should be minimized, protected, and retained only as long as necessary. Predictions should be presented as uncertain estimates, with human confirmation required for sensitive actions. Inclusive testing must consider different abilities, environments, and patterns of movement. With transparent governance and meaningful oversight, Q-MIND could contribute to more supportive human–machine interaction without treating prediction as permission."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": null,
+    "flow": {
+     "label": "",
+     "src": "images/q-mind-diagram.png",
+     "alt": "Q-Mind block diagram",
+     "size": 100
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "bolemjaichandu@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "project-mxzylmjt",
+   "pages": 4,
+   "sample": false,
+   "department": "",
+   "title": "Rythu Mitra",
+   "subtitle": "A Multimodal GenAI Expert System for Smart Farmer Query Support",
+   "authors": "Lakshmi Durga Valasapalli",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/rythu-mitra-image.jpg",
+    "alt": "Rythu Mitra main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Farmers often need quick answers on crops, but expert help, market information and agriculture services are scattered across many places. Rythu Mitra is a proposed early-stage system that brings them together through one user login. The aim is to give one starting point, so that a farmer need not search in many places before acting. The user registers, logs in and sends a query using natural language, image, audio or video. A generative AI multimodal system prepares a prompt based on the user's geo-location. During processing, the system checks the SMART AI historical database for a solution. If one is available, it is used. If not, the query goes to the expert system, which is supported by data centres and an Intelligent Information System. The solution is then given to the user. The login also offers crop registration, crop product comparison data, and suggestions and recommendations. An integration platform connects public direct buying, government schemes, buyer and seller information with market price, a data warehouse, fertilizers, transportation, customer support, pesticide services, the agriculture department and banks. The agriculture department provides training. Rythu Mitra is intended to support experts and officers, and its benefits will be tested through a farmer pilot."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Agriculture supports a large part of India's population. A farmer may face a pest attack, leaf disease or poor growth at any time, and may also quickly need to know market prices, government schemes or where to obtain fertilizers. Today these needs are often met by different people, offices and websites, which takes time and can cause confusion. A delay in getting the right information can affect both the crop and the family's income.",
+      "Rythu Mitra is proposed as one smart system for these needs. It starts with user login. Through this login, a farmer can complete registration, register crops, view crop product comparison data and receive suggestions and recommendations.",
+      "For a problem, the farmer raises a query in the most convenient form. It may be text or spoken words handled through natural language processing, a photograph, an audio clip or a video. The query is processed with the help of a prompt based on geo-location, so that the answer can suit the local area. This helps farmers who cannot type.",
+      "The central idea is simple. When a solution already exists in the SMART AI historical database, it can be reused. When it does not, the expert system takes up the query using its data centres and Intelligent Information System. The expert system and historical database exchange information, so useful solutions remain available for later queries.",
+      "After the output reaches the user, the integration platform opens further services. These include public direct buying, government schemes, buyer and seller information with market price, data warehousing, fertilizers, transportation, customer support, pesticide services, bank integration, and agriculture department training. The farmer can also reach this platform directly after login. Rythu Mitra therefore links problem solving with everyday farming services in one place. It is meant to assist agriculture experts, not to replace them."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The model begins with User Login, which leads to registration, suggestions and recommendations, crop registration and crop product comparison data. A direct path also connects login to the integration platform. The Query block then accepts natural language, image, audio and video inputs. These are handled by a generative AI multimodal system using a geo-location based prompt. The Processing block is the decision point. If a solution is found, it comes from the SMART AI historical database. Otherwise, the query moves to the expert system. The expert system is connected to several data centres and an Intelligent Information System, and it exchanges information with the historical database. The result goes to Output to User and then to the integration platform. This platform links public direct buying, government schemes, buyer and seller information, data warehouse, fertilizers, transportation, customer support, pesticide services, bank integration and the agriculture department, which provides training to farmers."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "Rythu Mitra is at an early stage, so no field results or user data are available yet. Validation is planned block by block, following the diagram. Login tests will check registration, crop registration, crop product comparison data, and suggestions and recommendations. Query tests will use natural language, image, audio and video inputs. Processing tests will confirm that a known problem is answered from the SMART AI historical database. A new problem must reach the expert system, and its solution should be saved for later use. Agriculture experts will review the answers for correctness, especially advice about pesticides and fertilizers. Integration tests will check each service, including market price information, government schemes, bank services and transportation. A small farmer pilot will then measure answer accuracy, response time, the share of queries solved from the database, expert system referrals, ease of use and satisfaction. The findings will guide improvements before wider use."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The user interface provides login, registration and query input through text, image, audio and video.",
+      "Natural language processing and a generative AI multimodal system interpret each query using a geo-location based prompt. The processing layer chooses between the SMART AI historical database and the expert system. Data centres and the Intelligent Information System support expert answers. The integration platform connects the data warehouse, banks, agriculture department and other services. Protected login, user consent for location and controlled access will safeguard farmer information. A mobile-friendly design keeps steps simple. Expert review will help keep stored answers reliable and up to date."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Agriculture and allied activities contribute nearly one-fifth of India's national income and account for 46.1 per cent of the workforce (Economic Survey 2025-26). Even small improvements in farming decisions can therefore affect many rural households. Local village economies depend on them too. Rythu Mitra can help farmers act sooner on crop problems, which may reduce avoidable losses and unnecessary spending. Market price information and public direct buying can support better selling decisions and fairer returns. Easier access to government schemes and bank services may help farmers obtain support. Fertilizer suppliers, pesticide service providers and transporters may also gain more business from wider demand. Socially, voice, image and video inputs can help users who find typing difficult. Agriculture department training can improve awareness, and stored solutions can spread useful knowledge among nearby villages. These are expected benefits, not guarantees. No rupee value is claimed until a farmer pilot produces real evidence."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/rythu-mitra-idea.png",
+     "alt": "Rythu Mitra: the idea"
+    },
+    "flow": {
+     "label": "Implementation",
+     "src": "images/rythu-mitra-flow.png",
+     "alt": "Rythu Mitra: how it works"
+    },
+    "caption": "Illustrative block diagram and work flow of Rythu Mitra"
+   },
+   "end": [
+    [
+     "Contact",
+     "sudharanivalasapalli@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "health-guard",
+   "pages": 4,
+   "sample": false,
+   "department": "Healthcare and artificial intelligence",
+   "title": "Health Guard",
+   "subtitle": "AI-Driven Geospatial Intelligence for Community Health Protection",
+   "authors": "Santhi Priya K",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/health-guard-main.jpg",
+    "alt": "Health Guard main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "People in rural villages and remote areas often have limited access to healthcare and awareness of health problems. As a result, symptoms may go unnoticed, and people may not receive medical attention on time. Health Guard addresses this issue by connecting community health volunteers, AI-based analysis and geographical mapping. Volunteers conduct health camps, interact with residents, note their symptoms and enter the details into the website. AI agents analyse the recorded symptoms to identify possible health concerns and assess the health-risk status of each area. Health Guard displays locations on a GPS-based map using three colour zones: green for low risk, yellow for medium risk and red for high risk. This visual representation helps users identify areas that may need attention. The platform is designed to share area-wise reports with government authorities so they can review the risk status and plan suitable action. Based on these reports, authorities may arrange medical camps, provide healthcare support and take preventive measures. The main aim of Health Guard is to improve health awareness, support early identification of possible health risks and help communities receive timely medical attention."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Healthcare is one of the major concerns in rural villages and remote areas, where people often have limited access to medical facilities and health awareness. According to the Ministry of Health and Family Welfare's 2023–24 report, India has 1,67,230 rural Sub-Centres, 25,785 Primary Health Centres and 5,639 Community Health Centres. However, many people still face difficulties in accessing timely medical support and regular health check-ups. Common symptoms may remain unnoticed until their condition becomes serious. Health volunteers conduct medical camps to identify health problems, but maintaining records and identifying areas that need more attention can be difficult. Without proper information about health status of each area, it becomes challenging for government authorities to plan medical camps and provide necessary healthcare support. Consider a village where several people are experiencing similar symptoms, but the problem is not identified or reported properly. The people may not know where to seek medical help, and authorities may not be aware that the area needs attention. This is where Health Guard comes into the picture. Health Guard is proposed as an AI-powered health risk mapping system that connects community health volunteers, AI agents and geographical mapping. Volunteers can visit villages, conduct health camps, collect people's symptoms and enter the information into the website. AI agents analyse recorded information to identify possible health concerns and assess the risk level of the area. Based on the analysis, displays locations on a GPS-based map using green, yellow and red zones to represent low, medium and high risk respectively. The platform aims to share area-wise reports with government authorities so they can identify locations requiring attention, arrange medical camps and take suitable preventive measures. Through Health Guard, our objective is to improve health awareness, support early identification of potential health risks and help rural communities receive timely healthcare attention."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "Health Guard follows a workflow connecting community health volunteers, AI agents, geographical mapping and government authorities. Health volunteers visit rural villages, conduct health camps, collect residents' symptoms and enter the details into the website. AI agents analyse the recorded information to identify possible health concerns and assess the risk level of each area. The locations are then classified into three categories on a GPS-based interactive map: green for low risk, yellow for medium risk and red for high risk. Area-wise reports help government authorities identify locations that need attention and plan medical camps, healthcare support and preventive measures. Through this process, Health Guard connects ground-level health information with AI analysis and geographical mapping to support better healthcare planning and timely action."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "Health Guard is developed as a prototype to support community health monitoring and early identification of possible health risks. Health volunteers can enter symptoms collected during village health camps, and AI agents analyse the information to identify possible health concerns. Based on the available data, geographical areas are classified into low-, medium- and high-risk zones and displayed in green, yellow and red on the interactive GPS map. The platform also provides area-wise reports to help authorities understand the risk status of different locations and plan medical camps and preventive measures. Validation focuses on checking data entry, AI analysis, risk-zone display and report generation. Further testing with real community health data and feedback from healthcare workers will help evaluate the system's accuracy, usefulness and practical challenges."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "Health Guard uses a web-based architecture connecting the frontend, backend, AI analysis and geographical mapping. React.js and TypeScript provide an interactive interface for volunteers to enter and view health information. The backend manages data processing and communication between system components. AI agents analyse the collected information to identify possible health concerns and assess area-wise risk levels. Leaflet.js displays locations as colour-coded risk zones on an interactive map, making community health information easier to understand and helping identify areas that may need attention."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Timely healthcare is important for rural communities, where access to medical support can be difficult. Health Guard aims to help make better use of available resources by allowing volunteers to record possible health concerns and display risk-prone areas through geographical mapping. Instead of checking scattered records manually, authorities can use area-wise reports to identify where medical camps, medicines and healthcare support may be needed. This can support better planning, reduce unnecessary travel and make more effective use of limited resources. Socially, Health Guard encourages villagers to participate in health camps, understand common health problems and seek medical attention at the right time. It also connects local volunteers with government authorities, helping community health concerns receive attention. By combining health awareness, AI-based analysis and location mapping, Health Guard aims to support preventive healthcare and healthier rural communities."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/health-guard-idea.png",
+     "alt": "Health Guard: the idea"
+    },
+    "flow": {
+     "label": "",
+     "src": "images/health-guard-flow.jpg",
+     "alt": "Health Guard: how it works",
+     "size": 87
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "kagitha.brightyevangeline@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "project-mxzyurra",
+   "pages": 4,
+   "sample": false,
+   "department": "",
+   "title": "ECHOSCAPE Heritage",
+   "subtitle": "Protecting Hidden Heritage Through Community Memories and Urban Risk Intelligence",
+   "authors": "Bevara Pujitha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/echoscape-heritage-image.png",
+    "alt": "ECHOSCAPE Heritage main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "In our old cities, many old places have stories that nobody has written down. People remember festivals, shops, crafts and daily life, but these memories can easily be lost. Buildings also face old age, redevelopment, weak structure and floods. Planners and heritage groups find it difficult to know which place needs help first. We propose ECHOSCAPE Heritage, a digital platform that brings community memories and heritage risk together.",
+      "It has two modes. In Citizen mode, a person near a place can read or hear its story, compare old and new photographs, and record memories. The person also decides who can see each memory. In Organization mode, municipalities, heritage groups and planners can view a colour map, a priority list and reports. Every place receives a risk score and a cultural value score, and we show how both are calculated.",
+      "Our pilot area is the old city of Hyderabad, including Charminar, Laad Bazaar and Mecca Masjid. We plan to support English, Telugu and Hindi, along with offline use. Public data will be shown with its source, and sample data will be clearly marked. The platform is still a proposed prototype, so a pilot is needed to learn how useful it is. By seeing stories and risk together, people can decide which places to document or protect first. A story told by a resident shows why a place matters, while risk details show why it may need attention soon. Keeping both together gives communities and planners a common starting point for discussion."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "We usually think of heritage as famous monuments. But it is also found in markets, lanes, workshops, riverbanks and in the memories of the people who live there. In the old city of Hyderabad, many visitors see Charminar and then walk past other places without knowing their stories. We call this history \"hidden in plain sight\".",
+      "We noticed two main problems that need attention. The first is that local knowledge is mostly shared by talking. When elders move away or pass away, their families and neighbours may lose details that are not available in any official record. The second is that decisions about old places need proper information. Details like building age, demolition permits, redevelopment plans, building condition and flood risk are often kept separately or not available. Because of this, a planner cannot easily compare the danger to a place with its value to the people.",
+      "ECHOSCAPE Heritage tries to solve both. A citizen chooses a language and a nearby place, and then opens story cards that show the source, licence and date. The person can listen to the story or add a memory by voice or typing. Before saving it, the person chooses whether it is public, visible only nearby, shared with permission or anonymous. If a memory names another person, it stays hidden until that person's consent is confirmed.",
+      "Organizations get a different screen. They can filter places, see why a place got its score, change the weights and plan documentation drives for places that have high risk but very few memories. They can also download reports for their work.",
+      "We designed this platform for municipalities, heritage organizations, urban planners and developers. It cannot replace a conservation expert or an official heritage listing. It only helps people notice which places need more attention, and lets residents speak. Its aim is to record local memories with consent, explain risk and value simply, and help organizations act early. It is different from a simple tourist guide, because residents can also add what they know. The same record then supports learning, documentation and planning."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "Both groups use one record for each place. Citizens add stories and votes, and visits are counted. Organizations study the risk details. We store only the total number of visits, so nobody's movement is tracked.",
+      "Each place gets two scores from 0 to 100. The risk score uses building age, demolition permits, redevelopment plans, building condition, flood risk and urban pressure. The cultural value score uses the number of memories, generations, languages, visits and votes. Missing risk details are left out, other weights are adjusted and the record is marked incomplete.",
+      "The default limit is 50. If both scores reach it, the place is shown in red. If only risk is high, it is orange. If only cultural value is high, it is green. Others are grey. Priority is risk multiplied by cultural value. If risk is 60 or more with five or fewer memories, a vanishing alert is shown. For example, a place with a risk score of 70 and a cultural value of 60 is shown in red. This is only an illustration. If the same place has only four recorded memories, a vanishing alert is also shown. A score only guides further study and is not a final decision."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "At present, ECHOSCAPE Heritage is a proposed prototype, so we do not have results to report. First, we will check whether every function works according to its rules. We will compare the scores and map colours with our own calculations, check how missing values are handled, and make sure one user cannot vote twice for a place. We will also check that hidden memories cannot be opened without permission, nearby memories open only within 300 metres, and consent is asked when a person is named. In offline mode, a recorded memory should be saved and uploaded only once.",
+      "After this, we plan a small pilot in the old city of Hyderabad with residents, students and a heritage organization. We will note the number of memories and places recorded, languages used, tasks completed and user satisfaction. We will also ask experts to check our priority list before changing any scoring weights. We will also check whether users can record a memory easily and understand the consent choices without help. Since a small pilot cannot represent every community, its findings will be treated as early evidence. Problems found during testing will be corrected and tested again."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The frontend will be built with Flutter Web for maps, stories, recording and languages. A Dart backend using Shelf will manage login, user roles, consent rules and scoring. SQLite will store places, memories, votes and reports. We will use and credit open information from Wikipedia, Wikidata, OpenStreetMap and Wikimedia Commons. Data saved on the device will support offline use. Browser speech features will help with narration and voice typing. For safety, we plan secure login, input checking, encrypted audio and activity records. AI summaries will use only collected sources and will be labelled, so users know they are machine generated. The system has three layers, namely screens, application rules and data, which makes testing and updating easier. SQLite suits a prototype and a small pilot, and a server database can be considered if the number of users and places grows. Organization features will depend on the user's role."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Government bodies and heritage groups have limited time and money. Our priority list can help them decide where to survey first, and notice important places before redevelopment affects them. Good records can also support heritage walks and bring more attention to guides, artisans and small shops. Developers can understand community concerns early.",
+      "For society, the platform gives people a chance to share their views in Telugu, Hindi or English. Elders can tell their experiences, and young people can learn about their own area. If two people remember the same event differently, both versions are shown side by side without calling anyone wrong. Privacy and consent options can help people trust the system. These are only expected benefits, not measured results. We are not claiming any income, savings or jobs, because the platform has not been tested with real users yet. A pilot in the old city will show its value. Some residents may not use smartphones comfortably, so volunteers can help them record their memories. Students can learn local history by speaking with elders, and heritage groups can use the records to plan walks and exhibitions. Regular feedback from residents will keep the platform useful and fair."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": null,
+    "flow": {
+     "label": "",
+     "src": "images/echoscape-heritage-flow.png",
+     "alt": "ECHOSCAPE Heritage block diagram"
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "nnpujitha1815@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "project-my1diwf9",
+   "pages": 4,
+   "sample": false,
+   "department": "",
+   "title": "Cyber Shield",
+   "subtitle": "An AI-Powered Framework for Detecting and Responding to Cyber Threats",
+   "authors": "Shaik Karee munnisha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cyber-shield-image.jpg",
+    "alt": "Cyber Shield main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Students, employees and families use email, messaging and online services every day, but many cannot easily recognise modern cyber threats. Attackers now use artificial intelligence to write convincing phishing messages, create fake voices and videos, and change malware to avoid detection. Cyber Shield is a proposed system that addresses this problem by combining users, AI-based analysis and human security review. Users submit a suspicious email, message or link through a website, and the system can also collect login activity with permission. AI models analyse this information, compare it with known attack patterns and look for unusual behaviour. Based on the findings, Cyber Shield assigns a risk level using three colours: green for low risk, yellow for medium risk and red for high risk. This simple display helps users understand which items need attention. Low-risk items are allowed, medium-risk items are sent to an analyst for review, and high-risk items are blocked. Each alert includes a short explanation in plain language, so users learn why something was flagged. Analyst decisions are used to improve the models over time. The main aim of Cyber Shield is to improve cyber awareness, support early detection of threats and help people respond quickly and safely."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Cybersecurity has become a major concern as banking, education, healthcare and government services move online. People now depend on digital platforms to pay fees, share documents, attend classes and communicate. This has given attackers more opportunities to steal money, passwords and personal information. According to information given by the Government in the Lok Sabha, CERT-In observed 29,44,248 cyber security incidents in India in 2025, compared with 20,41,360 in 2024. Artificial intelligence has made the problem more challenging. Attackers can generate fluent phishing messages without spelling mistakes, imitate the voice or face of a trusted person, and quickly modify harmful software. Traditional security tools depend mainly on fixed rules and known signatures, so new or changed attacks may go unnoticed. Security teams also receive many alerts, and checking each one manually takes time. Small institutions may lack trained staff. Consider a student who receives a well-written message about a placement offer, with a link asking for a registration fee. The student may not realise that it is fake, and the college may not know that others received it. A delayed response can result in financial loss and stolen accounts. This is where Cyber Shield comes into the picture. Cyber Shield is proposed as an AI-powered threat detection system that connects users, AI models and security analysts. Users submit suspicious content through a website. The models examine the text, links and activity, then estimate the level of risk. The result is shown using green, yellow and red indicators with an explanation. Administrators can view summary reports, identify repeated attacks, block harmful sources and warn others. The system does not replace strong passwords, multi-factor authentication, software updates or awareness training. Instead, it adds another layer of protection. Our objective is to support early detection, reduce response time and help users stay safe online."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "Cyber Shield follows a four-stage workflow: collect, analyse, score risk and respond. In the first stage, users submit suspicious emails, messages or links, and permitted login activity is gathered. The data is cleaned, and useful features such as sender details, web addresses and wording are extracted. In the second stage, a classifier checks for similarity to known attacks, while an anomaly detection model looks for unusual behaviour. A language model examines the message for urgency, impersonation and requests for sensitive information. In the third stage, these findings are combined into a risk score, which places each item in the low, medium or high category. In the final stage, safe items are allowed, doubtful items are reviewed by an analyst, and dangerous items are blocked. Each decision is explained to the user. Analyst feedback is stored and used to retrain the models, helping the system adapt to changing threats over time."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "Cyber Shield is presented as a proposed design and has not yet been experimentally tested. No accuracy is claimed. Validation will begin by building a small prototype that accepts messages and links, analyses them and displays a risk level. The detection models will be trained and tested using publicly available phishing and intrusion datasets. Training and testing records will be kept separate to give a fair assessment. Performance will be measured through accuracy, precision, recall, F1-score, false-positive rate and response time. The results will be compared with a simple rule-based filter to measure any real improvement. Further testing will use new and reworded phishing messages that the models have never seen. Feedback from students and security professionals will help assess whether explanations are clear and useful. The study will also examine practical challenges, including false alarms, adversarial inputs, data poisoning, privacy protection and performance on messages written in mixed languages."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "Cyber Shield uses a web-based architecture. A React.js and TypeScript frontend lets users submit suspicious content and view alerts. A Python backend processes requests and connects the components. Machine learning classifiers identify known attack patterns, anomaly detection models recognise unusual behaviour and language models analyse message text. A database stores submissions, risk scores and analyst feedback. A dashboard presents colour-coded results and summary reports. Access controls and encryption will protect stored information, and only necessary data will be collected. The modular design allows each model to be tested, replaced or improved without rebuilding the complete system, making future expansion easier. The system is organised into five layers: input, preprocessing, detection, decision and presentation. The input layer receives messages, links and permitted login records through secure connections. The preprocessing layer removes duplicate entries, extracts web addresses, checks sender details and converts text into numerical features that models can understand. In the detection layer, algorithms such as Random Forest can classify known phishing patterns, while Isolation Forest can identify unusual login activity. A transformer-based language model can examine wording for urgency, impersonation and requests for passwords or payments. The decision layer combines the model outputs into a single risk score and applies defined thresholds for low, medium and high risk. The presentation layer shows the result, explains the main warning signs and lets analysts confirm or correct decisions. FastAPI can connect these components through REST APIs, and PostgreSQL can store records. Docker can package the services for consistent testing and deployment. Model versions and system logs will be maintained so that errors can be traced and earlier versions restored when required."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Cyber fraud and data theft can cause loss of money, privacy and trust, especially for inexperienced users. Cyber Shield aims to help students, families and small institutions check suspicious content before acting on it. Early and clear warnings may reduce financial losses, account theft and the cost of recovering damaged systems. Instead of manually examining every alert, analysts can concentrate on medium-risk and high-risk cases. This can save time and make better use of limited security resources. Institutions could also use summary reports to identify repeated scams and warn people quickly. Socially, Cyber Shield encourages users to verify messages, understand warning signs and report threats so that others remain protected. Clear explanations can gradually improve digital awareness and confidence. User privacy must always be carefully respected, and automated decisions should remain open to human review. Overall, Cyber Shield aims to make online protection accessible and build a safer digital community."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": null,
+    "flow": {
+     "label": "",
+     "src": "images/cyber-shield-flow.png",
      "alt": "Cyber Shield block diagram"
     },
     "caption": ""
@@ -968,64 +782,165 @@
    ]
   },
   {
-   "id": "ai-agents",
-   "pages": 4,
+   "id": "ai-emergency-medical-services",
+   "pages": 2,
    "sample": false,
-   "department": "Artificial intelligence and software engineering",
-   "title": "AI Agents",
-   "subtitle": "The Gap Between a Demo and a Product",
-   "authors": "U. Amrutha",
+   "department": "Healthcare and artificial intelligence",
+   "title": "How AI Can Transform Emergency Healthcare in India",
+   "subtitle": "A future without “If only you had brought the patient five minutes earlier, we could have saved their life”",
+   "authors": "Rakesh Chetla",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/ai-agents-main.png",
-    "alt": "AI Agents main picture"
+    "src": "images/ems-ai-main.jpg",
+    "alt": "Paramedics bringing a patient from an ambulance into a hospital emergency department, with AI links between call, ambulance and hospital"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Imagine a person suddenly develops severe chest pain and collapses on a busy road. Someone calls for an ambulance. But several questions immediately arise: Where is the nearest available ambulance? Can the caller accurately describe the location? Which hospital can provide the required treatment? Will the hospital know the patient's condition before arrival?",
+      "These are not merely logistical questions. They represent some of the challenges that can determine how quickly a patient receives emergency care.",
+      "In India, emergency response can be affected by traffic congestion, long distances in rural areas, uneven ambulance availability and difficulty locating patients. Delays may also occur when families do not recognise warning signs, first aid is unavailable, communication between ambulance teams and hospitals is inadequate, or the receiving hospital is not prepared. An ambulance reaching the patient is only one part of the emergency response. What happens before, during and after that journey matters equally.",
+      "This is where Artificial Intelligence (AI) could make a difference. Rather than viewing AI as a replacement for doctors or emergency professionals, it should be considered a decision-support tool that can help connect different stages of emergency care.",
+      "A proposed five-stage approach could help transform the emergency response chain:",
+      "**1. Recognise:** AI-assisted emergency call systems could help trained call handlers organise callers' descriptions and identify possible warning signs, such as sudden unconsciousness or difficulty breathing. This may support better prioritisation of emergencies.",
+      "**2. Respond:** Intelligent dispatch systems could analyse ambulance locations, traffic conditions, road networks and service demand to help dispatchers identify an appropriate available ambulance and route.",
+      "**3. Monitor:** Ambulance monitors already measure parameters such as heart rate, blood pressure, oxygen saturation and ECG. In the future, validated AI tools could analyse changing patterns and alert emergency personnel when a patient's condition may be deteriorating.",
+      "**4. Alert:** Secure sharing of selected patient information could allow receiving hospitals to know about an incoming emergency before the ambulance arrives, helping them prepare the required staff and equipment.",
+      "**5. Connect:** Telemedicine could connect ambulance personnel in remote areas with emergency clinicians. In selected settings, drones may eventually support the delivery of essential medical supplies, subject to safety and regulatory requirements.",
+      "These possibilities must be viewed realistically. GPS tracking and digital patient monitoring are already available in some emergency systems, but AI-assisted call assessment, predictive deterioration alerts and fully integrated ambulance-to-hospital coordination are still developing applications. They require proper testing in real-world Indian settings.",
+      "There are also important challenges. Incomplete data, language differences, unreliable internet connectivity and algorithmic bias could affect the accuracy of AI systems. Patient privacy, cybersecurity, staff training and human supervision must remain priorities. An incorrect AI recommendation in an emergency can have serious consequences.",
+      "India does not need technology for its own sake. It needs a reliable, connected emergency healthcare network linking the public, emergency call centres, ambulances and hospitals. Engineers, healthcare professionals, researchers and policymakers must work together to build it.",
+      "AI cannot guarantee that every life will be saved or eliminate every delay. However, when responsibly designed and implemented, it may help emergency teams recognise danger earlier, coordinate more effectively and begin appropriate care sooner.",
+      "The goal is not simply a faster ambulance. It is a smarter chain of emergency care, where every minute and every decision count."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": []
+  },
+  {
+   "id": "edge-intelligent-12v-ev-bms",
+   "pages": 2,
+   "sample": false,
+   "department": "Electric vehicles and embedded systems",
+   "title": "Edge-Intelligent 12V EV Auxiliary BMS",
+   "subtitle": "Beating the “Brick Effect”: Giving Electric Vehicles a Smart, Off-Grid Nervous System",
+   "authors": "Vijay Krishna Ravulapalli",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/bms-fig-1-2.jpg",
+    "alt": "Cloud-dependent telematics compared with a localized edge BMS using sub-GHz LoRa",
+    "caption": "Figure 1.2: Cloud-Dependent Telematics vs. Localized Edge-BMS with Sub-GHz LoRa",
+    "size": 100
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Modern electric vehicle (EV) refuse to start—even when its massive main battery is fully charged and it happens because of a component: the 12-volt auxiliary battery. While the high-voltage traction pack (350 V–800 V) moves the wheels, the 12 V battery acts as the vehicle’s nervous system, waking up Electronic Control Units (ECUs), powering safety electronics, and engaging the main contactors. When this small battery degrades or drains unexpectedly, the entire EV suffers sudden immobilization—often called the \"brick effect.\"",
+      "Conventional EVs monitor their main traction packs with sophisticated systems, yet the 12 V auxiliary battery usually receives only basic voltage checks. Worse, sending battery data to the cloud introduces delays, recurring cellular fees, and complete blind spots in underground parking garages, tunnels, or remote areas.",
+      "To solve this, my project introduces an Edge-Intelligent 12 V Auxiliary Battery Management System (BMS) built on a compact ESP32-S3 dual-core microcontroller running FreeRTOS. Instead of relying on remote cloud servers, all the intelligence lives right next to the battery, split cleanly across two processor cores:",
+      "• **Core 1 (Real-Time Charge Tracking):** Runs a drift-resilient 2-state Extended Kalman Filter (EKF) to track State-of-Charge (SoC) under dynamic loads. In 3,600-second simulations of a 12.8 V (4S LiFePO₄) battery, the EKF slashed estimation error down to 0.273% RMSE, compared to 20.769% for standard Coulomb counting.",
+      "• **Core 0 (On-Device AI & Off-Grid Radio):** Executes an ultra-compact, INT8-quantized TinyML neural network—squeezed into just 5,528 bytes—to predict State-of-Health (SoH) locally with 0.520% MAE (R² = 0.9925). It then packs key metrics and safety flags into a lean 14-byte binary frame protected by a CRC-8 checksum—cutting payload size by 84.6% over a 91-byte JSON message—for long-range, subscription-free sub-GHz LoRa telemetry.",
+      "By completing both algorithmic benchmarking in Python and dual-core virtual prototyping in Wokwi, this work proves that reliable, real-time AI diagnostics don't require expensive cloud connections. With physical bench testing on real hardware up next, this architecture offers a practical blueprint for smarter, safer, and truly off-grid electric vehicles."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "",
+    "caption": "",
+    "idea": {
+     "label": "",
+     "src": "images/bms-fig-3-1.jpg",
+     "alt": "Dual-core edge-intelligent auxiliary BMS system architecture and dataflow",
+     "caption": "Figure 3.1: Dual-Core Edge-Intelligent Auxiliary BMS System Architecture & Dataflow",
+     "size": 100
+    },
+    "flow": {
+     "label": "",
+     "src": "images/bms-fig-4-1.png",
+     "alt": "Wokwi virtual prototype wiring diagram",
+     "caption": "Figure 4.1: Wokwi Virtual Prototype Wiring Diagram"
+    }
+   },
+   "end": [
+    [
+     "Department",
+     ""
+    ],
+    [
+     "Designation",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "project-my1dqb6x",
+   "pages": 4,
+   "sample": false,
+   "department": "",
+   "title": "Nextgen Rythu Bazar",
+   "subtitle": "AI-Driven Vegetable Waste Intelligence and Recovery",
+   "authors": "U Amrutha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/nextgen-rythu-bazar-image.jpg",
+    "alt": "Nextgen Rythu Bazar main picture"
    },
    "sections": [
     {
      "heading": "Outline of the Innovation",
      "paragraphs": [
-      "AI agents are programs that use a language model to plan steps, call tools and finish a task with little help. Building a demo of one has become fairly easy. A few prompts and a couple of connected tools can produce something that books a meeting or answers a support query in front of an audience. Turning that demo into a product people rely on is much harder. Real users type unclear requests, tools fail and data is often incomplete. A small mistake in an early step can also spoil everything that follows. This concept focuses on that gap. It proposes a staged path. The agent first gets a narrow task and is tested against real cases. Guardrails then limit what it can do. After release, the team watches how it behaves and uses its failures to improve it. Risky actions, such as sending money or deleting records, wait for a human to approve them. The main aim is to help students, developers and organisations judge whether an agent is ready for real use. And if it isn't, to show what work is left."
+      "Rythu Bazaars and other vegetable markets generate large quantities of damaged and unsold produce. Much of this is mixed together and dumped, even though some may be recovered and the rest can become compost. NextGen Bazar addresses this issue by combining computer vision, machine learning and automated processing. Cameras capture waste on a conveyor, and deep learning models identify the vegetable varieties present. A reusability module recommends whether each item should go for human inspection, recovery or composting. An optimization model then suggests suitable processing pathways and shredder settings from waste composition. NextGen Bazar also studies vendor-wise and seasonal waste patterns to forecast future generation from history and weather. Further models predict compost nutrient quality, detect possible compost failure and estimate production cost. The platform is designed to share clear reports with market authorities so they can review waste levels and plan suitable action. Based on these reports, authorities may improve collection schedules, guide vendors, allocate machine capacity and control operating expenses. The main aim of NextGen Bazar is to reduce vegetable waste, recover useful resources, lower processing costs and promote cleaner, sustainable markets."
      ]
     },
     {
      "heading": "Introduction",
      "paragraphs": [
-      "AI agents have drawn a great deal of attention because they can act as well as answer. In a June 2025 press release, Gartner predicted that over 40% of agentic AI projects will be cancelled by the end of 2027. It cited rising costs, unclear business value and inadequate risk controls. That forecast suggests that a promising demo doesn't guarantee a useful product. A demo only has to succeed once, on an example chosen by the person showing it. A product has to succeed again and again, on inputs nobody planned for. Consider a college that builds an agent to answer student queries about fees. In the demo, it replies correctly to five prepared questions, and everyone is satisfied. After launch, a student asks about a late fee using half English and half a regional language. At that moment, the fee database is slow to respond. Instead of saying it can't check, the agent guesses an amount. The student trusts the answer and misses the deadline. This is where the gap between a demo and a product shows itself. The proposed approach treats the demo as the starting point. Before release, it asks a few practical questions. What is the agent allowed to do? How will its answers be checked? What happens when a tool fails or responds too slowly? How much does each task cost? Who steps in when the agent is unsure? In the college example, clear answers to these questions would change the outcome. The agent could tell the student that it can't confirm the fee right now and pass the query straight to the college accounts office. By settling such matters early, the aim is to build agents that are dependable, safe to use and worth what they cost to keep running."
+      "Vegetables are an essential part of daily food, but they are highly perishable and easily damaged during harvesting, transport, storage and sale. According to the NABCONS study of 2022, commissioned by the Ministry of Food Processing Industries, India loses between 4.87 and 11.61 percent of its vegetables during harvest and post-harvest stages, amounting to about 11.97 million tonnes annually. Rythu Bazaars, where farmers sell produce directly to consumers, handle large volumes of fresh vegetables each day. Unsold, bruised and spoiled items often accumulate as mixed waste. Manual sorting is slow, labour-intensive and unhygienic, and usable material may be discarded along with rotten produce. Without proper information about the type, quantity and source of waste, it becomes difficult for market authorities to plan collection, processing and composting. Consider a market where a large quantity of tomatoes spoils during a hot week, but the increase is not recorded or predicted. Vendors continue to bring the same stock, waste piles up, and the composting unit receives a wet mixture that may produce foul odour. This is where NextGen Bazar comes into the picture. NextGen Bazar is proposed as an intelligent industrial system that connects computer vision, machine learning, sensors and automated processing machinery. A camera identifies vegetables on a conveyor, while AI models recommend inspection, recovery or composting. The system analyses organic composition, selects a suitable processing pathway and recommends shredder operating parameters. It also records vendor waste behaviour, forecasts seasonal waste and estimates compost quality, failure risk and production cost. The platform aims to share market-wise reports with authorities so they can identify major waste sources, arrange suitable resources and take preventive measures. Through NextGen Bazar, our objective is to reduce waste, improve processing efficiency, control operational expenses and help Rythu Bazaars move towards cleaner and more sustainable agricultural waste management."
      ]
     },
     {
      "heading": "Conceptual Model",
      "paragraphs": [
-      "The model follows five stages: define, build, evaluate, release and monitor. First, a single narrow task is chosen along with clear success criteria. The agent is then built so that it plans a step, calls a tool and checks the result before moving on. Next, it is tested on a set of real and difficult cases, and guardrails limit what it can access or change. Release happens gradually, starting with a shadow mode in which the agent suggests actions but does not carry them out. After that comes a small pilot and then wider use. Logs from real use show where it fails, and those cases are added back into the test set. An agent moves to the next stage only when it meets the criteria set for the current one."
+      "NextGen Bazar follows a workflow connecting vendors, sorting equipment, AI models, processing machinery and market authorities. Waste from vendor stalls is weighed, recorded and placed on a conveyor. A camera captures images, and deep learning models identify vegetable varieties and visible damage. Each item is directed to one of three routes: human inspection, recovery or composting. Compostable material is shredded using settings suited to its composition, while sensors monitor temperature, moisture and pH during composting. Machine learning models predict nutrient quality, warn about possible failure and estimate processing cost. Finished compost is packaged. Market-wise reports help authorities identify major waste sources, plan capacity and take preventive measures. Thus, NextGen Bazar connects ground-level waste data with analysis and automation for timely action."
      ]
     },
     {
      "heading": "Experimental Validation",
      "paragraphs": [
-      "The concept can be validated with a prototype agent for one task, such as answering student queries from official college documents. A test set would include normal questions, vague questions, questions with missing information and attempts to misuse the agent. The same set would be run on the basic demo version and on the improved version with guardrails and result checking. The two would be compared on task success rate, number of made-up answers, correct hand-over to a human, response time and cost per task. Each case should be run several times, since an agent can behave differently on the same input. These tests are proposed and have not yet been carried out. Feedback from real users during a pilot would help judge how useful the agent is in practice."
+      "NextGen Bazar is proposed as a prototype to support intelligent vegetable waste identification and processing. Images of fresh, damaged and mixed vegetables will be collected from Rythu Bazaars and labelled for training and testing. Deep learning models will be evaluated on their ability to identify vegetable varieties and visible damage in varied conditions. Reusability recommendations will be compared with decisions made by human inspectors. Compost predictions will be checked against laboratory analysis and sensor readings from composting trials. Waste forecasts and cost estimates will be compared with actual market records. Validation focuses on detection accuracy, prediction error, processing time and cost per tonne. Further testing in real markets and feedback from vendors, operators and agricultural experts will help evaluate the system's reliability and practical challenges."
      ]
     },
     {
      "heading": "Technology Model",
      "paragraphs": [
-      "The system uses a web-based architecture. A React.js and TypeScript frontend lets users send requests and see what the agent did. A Python backend runs the agent loop and connects to a large language model through an API. Tools such as database search, document retrieval and email have limited permissions. A guardrail layer checks inputs and outputs and holds sensitive actions for approval. Logs record every step, and an evaluation module reruns the test set whenever the prompt, model or tools change."
+      "NextGen Bazar uses a layered architecture connecting cameras, sensors, AI models, machinery and a web dashboard. Python, OpenCV and a YOLO-based deep learning model will identify vegetables on the conveyor. Machine learning models such as Random Forest and XGBoost will support waste forecasting, compost quality prediction, failure detection and cost estimation. A microcontroller will collect temperature, moisture and pH readings and control shredder settings. A React.js dashboard will display waste reports, alerts and recommendations, helping operators and market authorities understand processing needs."
      ]
     },
     {
      "heading": "Economic and Social Impact",
      "paragraphs": [
-      "An agent that works only in a demo costs money and saves none. Teams spend on development, model usage and infrastructure, then drop the project when users lose trust. Checking readiness early can prevent part of this waste, because weak ideas are found while they are still cheap to change. A dependable agent can take over repetitive work such as sorting requests, finding information and filling routine forms, leaving people more time for work that needs judgement. Socially, clear limits and human approval protect users from confident but wrong actions, particularly in areas like education, health and banking. It also keeps responsibility with people, who can see what the agent did and correct it. By closing the gap between demo and product, AI agents can become tools that ordinary users trust in daily work."
+      "Efficient waste management is important for Rythu Bazaars, where large amounts of vegetable material can affect hygiene and increase disposal costs. NextGen Bazar aims to help make better use of available resources by identifying recoverable produce and converting unsuitable material into compost. Instead of handling all waste in the same way, operators can use AI-based recommendations to choose a suitable processing route. This can reduce effort, lower transport to dumping sites, improve machine utilization and support better budgeting. Compost can also provide additional income and return nutrients to agricultural soil. Socially, NextGen Bazar encourages vendors to understand their waste patterns, plan stock carefully and keep market surroundings clean. It also connects vendors, farmers and local authorities through shared information. By combining automation, prediction and resource recovery, NextGen Bazar aims to support healthier communities and sustainable agriculture."
      ]
     }
    ],
    "figures": {
     "heading": "From Imagination to Implementation",
-    "idea": null,
+    "idea": {
+     "label": "Imagination",
+     "src": "images/nextgen-rythu-bazar-idea.png",
+     "alt": "Nextgen Rythu Bazar: the idea"
+    },
     "flow": {
      "label": "",
-     "src": "images/ai-agents-diagram.png",
-     "alt": "AI Agents block diagram"
+     "src": "images/nextgen-rythu-bazar-flow.png",
+     "alt": "Nextgen Rythu Bazar: how it works",
+     "size": 71
     },
     "caption": ""
    },
@@ -1037,73 +952,73 @@
    ]
   },
   {
-   "id": "agentic-graphrag",
+   "id": "project-my1dnc58",
    "pages": 4,
    "sample": false,
-   "department": "Artificial intelligence and knowledge graphs",
-   "title": "Agentic GraphRAG",
-   "subtitle": "The Next Generation of Retrieval-Augmented LLMs for Explainable Multi-Hop Reasoning",
-   "authors": "Y Sai Kavya Sri",
+   "department": "",
+   "title": "Aquabot",
+   "subtitle": "An AI-Powered Autonomous Robot for Surface and Underwater Water Waste Cleaning",
+   "authors": "Author name",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/agentic-graphrag-main.png",
-    "alt": "AGENTIC GraphRAG main picture"
+    "src": "images/aquabot-image.jpg",
+    "alt": "Aquabot main picture"
    },
    "sections": [
     {
      "heading": "Outline of the Innovation",
      "paragraphs": [
-      "Large Language Models (LLMs) can write fluent answers, but their knowledge is limited to what they learned during training, and they may state incorrect information with confidence. Retrieval-Augmented Generation (RAG) reduces this problem by fetching relevant text before answering. However, conventional RAG mainly retrieves isolated passages based on similarity and often misses the relationships between them. Agentic GraphRAG aims to address this issue by connecting knowledge graphs, intelligent AI agents and LLMs. Documents are converted into a graph of entities and relationships. When a user asks a question, AI agents plan the steps, choose suitable retrieval methods, explore the graph and check whether the collected evidence is sufficient. If information is missing, the agents search again before the answer is generated. The final response is linked to its sources so that users can verify it. The main aim of Agentic GraphRAG is to improve accuracy, support multi-step reasoning and make AI-generated answers more explainable and trustworthy. The approach is useful for questions whose answers are spread across many documents. Instead of depending on a single search, the system follows relationships from one entity to another and combines the facts found along the way. This helps decisions that need connected information."
+      "AQUABOT is a proposed autonomous water-cleaning robot designed to reduce the difficulty and risk of removing waste from rivers, lakes, ponds and canals. The project combines a floating platform with an underwater inspection and collection unit. Its main purpose is to identify visible waste at two levels: floating waste on the water surface and submerged waste that can be seen by an underwater camera. The surface camera and underwater camera provide visual input to an AI processing unit. The AI model classifies visible objects as possible waste, while sensors support obstacle awareness and safe movement. A navigation system guides the robot towards detected waste. A conveyor or front collection net gathers floating debris into a storage bin. An underwater robotic arm with a gripper is planned to pick up reachable submerged objects and place them in a collection basket. A control unit operates the motors, thrusters and collection mechanisms. Battery power supports the electronic and mechanical systems, while a solar panel may provide supplementary charging. The robot can send location, operating status, bin-level alerts and collected-waste information to an operator dashboard. The project will first be developed as a small controlled-water prototype and tested with safe sample waste. Its performance will be assessed through detection accuracy, collection success, navigation stability, operating time and safety. AQUABOT is intended as a practical support system for water-body maintenance, not a replacement for complete water-quality treatment or municipal waste management."
      ]
     },
     {
      "heading": "Introduction",
      "paragraphs": [
-      "Large Language Models are now widely used for question answering, research, education and business support. Retrieval-Augmented Generation, introduced by Lewis et al. in 2020, allows a model to use external documents while answering. In 2024, researchers at Microsoft (Edge et al.) presented GraphRAG, which uses an LLM to build an entity knowledge graph from documents and prepares summaries for groups of closely related entities. They reported more comprehensive and diverse answers than a conventional RAG baseline for broad questions over datasets of around one million tokens. However, a fixed retrieval pipeline cannot always decide what to search next or recognise that its evidence is incomplete. As a result, complex questions that need several connected facts remain challenging. Consider a company where a manager asks, “Which of our projects will be affected if a particular supplier is delayed?” The answer is spread across contracts, project plans and emails. A normal search may find documents mentioning the supplier but miss the projects that depend on it indirectly. This is where Agentic GraphRAG comes into the picture. Agentic GraphRAG is proposed as an intelligent retrieval system that combines knowledge graphs with autonomous AI agents. A planner agent divides the question into smaller tasks, retrieval agents search the graph and the text, a reasoning agent connects the facts and a critic agent checks the answer against the evidence. The system can follow links from the supplier to components and from components to projects. The approach aims to move from single-step retrieval to goal-driven reasoning. Through Agentic GraphRAG, our objective is to reduce unsupported answers, show how each conclusion was reached and help users make timely, confident and informed decisions. It also keeps a record of the retrieval steps, so that users can review them, correct errors and steadily improve the knowledge graph over time."
+      "Water bodies such as rivers, lakes, ponds and canals are important for people, agriculture, animals and the environment. However, plastic bottles, food wrappers, bags and other discarded materials are often thrown into or carried into these water bodies. Some waste remains floating on the surface, while some becomes submerged or trapped near the banks and underwater structures. Removing this waste manually can be difficult, time-consuming and unsafe, especially in deep, polluted or fast-moving water. Regular cleaning also requires workers to locate waste and travel to different polluted areas. AQUABOT is proposed as an AI-powered autonomous water-cleaning robot that can inspect and collect waste from both the surface and reachable underwater areas. The design uses a stable floating platform, preferably with two pontoons, to carry the battery, processing unit and collection equipment. A surface camera observes floating debris. A waterproof underwater camera observes visible submerged objects. The camera feeds are processed by an AI-based computer-vision model to identify likely waste. GPS can record the robot’s approximate outdoor location, while distance and obstacle sensors support navigation. The robot can move using electric thrusters or propellers. Two different collection mechanisms are planned because surface and underwater waste need different handling. A front conveyor or mesh scoop gathers floating waste and transfers it into a storage container. For underwater waste, a small robotic arm with a gripper can pick up reachable objects and place them in a basket. A suction unit may be considered for selected small debris, but it must include a filter and should not draw in fish, plants or other aquatic life. The system will stop or request operator assistance when an object cannot be safely collected. The first version will be a small prototype tested in a tank or controlled pond. This will help verify the mechanical design, camera visibility, AI detection, movement and collection process before any larger deployment. The project focuses on reducing manual effort, improving cleaning coverage and providing useful information to people responsible for maintaining water bodies."
      ]
     },
     {
      "heading": "Conceptual Model",
      "paragraphs": [
-      "Agentic GraphRAG follows a workflow connecting source documents, a knowledge graph, AI agents, an LLM and the user. Documents are divided into chunks, and entities and their relationships are extracted to form the graph. Related entities are grouped into communities and summarised. For each question, the planner agent selects local graph search for specific entities, global search for broad themes or vector search for supporting passages. The reasoning agent evaluates the evidence and repeats the search when required. The LLM then generates the answer, and the critic agent verifies its claims and citations. Through this process, Agentic GraphRAG connects structured knowledge with adaptive reasoning to support reliable and traceable responses. User feedback is also collected to correct wrong relationships and add missing information. New documents can be processed and merged into the existing graph, so the knowledge stays current. A limit on repeated searches prevents endless loops and controls cost."
+      "AQUABOT follows a sense–decide–act model. First, the surface camera and waterproof underwater camera capture images of the surrounding water. The AI processing unit analyses these images and identifies visible objects that may be waste. GPS, distance sensors and other safety inputs provide location and obstacle information. Based on the detected waste and the robot’s position, the navigation logic selects a safe direction and sends movement instructions to the control unit. The control unit, such as an ESP32, operates the thrusters and collection motors. Floating debris is guided onto a conveyor or mesh scoop and moved into a storage bin. Reachable submerged debris is picked up by a robotic arm and placed in an underwater basket or transfer compartment. The system monitors battery condition and bin capacity. When the bin is full, visibility is poor or an obstacle cannot be avoided, the robot pauses and alerts the operator. The design therefore combines AI detection, navigation, mechanical collection and human safety supervision."
      ]
     },
     {
      "heading": "Experimental Validation",
      "paragraphs": [
-      "Agentic GraphRAG is proposed as a prototype to study question answering over connected information. The prototype is designed to let users upload documents, build a knowledge graph and ask questions in natural language. Its performance can be validated by comparing three systems on the same documents and questions: conventional vector RAG, GraphRAG and Agentic GraphRAG. The test set should include simple factual, multi-hop and corpus-wide questions. The main measures are answer correctness, faithfulness to the retrieved evidence, completeness, citation accuracy, response time and token cost. The validation process also checks whether entities and relationships are extracted correctly, the agents choose suitable tools and repeated searches stop within a fixed limit. Human reviewers will help judge the usefulness of the answers. Since agent loops need additional model calls, the gain in quality must be weighed against the added time and cost. Results should be recorded separately for each individual question type."
+      "AQUABOT is a proposed prototype, and its performance must be established through physical testing. Initial testing will take place in a tank or small controlled pond rather than an open river. Safe sample objects such as empty plastic bottles and clean wrappers will be placed at known surface and shallow underwater locations. The surface and underwater cameras will be checked under different lighting and water-clarity conditions. The AI model will be evaluated by recording correct detections, missed objects and false detections. Navigation tests will measure whether the robot can approach a target while avoiding fixed obstacles. Collection tests will record how many surface objects are captured by the conveyor and how many reachable underwater objects are picked up by the robotic arm. The team will also observe platform stability, water leakage, battery duration, communication range and bin-full alerts. Results can be reported using detection precision, collection success rate, average collection time and operating time per charge. No field performance or cleaning capacity is claimed until these tests are completed. Open-water trials should begin only after waterproofing, electrical isolation, emergency stop, wildlife protection and operator recovery procedures have been checked."
      ]
     },
     {
      "heading": "Technology Model",
      "paragraphs": [
-      "Agentic GraphRAG follows a modular web-based architecture. The frontend can be developed using React.js to provide an interface for uploading documents, asking questions and viewing the graph. The backend can use Python with FastAPI. LangGraph can coordinate the agents, Neo4j can store the knowledge graph and a vector index such as FAISS can support similarity search. An LLM performs entity extraction, planning, reasoning and answer generation. By combining these components, Agentic GraphRAG makes complex information easier to search, understand and verify. Access control protects sensitive private documents, and logs of agent actions help developers trace errors and monitor system performance."
+      "The prototype uses a Raspberry Pi or similar single-board computer for camera input and AI-based waste detection. A trained computer-vision model identifies visible waste in surface and underwater images. An ESP32 microcontroller handles motor control, sensor readings and actuator commands. GPS supports outdoor location logging, while ultrasonic or suitable waterproof ranging sensors help detect obstacles. Electric thrusters provide movement. A conveyor or mesh scoop collects floating debris, and a waterproof robotic arm with a gripper handles reachable submerged waste. A rechargeable battery powers the system; solar charging may be added as supplementary power. A wireless connection sends status and alerts to an operator dashboard."
      ]
     },
     {
      "heading": "Economic and Social Impact",
      "paragraphs": [
-      "Organisations store valuable knowledge across reports, manuals, emails and databases, and people often spend considerable time searching and connecting it manually. Agentic GraphRAG aims to make better use of this knowledge by linking related information and presenting answers with their sources. In healthcare, it can help professionals relate symptoms, medicines and research findings. In education, it can help students understand how concepts are connected. In industry and finance, it can support risk analysis, fault diagnosis and compliance checks. This can reduce manual effort, improve planning and support faster decisions. Socially, explainable answers encourage users to check evidence instead of accepting AI output blindly. Responsible use still requires data privacy, access control, regular graph updates and human review for important decisions, because errors in the source documents or in graph extraction can affect the results. With these safeguards, Agentic GraphRAG can make reliable knowledge far more accessible to people and organisations."
+      "AQUABOT may reduce the amount of manual effort required to collect visible waste from selected water bodies. By handling floating debris and reachable submerged objects, it can support regular cleaning in locations where manual collection is difficult or risky. Cleaner surroundings may improve the appearance and usability of public water bodies and help reduce the movement of plastic waste through waterways. The robot can also create useful records, such as the location of detected waste, collection activity, operating time and bin-full events. These records may help local bodies plan cleaning schedules and identify frequently polluted areas. The project may create opportunities for technicians, robotics developers, maintenance workers and local fabricators who build or service the system. A small prototype can be developed at a manageable scale for educational demonstrations and later improved through field feedback. The main costs include the floating frame, waterproof cameras, controller, battery, thrusters, collection mechanisms and maintenance. Economic benefits will depend on the robot’s reliability, cleaning capacity and operating cost compared with existing methods. AQUABOT cannot remove dissolved chemicals or guarantee safe water quality; separate water testing and treatment are still required. It must also be designed to avoid harming fish, plants and other aquatic life. Its social and environmental value should be measured through controlled trials and pilot deployments rather than assumed in advance."
      ]
     }
    ],
    "figures": {
     "heading": "From Imagination to Implementation",
-    "idea": null,
+    "idea": {
+     "label": "Imagination",
+     "src": "images/aquabot-idea.png",
+     "alt": "Aquabot: the idea",
+     "size": 10
+    },
     "flow": {
      "label": "",
-     "src": "images/agentic-graphrag-diagram.png",
-     "alt": "AGENTIC GraphRAG block diagram"
+     "src": "images/aquabot-flow.jpg",
+     "alt": "Aquabot: how it works"
     },
     "caption": ""
    },
-   "end": [
-    [
-     "Contact",
-     "yallapragadasaikavyasri@gmail.com"
-    ]
-   ]
+   "end": []
   }
  ],
  "submit": {

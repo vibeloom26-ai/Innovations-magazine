@@ -9,7 +9,7 @@
 :root{color-scheme:light;--text:13.5px;--line:1.415;--title:40px;--intro:18px;--head:15.5px;
 --orange:#de6618;--deep:#b04605;--ink:#272725;--paper:#fcf8f7;--mist:#f1e7e4;--rule:#cfc4c0;--cover:url("cover.jpg")}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html.editing .flow{overflow:hidden}html.editing [data-k]{cursor:text;border-radius:2px}html.editing [data-k]:hover{outline:1.5px dashed rgba(222,102,24,.7);outline-offset:2px}html.editing [data-k]:focus{outline:2px solid #de6618;outline-offset:2px;background:rgba(255,244,234,.9)}
+html.editing .flow{overflow:hidden}html.editing [data-k]{-webkit-user-select:text;user-select:text}html.editing [data-img]{cursor:pointer}html.editing [data-img]:hover{outline:3px dashed rgba(222,102,24,.8);outline-offset:-3px}html.editing [data-k]{cursor:text;border-radius:2px}html.editing [data-k]:hover{outline:1.5px dashed rgba(222,102,24,.7);outline-offset:2px}html.editing [data-k]:focus{outline:2px solid #de6618;outline-offset:2px;background:rgba(255,244,234,.9)}
 button,nav,#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 html,body{height:100%}
 body{margin:0;height:100dvh;background:linear-gradient(160deg,#e6e5e2,#cfcecb) #d9d8d5;color:var(--ink);font:16px/1.5 Commissioner,"Open Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -59,6 +59,10 @@ h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);marg
 .project .zoom img,.project .figs img{margin-inline:auto}.project .figs,.project .infig{text-align:center}.project .figs h3{text-align:left}
 .project .pg .step,.pg .step{text-align:center}
 .project header{border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:11px}
+.pg header .topcap{margin:6px 0 2px;text-align:center}
+/* Two-page articles: a more compact opening so the article fits its two pages */
+.pg.short header h2{font-size:calc(var(--title)*.6);margin-bottom:4px}.pg.short header .dep{margin:10px 0 6px}.pg.short header .dek{font-size:calc(var(--intro)*.86);margin-bottom:6px}.pg.short .zoom.top img{max-height:236px}.pg.short .contact-end{padding:7px 12px;margin-top:8px}.pg.short .contact-end h3{margin:0 0 2px}.figrow{margin:0 0 10px}.figrow .cells{display:flex;gap:16px;align-items:flex-start}.figrow .cell{flex:1 1 0;min-width:0}.figrow .cell:first-child{flex-grow:1.55}.figrow .zoom{margin:0}.figrow .zoom img{width:100%;max-height:260px;object-fit:contain}.figrow .cap{margin:4px 0 0;font-size:calc(var(--text)*.92)}.pg.short header .topcap{margin:4px 0 0}.pg.short .figs .cap,.pg.short .infig .cap{margin:4px 0 0}.pg.short .figs{margin-bottom:6px}.pg.short .infig{margin-bottom:8px}
+.final-page .final{display:flex;flex-direction:column;gap:10px}.final-page .final .figs,.final-page .final .infig{margin:0}.final-page .final .contact-end{margin-top:6px}.final-page .zoom img{max-height:none}
 .pg .contact-end{display:block;break-inside:avoid;background:var(--mist);border-top:2.5px solid var(--orange);padding:10px 14px;margin-top:14px}.contact-end h3{margin:0 0 4px}.contact-end dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0}.contact-end dt{font-weight:700}.contact-end dd{margin:0;overflow-wrap:anywhere}
 /* Alignment options chosen in the editor (Issue details > Layout), and per project */
 :root[data-body=left] .project .flow p,.pg[data-align=left] .flow p{text-align:left;hyphens:manual;-webkit-hyphens:manual;word-spacing:normal}
@@ -117,32 +121,55 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
 let EDIT=false;
-function editable(){document.documentElement.classList.toggle('editing',EDIT);book.querySelectorAll('[data-k]').forEach(e=>{if(EDIT&&!e.closest('[data-locked]')){e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true';e.spellcheck=true}else e.removeAttribute('contenteditable')})}
+function editable(){document.documentElement.classList.toggle('editing',EDIT);book.querySelectorAll('[data-k]').forEach(e=>{if(EDIT&&!e.closest('[data-locked]')){if(window.MagEditorInit)e.contentEditable='true';else{e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true'}e.spellcheck=true}else e.removeAttribute('contenteditable')})}
 let items=[],ISSUE={};const src=$('source'),PREVIEW=window.parent!==window&&/[?&]preview/.test(location.search),FIT={};
 // Pictures cut from the cover: data-crop="x y width height"
 function crops(){for(const p of items)p.querySelectorAll('[data-crop]').forEach(e=>{const [x,y,w,h]=e.dataset.crop.split(' ').map(Number);e.style.aspectRatio=w+'/'+h;e.style.backgroundSize=108600/w+'% auto';e.style.backgroundPosition=(w<1086?x/(1086-w)*100:0)+'% '+y/(1448-h)*100+'%';if(e.ariaLabel)e.setAttribute('role','img')});}
 let pages=[],leaves=[],owner=[],page=1,mode='',want=null,wasLand=null,z=1,px=0,py=0,base=1,bw=1236,PW=600,busy=false,run=0,shift=0;
 const el=(t,c)=>{const e=document.createElement(t);e.className=c||'';return e};
 function newPage(cls,from){const p=el('section','pg '+cls);for(const k of ['plain','real','note','align','locked','size'])if(from&&k in from.dataset)p.dataset[k]=from.dataset[k];return p}
+// The words of a paragraph with their bold / italic / underline, so a paragraph split across pages keeps its formatting
+function toks(n){const out=[];let cur=null;const walk=(node,f)=>{for(const c of node.childNodes){
+    if(c.nodeType===3){for(const w of c.textContent.split(/(\s+)/)){if(!w)continue;if(/^\s+$/.test(w)){cur=null;continue}if(!cur){cur=[];out.push(cur)}cur.push({t:w,f})}}
+    else if(c.nodeType===1){if(c.tagName==='BR'){cur=null;continue}const g=f+(/^(B|STRONG)$/.test(c.tagName)?'b':'')+(/^(I|EM)$/.test(c.tagName)?'i':'')+(c.tagName==='U'?'u':'');walk(c,g)}}};
+  walk(n,'');return out}
+function ser(words){const fl=f=>['b','i','u'].filter(x=>f.includes(x)).join(''),segs=[];
+  words.forEach((w,i)=>{if(i){const a=fl(words[i-1].at(-1).f),b=fl(w[0].f);segs.push({t:' ',f:a===b?a:''})}w.forEach(p=>segs.push({t:p.t,f:fl(p.f)}))});
+  let h='';for(let i=0;i<segs.length;){let j=i,t='';while(j<segs.length&&segs[j].f===segs[i].f)t+=segs[j++].t;const f=segs[i].f,e=Magazine.esc(t);
+    h+=(f.includes('b')?'<b>':'')+(f.includes('u')?'<u>':'')+(f.includes('i')?'<i>':'')+e+(f.includes('i')?'</i>':'')+(f.includes('u')?'</u>':'')+(f.includes('b')?'</b>':'');i=j}
+  return h}
 // Pour a project into pages. Text continues on the next page until it ends.
 function flow(item,out){
-  const kids=[...item.cloneNode(true).children],head=kids.shift(),end=kids.at(-1).matches('.end')&&!kids.at(-1).matches('.contact-end')?kids.pop():null;
+  let kids=[...item.cloneNode(true).children];const head=kids.shift(),end=kids.at(-1).matches('.end')&&!kids.at(-1).matches('.contact-end')?kids.pop():null;
+  // The agreed 4-page format: pages 1-3 hold the text, page 4 holds "From Imagination to Implementation" and the Contact box
+  const four=+item.dataset.pages===4&&mode!=='phone',fin=four?kids.filter(k=>k.matches('.figs,.infig,.contact-end')):[];if(four)kids=kids.filter(k=>!fin.includes(k));
   const tops=kids.filter(k=>k.dataset.top||k.dataset.column);let q=kids.filter(k=>!tops.includes(k)),pg,box,no=0;
-  const open=first=>{pg=newPage('project',item);{const B=+item.dataset.size||+(ISSUE.layout?.textSize)||13.5;pg.style.setProperty('--text',B*K+'px');pg.style.setProperty('--head',B*K*15.5/13.5+'px')}no++;if(first)pg.append(head);for(let f;(f=tops.findIndex(k=>+k.dataset.top===no))>=0;)pg.append(tops.splice(f,1)[0]);box=el('div','cols flow');pg.append(box);const c=tops.findIndex(k=>+k.dataset.column===no);if(c>=0)box.append(tops.splice(c,1)[0]);book.append(pg);out.push(pg)};
+  const open=first=>{pg=newPage('project',item);if(item.dataset.pages==='2')pg.classList.add('short');{const B=+item.dataset.size||+(ISSUE.layout?.textSize)||13.5;pg.style.setProperty('--text',B*K+'px');pg.style.setProperty('--head',B*K*15.5/13.5+'px')}no++;if(first)pg.append(head);for(let f;(f=tops.findIndex(k=>+k.dataset.top===no))>=0;)pg.append(tops.splice(f,1)[0]);box=el('div','cols flow');pg.append(box);const c=tops.findIndex(k=>+k.dataset.column===no);if(c>=0)box.append(tops.splice(c,1)[0]);book.append(pg);out.push(pg)};
   open(true);
   if(mode==='phone'){const last=q.findLastIndex(k=>k.matches('h3'));q.splice(last,0,...tops);box.append(...q);if(end)pg.append(end);return}
   const over=()=>box.scrollWidth>box.clientWidth+2;
   const turn=()=>{const l=box.lastElementChild;if(l&&l.matches('h3')){l.remove();q.unshift(l)}open(false)};
   while(q.length){const n=q.shift();box.append(n);if(!over())continue;
-    if(n.matches('p')){const w=n.textContent.split(' ');let lo=0,hi=w.length;
-      while(lo<hi){const m=(lo+hi+1)>>1;n.textContent=w.slice(0,m).join(' ');over()?hi=m-1:lo=m}
+    if(n.matches('p')){const w=toks(n),A=n.style.textAlign,set=(e,a)=>e.innerHTML=ser(a);let lo=0,hi=w.length;
+      while(lo<hi){const m=(lo+hi+1)>>1;set(n,w.slice(0,m));over()?hi=m-1:lo=m}
       // Never leave only a few words to carry over: carry the last 6 words or more, instead of moving the whole paragraph
       if(lo>7&&w.length-lo<6)lo=Math.max(0,w.length-6);
-      if(lo>7&&w.length-lo>5){n.textContent=w.slice(0,lo).join(' ');const r=el('p');if(n.dataset.k)r.dataset.k=n.dataset.k;r.textContent=w.slice(lo).join(' ');q.unshift(r)}
-      else{n.textContent=w.join(' ');n.remove();q.unshift(n)}
+      if(lo>7&&w.length-lo>5){set(n,w.slice(0,lo));const r=el('p');if(n.dataset.k)r.dataset.k=n.dataset.k;if(A)r.style.textAlign=A;set(r,w.slice(lo));q.unshift(r)}
+      else{set(n,w);n.remove();q.unshift(n)}
     }else{n.remove();q.unshift(n)}
     turn()}
   while(tops.length)open(false);
+  if(four){pg.classList.add('last');{const R=pg.getBoundingClientRect(),q=R.height/pg.offsetHeight||1;if((box.getBoundingClientRect().bottom-R.top)/q>pg.offsetHeight-64)pg.classList.remove('last')}
+    const textPages=no,w=el('div','final');w.append(...fin);
+    // Fit the pictures and Contact box on a page: pictures shrink step by step (not below a readable size) until everything fits
+    const place=host=>{host.classList.add('final-page');host.append(w);const lim=host.offsetHeight-62,imgs=[...w.querySelectorAll('img')];
+      let mh=Math.floor((lim-140)/Math.max(1,imgs.length));imgs.forEach(i=>{if(!i.getAttribute('style'))i.style.maxHeight=mh+'px'});
+      for(let t=0;t<40&&bottom(host)>lim&&mh>150;t++){mh=Math.floor(mh*.92);imgs.forEach(i=>{i.style.maxHeight=mh+'px';i.style.width='auto'})}
+      return bottom(host)<=lim};
+    // Text that ran onto page 4 shares that page with the pictures and Contact box, if all of it fits neatly; otherwise they get a page of their own
+    if(no===4&&pg.classList.contains('last')&&place(pg)){item._text=textPages;return}
+    w.remove();pg.classList.remove('final-page');open(false);box.remove();place(pg);
+    item._text=textPages;return}
   pg.classList.add('last');{const R=pg.getBoundingClientRect(),q=R.height/pg.offsetHeight||1;if((box.getBoundingClientRect().bottom-R.top)/q>pg.offsetHeight-64)pg.classList.remove('last')}if(end){pg.append(end);if(pg.scrollHeight>pg.clientHeight){end.remove();pg.classList.remove('last');open(false);pg.classList.add('last');pg.append(end)}}
 }
 // Every project fills exactly the pages it is given (data-pages: 2 or 4), so each one opens on a left page
@@ -154,10 +181,16 @@ function fit(item,out){const T=+item.dataset.pages||2;let o=[];K=1;flow(item,o);
   // A last page that is less than 60% full looks unfinished. If the project has pictures, try them on the last page:
   // the text then fills the earlier pages, and the pictures fill the end. Kept only if it is no longer and fills better.
   const F=[...item.querySelectorAll(':scope>[data-top]')],n=o.length;
-  if(F.length&&n>1&&full(o[n-1])<.6&&F.some(f=>+f.dataset.top<n)){const old=F.map(f=>f.dataset.top);F.forEach(f=>f.dataset.top=n);const o2=[];flow(item,o2);F.forEach((f,i)=>f.dataset.top=old[i]);
+  if(T!==4&&F.length&&n>1&&full(o[n-1])<.6&&F.some(f=>+f.dataset.top<n)){const old=F.map(f=>f.dataset.top);F.forEach(f=>f.dataset.top=n);const o2=[];flow(item,o2);F.forEach((f,i)=>f.dataset.top=old[i]);
     if(o2.length<=n&&full(o2.at(-1))>full(o[n-1])&&!o2.some(p=>bottom(p)>p.offsetHeight-62)){o.forEach(p=>p.remove());o=o2}else o2.forEach(p=>p.remove())}
   const extra=o.slice(T).reduce((n,p)=>n+(p.querySelector('.flow')?.textContent||'').trim().split(/\s+/).filter(Boolean).length,0);
-  FIT[item.id]={pages:o.length,target:T,scale:100,need:100,overWords:o.length>T?extra:0};if(o.length>T)console.warn(item.id+' is longer than '+T+' pages: shorten it by about '+extra+' words');
+  FIT[item.id]={pages:o.length,target:T,scale:100,need:100,overWords:o.length>T?extra:0};
+  if(T===4&&mode!=='phone'){const tp=o.filter(p=>!p.classList.contains('final-page')||p.querySelector('.flow')),wc=p=>(p.querySelector('.flow')?.textContent||'').trim().split(/\s+/).filter(Boolean).length;
+    // words a full text page holds (a page without the title block), to turn empty space or extra pages into words
+    const per=Math.max(...tp.slice(1).map(wc),1)||1,last=tp.at(-1),fill=full(last);
+    FIT[item.id].textPages=tp.length;FIT[item.id].perPage=per;FIT[item.id].lastFill=Math.round(fill*100);
+    FIT[item.id].addWords=tp.length<3?Math.round((3-tp.length)*per+(1-fill)*per):tp.length===3?Math.round((1-fill)*per):0;
+    FIT[item.id].cutWords=tp.length>3?tp.slice(3).reduce((n,p)=>n+wc(p),0):0;FIT[item.id].overWords=FIT[item.id].cutWords}if(o.length>T)console.warn(item.id+' is longer than '+T+' pages: shorten it by about '+extra+' words');
   out.push(...o)}
 let NEED={},OVER=[];
 function bottom(p){const R=p.getBoundingClientRect(),q=R.height/p.offsetHeight||1;return Math.max(0,...[...p.children].filter(c=>!c.matches('.run,.foot')).map(c=>(c.getBoundingClientRect().bottom-R.top)/q))}
@@ -173,6 +206,10 @@ function build(m){
           while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>In this issue, continued</h2><ol class="toc"></ol>';book.append(q);
             const ol2=q.querySelector('ol');while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2)ol2.prepend(list.lastElementChild);out.push(q);cur=q;list=ol2}}
         else OVER.push((p.querySelector('h2')?.textContent||it.id).trim())}}
+      // Projects open on a left-hand page, so their pages face each other in spreads: if needed, the contents list spreads over one more page
+      if(m!=='phone'&&!it.matches('.project')&&out[0]?.querySelector('ol.toc')&&items[i+1]?.matches('.project')&&(pages.length+out.length)%2===0){const last=out.at(-1),list=last.querySelector('ol.toc');
+        if(list&&list.children.length>3){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>In this issue, continued</h2><ol class="toc"></ol>';book.append(q);
+          const ol2=q.querySelector('ol'),n=Math.floor(list.children.length/2);for(let j=0;j<n;j++)ol2.prepend(list.lastElementChild);out.push(q)}}
     // The back cover must be the back of the last sheet: if needed, an empty inside back cover goes before it (no text, header or footer)
     if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.push(n);owner.push(i-1)}
     out.forEach(p=>{pages.push(p);owner.push(i)})});
@@ -180,7 +217,7 @@ function build(m){
   pages.forEach((p,i)=>{
     p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
     if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>${Magazine.esc(ISSUE.name||'').toUpperCase().replace(/O/,'<i>O</i>')}</b><img class="logo" src="logo.png" alt=""></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>${Magazine.esc(ISSUE.date||'')}${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
-  if(PREVIEW)editable();
+  if(PREVIEW||window.MagEditorInit)editable();
   if(PREVIEW)parent.postMessage({type:'magazine:report',fit:FIT,pages:N,over:OVER},location.origin);
   leaves=[];for(let i=0;i<N;i+=m==='two'?2:1){const d=el('div','leaf');d.append(pages[i],(m==='two'&&pages[i+1])||el('section','pg'));book.append(d);leaves.push(d)}
   page=keep===undefined?1:Math.max(1,Math.min(owner.lastIndexOf(keep)+1,owner.indexOf(keep)+1+off));
@@ -263,6 +300,7 @@ const lift=e=>{const P=pts.get(e.pointerId);pts.delete(e.pointerId);
 stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);
 stage.addEventListener('click',e=>{if(EDIT&&e.target.closest('[data-k]'))return;const a=e.target.closest('[data-go]');if(a)e.preventDefault();if(swiped){swiped=false;return}
   if(a)return go(+a.dataset.go);
+  if(EDIT&&window.onMagImage){const im=e.target.closest('[data-img]');if(im){window.onMagImage(im,e);return}}
   const zb=e.target.closest('.zoom');if(zb){const i=zb.querySelector('img'),b=$('big').querySelector('img');b.src=i.src;b.alt=i.alt;b.style.setProperty('--r',i.naturalWidth/i.naturalHeight);return $('big').showModal()}
   // One tap turns one page: right half goes forward, left half goes back.
   // While zoomed in, a tap does not turn the page, so you can read and move around freely.
@@ -298,8 +336,10 @@ if(PREVIEW){addEventListener('message',e=>{if(e.origin!==location.origin||e.sour
   book.addEventListener('keydown',e=>{const t=e.target.closest('[data-k]');if(!t)return;e.stopPropagation();if(e.key==='Escape'||(e.key==='Enter'&&!/paragraphs\.\d+$/.test(t.dataset.k))){e.preventDefault();t.blur()}});
   book.addEventListener('pointerdown',e=>{if(EDIT&&e.target.closest('[data-k]'))e.stopPropagation()});
   parent.postMessage({type:'magazine:ready'},location.origin)}
+// The editor (only in the private Claude artifact) loads the content itself and edits the book in place
+else if(window.MagEditorInit){window.MagAPI={boot,go,jump,get page(){return page},get pages(){return pages},get owner(){return owner},get items(){return items},get fit(){return FIT},get mode(){return mode},setEdit(on){EDIT=!!on;editable()},toks,ser};window.MagEditorInit(window.MagAPI)}
 else{const inline=document.getElementById('content-inline');
   (inline?Promise.resolve(JSON.parse(inline.textContent)):fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}))
-  .then(boot).catch(()=>{$('where').textContent='Could not load the magazine. Please refresh.'})}
+  .then(boot).catch(e=>{console.error(e);$('where').textContent='Could not load the magazine. Please refresh.'})}
 }
 </script></body></html>

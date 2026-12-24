@@ -10,19 +10,28 @@
     : `<div style="aspect-ratio:104/66;background:#eee url('${esc(im.src)}') 50% 50%/cover"></div>`;
   // data-k: where this text lives in content.json, so the editor can change it right on the page
   const K = k => k ? ` data-k="${esc(k)}"` : '';
-  const paras = (list, k) => (list || []).map((p, i) => `<p${K(k && k + '.' + i)}>${esc(p)}</p>`).join('');
+  // Light formatting inside paragraphs: **bold**, *italic*, __underline__, and an optional [center] / [left] / [right] / [justify] at the start
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<u>$1</u>').replace(/(^|[^*])\*([^*\s](?:[^*]*?[^*\s])?)\*(?!\*)/g, '$1<i>$2</i>');
+  const para = (p, k) => { const m = String(p ?? '').match(/^\[(left|center|right|justify)\]\s*/); return `<p${K(k)}${m ? ` style="text-align:${m[1]}"` : ''}>${inline(m ? String(p).slice(m[0].length) : p)}</p>`; };
+  // A picture's own size (set by dragging its corner in the editor): a share of the available width, proportions kept
+  const sz = im => im && +im.size > 0 ? ` style="width:${Math.max(10, Math.min(100, +im.size))}%;max-height:none;height:auto"` : '';
+  const paras = (list, k) => (list || []).map((p, i) => para(p, k && k + '.' + i)).join('');
   const word = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 
   function project(P, n) {
     const k = 'projects.' + n + '.';
     const head = P.image?.src && !P.image.crop
-      ? `<button class="zoom bleed top" aria-label="Enlarge: ${esc(P.title)} picture"><img src="${esc(P.image.src)}" alt="${esc(P.image.alt)}"></button>`
-      : pic(P.image, 'pic bleed');
+      ? `<button class="zoom bleed top" data-img="${k}image" aria-label="Enlarge: ${esc(P.title)} picture"><img src="${esc(P.image.src)}" alt="${esc(P.image.alt)}"${sz(P.image)}></button>${P.image.caption ? `<p class="cap topcap">${esc(P.image.caption)}</p>` : ''}`
+      : pic(P.image, 'pic bleed', ` data-img="${k}image"`);
     const F = P.figures;
-    const figs = F && (F.idea?.src || F.flow?.src) ? `
-  <div class="figs" data-top="${P.pages || 2}"><h3>${esc(F.heading || 'From Imagination to Implementation')}</h3>
-    ${F.idea?.src ? `<p class="step">${esc(F.idea.label || 'Imagination')}</p><button class="zoom" aria-label="Enlarge: ${esc(F.idea.label || 'Imagination')}"><img src="${esc(F.idea.src)}" alt="${esc(F.idea.alt)}"></button>` : ''}</div>
-  <div class="infig" data-top="${P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"></button>` : ''}
+    // A two-page article with two figures shows them side by side, each with its caption
+    const cell = (f, slot) => `<div class="cell"><button class="zoom" data-img="${k}figures.${slot}" aria-label="Enlarge: ${esc(f.caption || f.label || 'figure')}"><img src="${esc(f.src)}" alt="${esc(f.alt)}"${sz(f)}></button>${f.caption ? `<p class="cap">${esc(f.caption)}</p>` : ''}</div>`;
+    const row = P.pages === 2 && F?.idea?.src && F?.flow?.src ? `
+  <div class="figrow" data-top="2">${F.heading ? `<h3>${esc(F.heading)}</h3>` : ''}<div class="cells">${cell(F.idea, 'idea')}${cell(F.flow, 'flow')}</div>${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
+    const figs = row ? row : F && (F.idea?.src || F.flow?.src) ? `
+  <div class="figs" data-top="${P.pages || 2}">${F.heading === '' ? '' : `<h3>${esc(F.heading || 'From Imagination to Implementation')}</h3>`}
+    ${F.idea?.src ? `${F.idea.label === '' ? '' : `<p class="step">${esc(F.idea.label || 'Imagination')}</p>`}<button class="zoom" data-img="${k}figures.idea" aria-label="Enlarge: ${esc(F.idea.label || 'Imagination')}"><img src="${esc(F.idea.src)}" alt="${esc(F.idea.alt)}"${sz(F.idea)}></button>${F.idea.caption ? `<p class="cap">${esc(F.idea.caption)}</p>` : ''}` : ''}</div>
+  <div class="infig" data-top="${P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" data-img="${k}figures.flow" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"${sz(F.flow)}></button>${F.flow.caption ? `<p class="cap">${esc(F.flow.caption)}</p>` : ''}` : ''}
     ${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
     // The author goes in the Contact box at the end, not in the title block
     const end = [[/,| and /.test(P.authors || '') ? 'Authors' : 'Author', P.authors, k + 'authors'], ...(P.end || []).map((r, j) => [r[0], r[1], k + 'end.' + j + '.1'])].filter(r => r[0] && r[1]);
@@ -30,7 +39,7 @@
 <article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}${(al => al === 'left' || al === 'justify' ? ` data-align="${al}"` : '')(P.align || P.locked?.bodyAlign)}${P.locked ? ` data-locked=""${+P.locked.textSize ? ` data-size="${+P.locked.textSize}"` : ''}` : ''}>
   <header>${head}
   <span class="dep"${K(k + 'department')}>${esc(P.department)}</span><h2${K(k + 'title')}>${esc(P.title)}</h2><p class="dek"${K(k + 'subtitle')}>${esc(P.subtitle)}</p></header>${figs}
-  ${(P.sections || []).map((s, j) => `<h3${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}`).join('\n  ')}
+  ${(P.sections || []).map((s, j) => `${s.heading ? `<h3${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>` : ''}${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}`).join('\n  ')}
   ${end.length ? `<div class="end contact-end"><h3>Contact</h3><dl>${end.map(r => `<dt>${esc(r[0])}</dt><dd${K(r[2])}>${esc(r[1])}</dd>`).join('')}</dl></div>` : ''}
 </article>`;
   }
@@ -39,7 +48,7 @@
     const k = 'leaders.' + n + '.';
     return `
 <section class="lead" id="${esc(L.id)}" data-real>
-  <div class="band"><p>With sincere thanks to our<br><b>${esc(L.label)}</b></p><p class="dek quote">\u201c<span${K(k + 'quote')}>${esc(L.quote)}</span>\u201d</p><img src="${esc(L.image)}" alt="Portrait of ${esc(L.name)}"></div>
+  <div class="band"><p>With sincere thanks to our<br><b>${esc(L.label)}</b></p><p class="dek quote">\u201c<span${K(k + 'quote')}>${esc(L.quote)}</span>\u201d</p><img src="${esc(L.image)}" data-img="${k}image" alt="Portrait of ${esc(L.name)}"></div>
   <h2${K(k + 'name')}>${esc(L.name)}</h2><p class="role">${esc(L.role)}<br>${esc(L.affiliation)}</p>
   <div class="thanks">${paras(L.paragraphs, k + 'paragraphs')}<p class="sign">With gratitude,<br><b>${esc(L.signoff)}</b></p></div>
 </section>`;
