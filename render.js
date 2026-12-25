@@ -44,8 +44,17 @@
 </article>`;
   }
 
+  // A full message (Chancellor, Vice-Chancellor) or the Preface: heading, portrait, the text in two columns, signed at the end
+  function message(M, k, id, portrait) {
+    return `
+<section class="lead msg${portrait ? '' : ' preface'}" id="${esc(id)}" data-real>
+  <div class="mhead">${portrait ? `<img src="${esc(M.image)}" data-img="${k}image" alt="Portrait of ${esc(M.name)}">` : ''}<div><p class="kicker"${K(k + 'kicker')}>${esc(M.kicker)}</p>${portrait ? `<h2${K(k + 'name')}>${esc(M.name)}</h2><p class="mrole">${esc(M.role)}<br>${esc(M.affiliation)}</p>` : `<h2${K(k + 'title')}>${esc(M.title)}</h2>`}</div></div>
+  <div class="mtext">${paras(M.paragraphs, k + 'paragraphs')}<p class="sign"><b>${esc(portrait ? M.name : M.signoff)}</b>${portrait ? `<br>${esc(M.role)}` : ''}</p></div>
+</section>`;
+  }
   function leader(L, n) {
     const k = 'leaders.' + n + '.';
+    if (L.kicker) return message(L, k, L.id, true);
     return `
 <section class="lead" id="${esc(L.id)}" data-real>
   <div class="band"><p>With sincere thanks to our<br><b>${esc(L.label)}</b></p><p class="dek quote">\u201c<span${K(k + 'quote')}>${esc(L.quote)}</span>\u201d</p><img src="${esc(L.image)}" data-img="${k}image" alt="Portrait of ${esc(L.name)}"></div>
@@ -63,8 +72,8 @@
     projects.forEach(P => toc.push([P.id, P.title, P.contentsLine || P.subtitle, thumb(P.image)]));
     toc.push(['submit', S.title, S.tocLine || 'What to include for the next issue', thumb({ crop: '690 640 330 210' })]);
     return `
-<section class="cover" data-plain aria-label="Front cover: ${esc(I.name)}, ${esc(I.date)}. Click to open."><div class="sheet"><img class="logo" src="${esc(I.logo)}" alt="${logoAlt}"></div></section>
-${leaders.map((L, n) => leader(L, n)).join('')}
+<section class="cover" data-plain aria-label="Front cover: ${esc(I.name)}, ${esc(I.date)}. Click to open."><img class="fullpage" src="${esc(I.frontPage || 'images/front-cover-2027.jpg')}" alt="Front cover of ${esc(I.name)}, ${esc(I.date)}"></section>
+${C.preface ? `<section class="blankpage" id="inside-cover" data-plain aria-label="Inside front cover"></section>${message(C.preface, 'preface.', 'preface', false)}` : ''}${leaders.map((L, n) => leader(L, n)).join('')}
 <section id="welcome">
   ${pic(W.image, 'pic bleed')}
   <h2${K('welcome.title')}>${esc(W.title)}</h2>
@@ -77,8 +86,7 @@ ${projects.map((P, n) => project(P, n)).join('')}
 <section id="submit" data-real><h2${K('submit.title')}>${esc(S.title)}</h2><p class="dek"${K('submit.intro')}>${esc(S.intro)}</p>
   <ul class="ask">${(S.items || []).map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ul>
   <div class="contact bleed"><h3>${esc(S.contactTitle)}</h3><p${K('submit.contactText')}>${esc(S.contactText)}</p></div></section>
-<section class="back" data-plain><img class="logo" src="${esc(I.logo)}" alt="${logoAlt}"><p class="mark">${esc(I.name).toUpperCase().replace(/O/, '<i>O</i>')}</p><p>${esc(I.tagline)}</p><p class="dek">${esc(I.motto)}</p>
-  <div class="low">${pic(B.image)}<div class="contact"><p class="dek">${esc(I.university)}</p><p>${esc(I.universityLine)}<br>${esc(I.website)}</p></div></div></section>`;
+<section class="back" data-plain><img class="fullpage" data-img="issue.backPage" src="${esc(I.backPage || 'images/closing-page-2027.jpg')}" alt="Back cover: ${esc(I.university)}, ${esc(I.universityLine)}. ${esc(I.website)}"></section>`;
   }
   window.Magazine = { render, esc, word };
 })();

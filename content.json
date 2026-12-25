@@ -26,11 +26,18 @@
    "role": "Chairman & Chancellor",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University, India",
    "paragraphs": [
-    "We sincerely thank Dr. Ravi Venkat Rao, our Chairman and Chancellor, for his support and encouragement.",
-    "He wants every student to have knowledge, new ideas and good opportunities. This magazine is one small result of that wish. It gives our students a place to share their work with readers in India and around the world.",
-    "Sir, thank you for believing in our students. We are proud to present this first issue of Innovations."
+    "It is a matter of great pride and satisfaction to introduce the inaugural edition of our International Innovation Magazine. This publication reflects our university's commitment to promoting a vibrant culture of innovation, research, creativity, and academic excellence while strengthening our engagement with the global academic and professional community.",
+    "In the rapidly changing landscape of science, engineering, and technology, innovation is no longer an option but a necessity. The emergence of artificial intelligence, machine learning, robotics, Internet of Things, advanced materials, renewable energy, and other transformative technologies is creating unprecedented opportunities and challenges. Higher education institutions must prepare students not only to adapt to these changes but also to lead them through innovative thinking, research-oriented learning, and technological entrepreneurship.",
+    "At our university, we believe that education should empower individuals to identify problems, explore possibilities, develop solutions, and contribute meaningfully to society. We continuously encourage our faculty members and students to participate in research activities, interdisciplinary projects, industry collaborations, incubation initiatives, and technology-driven innovations. Our objective is to transform the university into a vibrant centre of knowledge creation and innovation.",
+    "This International Innovation Magazine is conceived as a platform to bring together ideas, discoveries, research findings, innovative projects, and inspiring experiences from diverse academic and professional backgrounds. It provides an opportunity for our students, faculty, researchers, industry experts, and international collaborators to share their accomplishments and exchange valuable perspectives. We envision this publication as a bridge connecting academic knowledge with practical applications and global opportunities.",
+    "We also recognize that meaningful innovation must be responsible, inclusive, and sustainable. Therefore, we encourage contributions that address societal needs, environmental concerns, industrial challenges, and the United Nations Sustainable Development Goals. Our efforts should focus not only on technological advancement but also on creating solutions that improve the quality of human life.",
+    "I sincerely appreciate the initiative taken by the editorial board and acknowledge the valuable contributions of our faculty members, students, researchers, and all those involved in bringing this magazine to life. Their enthusiasm and commitment demonstrate the collective spirit of innovation that we seek to cultivate across our university.",
+    "I am confident that this inaugural edition will inspire young minds, encourage research collaborations, and establish a strong foundation for future editions. Let us continue to create, collaborate, discover, and innovate with a global outlook and a commitment to societal progress.",
+    "Together, let us transform knowledge into innovation and innovation into impact.",
+    "Best Wishes!"
    ],
-   "signoff": "The Innovations team"
+   "signoff": "The Innovations team",
+   "kicker": "Message from the Chancellor"
   },
   {
    "id": "vc",
@@ -41,11 +48,17 @@
    "role": "Vice Chancellor",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University, India",
    "paragraphs": [
-    "We sincerely thank Dr. K. R. S. Sambasiva Rao, our founding Vice Chancellor, for his guidance and support.",
-    "He encourages students to do research, learn from different subjects and work with good values. The projects in this magazine follow the same path. Each one starts with a real problem and looks for a useful answer.",
-    "Sir, thank you for guiding us. We hope this first issue is a good beginning for many more student ideas."
+    "I am delighted to share my thoughts on the occasion of the release of the first edition of our International Innovation Magazine. This initiative is particularly meaningful as it provides a common platform for our students, faculty members, researchers, and academic collaborators to present their ideas, share their work, and learn from one another.",
+    "At our university, we have always believed that education should create opportunities for students to think independently and apply their knowledge to real-life situations. In the field of engineering and technology, learning becomes more meaningful when students get the opportunity to design, develop, experiment, and find solutions to practical problems. Encouraging this approach is an important part of building a strong academic and research culture.",
+    "We are living in a time when technologies such as artificial intelligence, robotics, automation, renewable energy, and smart systems are influencing almost every aspect of our lives. These developments offer exciting opportunities for young engineers and researchers. At the same time, they remind us of the need to remain curious, continuously update our knowledge, and develop solutions that are useful, affordable, and sustainable.",
+    "I see this magazine as more than a university publication. It is an opportunity to bring out the innovative work happening within our institution and to provide visibility to the ideas and efforts of our academic community. It will also create opportunities to interact with experts, researchers, and institutions from different parts of the world. Such interactions can encourage new collaborations and open doors for future research initiatives.",
+    "I would particularly like to encourage our students to make the best use of this platform. Do not hesitate to share your ideas, even if they are at an early stage. Every successful innovation begins with an attempt to understand a problem and think of a different way to solve it. The encouragement and guidance of faculty members can help transform these initial ideas into useful projects and meaningful outcomes.",
+    "I appreciate the efforts of the editorial team and everyone who has contributed to making this first edition possible. I am confident that this initiative will grow with every edition and become a valuable platform for innovation and knowledge sharing.",
+    "I wish successful beginning and hope it inspires many more ideas, collaborations, and achievements in the years to come.",
+    "With my best wishes."
    ],
-   "signoff": "The Innovations team"
+   "signoff": "The Innovations team",
+   "kicker": "Message from the Vice-Chancellor"
   }
  ],
  "welcome": {
@@ -888,7 +901,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/nextgen-rythu-bazar-image.jpg",
+    "src": "images/nextgen-rythu-bazar-image-2.jpg",
     "alt": "Nextgen Rythu Bazar main picture"
    },
    "sections": [
@@ -952,6 +965,79 @@
    ]
   },
   {
+   "id": "project-my1e7kpq",
+   "pages": 4,
+   "sample": false,
+   "department": "",
+   "title": "Women Empowerment",
+   "subtitle": "Empowering Women, Supporting Farmers and Connecting Communities Through Technology",
+   "authors": "Prathipati Vaishnavi",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/women-empowerment-image.jpg",
+    "alt": "Women Empowerment main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Women Empowerment is an integrated digital platform designed to empower women, support farmers, and connect local communities with customers through technology. The project aims to address common challenges such as limited employment opportunities, lack of market access, and difficulties in using digital applications. The platform provides separate facilities for customers, skilled individuals, and farmers through role-based access. Skilled women and other individuals can register, create profiles, display their skills, and receive service requests from customers. Farmers can list their agricultural and organic products with images, prices, and available quantities. Customers can easily search for services and products and place requests through the application. An important feature of Women Empowerment is its voice-based interaction system. It aims to help users who face difficulties with typing and navigating mobile applications. Through multilingual voice assistance, users can interact with the platform and receive information in their preferred language. The application also aims to provide service booking, product ordering, notifications, and order tracking facilities. These features help users manage their activities conveniently. Women Empowerment focuses on creating income opportunities for women, improving farmers’ market access, encouraging local businesses, and promoting digital inclusion. By bringing skills, agriculture, and technology together, the platform aims to support rural development and community growth."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "In today’s digital world, technology plays an important role in improving employment opportunities, agricultural development, and communication. However, many skilled individuals and farmers still face difficulties in reaching potential customers and accessing better markets. Women with skills such as tailoring, handicrafts, cooking, and other services often depend on personal contacts to find work. Similarly, farmers may depend on traditional markets and intermediaries to sell their agricultural products. These challenges can limit their income opportunities and business growth. Women Empowerment is an integrated digital platform designed to address these problems by connecting skilled individuals, farmers, and customers through a single mobile application. The main objective of the project is to create better opportunities for local communities by bringing skill-based services and agricultural product marketing together. Through Women Empowerment, skilled individuals can register, create personal profiles, display their skills, and receive service requests from customers. Farmers can list their agricultural and organic products by adding product images, prices, and available quantities. Customers can search for required services and products, view the available details, and place requests through the application. One of the important features of Women Empowerment is its voice-based interaction system. Many farmers and rural users may find typing and navigating mobile applications difficult. To reduce this problem, the platform aims to support voice-based registration, form filling, searching, and application usage. Its multilingual conversational assistant is designed to allow users to ask questions and receive understandable responses in their preferred language. The application also includes role-based access, service request management, product ordering, notifications, and order tracking facilities. These features help users manage their activities in an organized manner. Overall, Women Empowerment aims to promote women’s empowerment, support farmers, improve digital accessibility, and encourage local economic development. It brings people, skills, agricultural products, and technology together to create opportunities for shared growth."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The conceptual model of Women Empowerment is based on an integrated digital platform that connects customers, skilled individuals, and farmers. The process begins with user registration through voice or text input, followed by language selection and role-based authentication. After registration, users can access their respective dashboards. Skilled individuals can create profiles, add their skills, and manage service requests. Farmers can upload details of their agricultural and organic products, including images, prices, and available quantities. Customers can search for required services and products through the marketplace.A voice-based AI assistant helps users interact with the application by understanding spoken questions and providing responses in their preferred language. The platform also supports service bookings, product ordering, notifications, and order tracking. The model combines user registration, marketplace services, voice assistance, and request management into one application. It aims to make digital services more accessible and create better opportunities for women, farmers, and local communities."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "The Women Empowerment prototype can be evaluated through functional testing of its major application modules. Registration testing checks whether users can create accounts using text and voice-based inputs. Language testing verifies whether users can interact with the application in their selected language. Marketplace testing checks whether skilled-person profiles and agricultural products are displayed correctly during searches. Product listing testing verifies the display of product images, prices, and available quantities. Service booking testing examines whether customers can send requests and skilled individuals can accept or reject them. Order management testing checks whether product orders are recorded and their status is displayed correctly. Tracking validation verifies whether status updates are visible to customers. Voice assistant testing evaluates speech recognition and the relevance of responses to user questionsThese validation activities help identify functional errors, usability issues, and areas that need improvement. They also help assess the application’s ability to support women, farmers, and customers through a common digital platform."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "Women Empowerment uses modern digital technologies to improve accessibility and communication. Artificial Intelligence (AI) supports the conversational assistant by providing relevant responses to user queries. Speech Recognition technology allows users to interact with the application through voice commands instead of typing. Natural Language Processing (NLP) helps understand spoken and written questions. Multilingual technology supports communication in regional languages, making the platform easier for rural users. Mobile application technology provides access to skill-based services and agricultural products. Cloud-based data management can be used to store and organize user profiles, product details, service requests, and order information. Together, these technologies support an accessible digital platform."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Women Empowerment aims to create positive economic and social changes by connecting skilled individuals, farmers, and customers through a common digital platform. Economically, it can provide additional income opportunities for women by helping them showcase their skills and reach more customers. Farmers can benefit from displaying their agricultural and organic products online, improving their visibility and access to potential buyers. This can also encourage local businesses and small entrepreneurs to grow. Socially, Women Empowerment promotes women’s empowerment by supporting independent work and financial participation. Its voice-based and multilingual features aim to make digital services easier to access for farmers and rural communities, especially those who face difficulties with typing or using mobile applications. The platform also encourages the recognition of local skills and supports connections between producers and consumers. Overall, Women Empowerment aims to promote digital inclusion, rural development, self-employment, and community growth through technology."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/women-empowerment-idea.png",
+     "alt": "Women Empowerment: the idea"
+    },
+    "flow": {
+     "label": "Implementation",
+     "src": "images/women-empowerment-flow.png",
+     "alt": "Women Empowerment: how it works"
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "vaiishnaviprathipati07@gmail.com"
+    ]
+   ]
+  },
+  {
    "id": "project-my1dnc58",
    "pages": 4,
    "sample": false,
@@ -1009,7 +1095,7 @@
      "label": "Imagination",
      "src": "images/aquabot-idea.png",
      "alt": "Aquabot: the idea",
-     "size": 10
+     "size": null
     },
     "flow": {
      "label": "",
@@ -1066,5 +1152,21 @@
    "crop": "0 965 1086 345",
    "alt": "University campus"
   }
+ },
+ "preface": {
+  "kicker": "Preface",
+  "title": "A Platform for Ideas, Innovation and Inspiration",
+  "paragraphs": [
+   "Every meaningful innovation begins with an idea. Sometimes it comes from observing a problem, sometimes from questioning an existing practice, and sometimes from simply wondering whether something can be done in a better way. What matters is the willingness to explore that idea and the determination to turn it into reality.",
+   "With this thought, we are pleased to present the first edition of our International Innovation Magazine. As an Dr.RVR NRIIT- Deemed-to-be University, we have always recognized the importance of encouraging creativity, research, experimentation, and practical learning from the Enthusiastic Persons. This magazine is a small but significant step towards giving greater visibility to the innovative work taking place within our academic community.",
+   "Engineering and technology are continuously evolving, influencing the way industries operate and how society addresses its challenges. From artificial intelligence and robotics to sustainable energy, healthcare technologies, automation, and digital transformation, new developments are creating opportunities that were difficult to imagine a few years ago. In this changing environment, it is important for educational institutions to encourage students to think beyond textbooks and actively participate in solving real-world problems.",
+   "The main purpose of this magazine is to provide a platform for sharing such efforts. Through its pages, we aim to present innovative projects, research contributions, creative ideas, technological developments, entrepreneurial initiatives, and experiences that can inspire others. We also hope to bring together perspectives from academicians, researchers, industry professionals, and international contributors, creating opportunities for wider interaction and knowledge exchange.",
+   "We believe that innovation should not remain limited to laboratories or research papers. It should reach people, address practical needs, and contribute to improving the quality of life. With this in mind, we encourage ideas that focus on sustainability, societal development, affordable technology, environmental protection, and the responsible use of emerging technologies.",
+   "The launch of this first international edition is also an opportunity to strengthen our connection with the global academic community. We look forward to receiving contributions and sharing knowledge across institutions, disciplines, and geographical boundaries. We hope this magazine will gradually develop into a space where young innovators find encouragement, researchers find new perspectives, and readers discover ideas worth exploring.",
+   "Bringing out this inaugural edition would not have been possible without the support and encouragement of our university management, leadership, faculty members, students, editorial team, and contributors. We sincerely thank everyone who has been part of this effort.",
+   "As we begin this journey, we look forward to many more editions filled with fresh ideas, meaningful research, and inspiring achievements.",
+   "Let this magazine be a beginning—not just of a publication, but of a continuing journey of curiosity, creativity, collaboration, and innovation."
+  ],
+  "signoff": "Editorial Team"
  }
 }

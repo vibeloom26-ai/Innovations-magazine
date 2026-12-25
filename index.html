@@ -75,6 +75,15 @@ h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);marg
 .lead .band img{position:absolute;right:var(--pad);top:22px;width:min(220px,40%);height:auto;aspect-ratio:220/268;object-fit:cover;object-position:50% 20%;border:6px solid var(--paper)}
 .lead h2{font-size:32px;margin:22px calc(min(220px,40% + 0px) + 30px) 6px 0}.pg .role{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--rule)}.lead .band .quote{font-size:18px;line-height:1.3;max-width:calc(var(--pw) - 2*var(--pad) - min(220px,40%) - 14px);margin-top:12px}.pg .thanks p{font-size:16px;line-height:1.5;margin-bottom:12px}
 /* Contents, submit, covers */
+.pg .fullpage{display:block;width:100%;height:100%;object-fit:cover}
+/* Messages (Chancellor, Vice-Chancellor) and the Preface: one page each, text in two columns; the text size is fitted to the page */
+.msg .mhead{display:flex;align-items:flex-end;gap:18px;padding:2px 0 10px;margin-bottom:12px;border-bottom:2.5px solid var(--orange)}
+.msg .mhead img{width:104px;height:127px;object-fit:cover;object-position:50% 20%;flex:none;border:5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.msg .kicker{margin:0 0 6px;color:var(--orange);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.msg h2{font-size:28px;line-height:1.1;margin:0 0 4px}.msg.preface h2{font-size:31px;margin:4px 0 2px}.msg .mrole{margin:0;font-size:13px;line-height:1.35;color:#5a514d}
+.msg .mtext{columns:2;column-gap:26px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}.msg .mtext p{font-size:var(--msg,13px);line-height:1.5;margin:0 0 .65em}
+.msg .mtext .sign{text-align:left;margin-top:1em;break-inside:avoid;line-height:1.35}
+.phone .msg .mtext{columns:1}
 .pg.cover{padding:0;background:#f8f2f0;display:grid;place-items:center}.sheet{position:relative;width:min(var(--pw),calc(var(--ph)*.75));aspect-ratio:3/4;background:var(--cover) center/100% 100%}.sheet .logo{position:absolute;left:3.67%;top:92.4%;width:13.3%}
 .welcome .pic{margin-top:-14px}.welcome h2{margin-top:20px}
 .toc,.ask{list-style:none;margin:8px 0 0;padding:0}.toc a{display:grid;grid-template-columns:52px 1fr 92px;gap:14px;align-items:center;text-decoration:none;padding:8px 0;border-top:1px solid var(--rule)}
@@ -116,7 +125,7 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-24b"></script>
+<script src="render.js?v=2026-12-25b"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
@@ -199,6 +208,8 @@ function build(m){
   const keep=owner[page-1],off=page-1-owner.indexOf(keep);mode=m;body.classList.toggle('phone',m==='phone');body.classList.toggle('single',m!=='two');busy=false;run++;sizes();
   leaves.forEach(l=>l.remove());pages=[];owner=[];OVER=[];
   items.forEach((it,i)=>{const out=[];if(it.matches('.project'))fit(it,out);else{const p=newPage(it.className+' '+it.id,it);p.append(...it.cloneNode(true).childNodes);book.append(p);out.push(p);
+      // A message page fits on its own page: its text size steps down a little (not below 10px) until it fits
+      if(p.matches('.msg')){let z=13;p.style.setProperty('--msg',z+'px');while(bottom(p)>p.offsetHeight-62&&z>10){z=Math.round((z-.25)*100)/100;p.style.setProperty('--msg',z+'px')}p.dataset.msgSize=z}
       // Fixed text size on every page: a long contents list continues on the next page; any other page that is too long is reported
       if(!('plain' in p.dataset)&&bottom(p)>p.offsetHeight-62){const ol=p.querySelector('ol.toc');
         if(ol&&ol.children.length>2){let cur=p,list=ol;
@@ -213,10 +224,12 @@ function build(m){
     // The back cover must be the back of the last sheet: if needed, an empty inside back cover goes before it (no text, header or footer)
     if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.push(n);owner.push(i-1)}
     out.forEach(p=>{pages.push(p);owner.push(i)})});
+  // The Chancellor's and Vice-Chancellor's messages face each other, so both use the same (smaller) text size
+  {const ms=pages.filter(p=>p.matches('.msg')&&!p.matches('.preface'));if(ms.length>1){const z=Math.min(...ms.map(p=>+p.dataset.msgSize||13));ms.forEach(p=>{p.style.setProperty('--msg',z+'px');p.dataset.msgSize=z})}}
   const N=pages.length,first=id=>owner.indexOf(items.findIndex(x=>x.id===id))+1;
   pages.forEach((p,i)=>{
     p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
-    if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>${Magazine.esc(ISSUE.name||'').toUpperCase().replace(/O/,'<i>O</i>')}</b><img class="logo" src="logo.png" alt=""></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>${Magazine.esc(ISSUE.date||'')}${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
+    if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>${Magazine.esc(ISSUE.name||'').toUpperCase().replace(/O/,'<i>O</i>')}</b></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>${Magazine.esc(ISSUE.date||'')}${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
   if(PREVIEW||window.MagEditorInit)editable();
   if(PREVIEW)parent.postMessage({type:'magazine:report',fit:FIT,pages:N,over:OVER},location.origin);
   leaves=[];for(let i=0;i<N;i+=m==='two'?2:1){const d=el('div','leaf');d.append(pages[i],(m==='two'&&pages[i+1])||el('section','pg'));book.append(d);leaves.push(d)}
