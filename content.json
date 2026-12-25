@@ -1044,7 +1044,7 @@
    "department": "",
    "title": "Aquabot",
    "subtitle": "An AI-Powered Autonomous Robot for Surface and Underwater Water Waste Cleaning",
-   "authors": "Author name",
+   "authors": "D. Sai Uma",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
@@ -1073,13 +1073,13 @@
     {
      "heading": "Experimental Validation",
      "paragraphs": [
-      "AQUABOT is a proposed prototype, and its performance must be established through physical testing. Initial testing will take place in a tank or small controlled pond rather than an open river. Safe sample objects such as empty plastic bottles and clean wrappers will be placed at known surface and shallow underwater locations. The surface and underwater cameras will be checked under different lighting and water-clarity conditions. The AI model will be evaluated by recording correct detections, missed objects and false detections. Navigation tests will measure whether the robot can approach a target while avoiding fixed obstacles. Collection tests will record how many surface objects are captured by the conveyor and how many reachable underwater objects are picked up by the robotic arm. The team will also observe platform stability, water leakage, battery duration, communication range and bin-full alerts. Results can be reported using detection precision, collection success rate, average collection time and operating time per charge. No field performance or cleaning capacity is claimed until these tests are completed. Open-water trials should begin only after waterproofing, electrical isolation, emergency stop, wildlife protection and operator recovery procedures have been checked."
+      "AQUABOT is a proposed prototype, and its performance must be established through physical testing. Initial testing will take place in a tank or small controlled pond rather than an open river. Safe sample objects such as empty plastic bottles and clean wrappers will be placed at known surface and shallow underwater locations. The surface and underwater cameras will be checked under different lighting and water-clarity conditions. The AI model will be evaluated by recording correct detections, missed objects and false detections. Navigation tests will measure whether the robot can approach a target while avoiding fixed obstacles. Collection tests will record how many surface objects are captured by the conveyor and how many reachable underwater objects are picked up by the robotic arm. The team will also observe platform stability, water leakage, battery duration, communication range and bin-full alerts. Results can be reported using detection precision, collection success rate, average collection time and operating time per charge. No field performance or cleaning capacity is claimed until these tests are completed."
      ]
     },
     {
      "heading": "Technology Model",
      "paragraphs": [
-      "The prototype uses a Raspberry Pi or similar single-board computer for camera input and AI-based waste detection. A trained computer-vision model identifies visible waste in surface and underwater images. An ESP32 microcontroller handles motor control, sensor readings and actuator commands. GPS supports outdoor location logging, while ultrasonic or suitable waterproof ranging sensors help detect obstacles. Electric thrusters provide movement. A conveyor or mesh scoop collects floating debris, and a waterproof robotic arm with a gripper handles reachable submerged waste. A rechargeable battery powers the system; solar charging may be added as supplementary power. A wireless connection sends status and alerts to an operator dashboard."
+      "The prototype uses a Raspberry Pi or similar single-board computer for camera input and AI-based waste detection. A trained computer-vision model identifies visible waste in surface and underwater images. An ESP32 microcontroller handles motor control, sensor readings and actuator commands. GPS supports outdoor location logging, while ultrasonic or suitable waterproof ranging sensors help detect obstacles. Electric thrusters provide movement. A conveyor or mesh scoop collects floating debris, and a waterproof robotic arm with a gripper handles reachable submerged waste."
      ]
     },
     {
