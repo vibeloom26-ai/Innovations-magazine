@@ -509,14 +509,10 @@
    ],
    "figures": {
     "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/bioferment-ai-idea.png",
-     "alt": "BioFerment AI: the idea"
-    },
+    "idea": null,
     "flow": {
      "label": "Implementation",
-     "src": "images/bioferment-ai-workflow.png",
+     "src": "images/bioferment-ai-workflow-2.png",
      "alt": "BioFerment AI: how it works",
      "size": 100
     },
