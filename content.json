@@ -24,7 +24,7 @@
    "image": "chancellor.jpg",
    "name": "Dr. Ravi Venkat Rao",
    "role": "Chairman & Chancellor",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University, India",
+   "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India",
    "paragraphs": [
     "It is a matter of great pride and satisfaction to introduce the inaugural edition of our International Innovation Magazine. This publication reflects our university's commitment to promoting a vibrant culture of innovation, research, creativity, and academic excellence while strengthening our engagement with the global academic and professional community.",
     "In the rapidly changing landscape of science, engineering, and technology, innovation is no longer an option but a necessity. The emergence of artificial intelligence, machine learning, robotics, Internet of Things, advanced materials, renewable energy, and other transformative technologies is creating unprecedented opportunities and challenges. Higher education institutions must prepare students not only to adapt to these changes but also to lead them through innovative thinking, research-oriented learning, and technological entrepreneurship.",
@@ -46,7 +46,7 @@
    "image": "vice-chancellor.jpg",
    "name": "Dr. K. R. S. Sambasiva Rao",
    "role": "Vice Chancellor",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University, India",
+   "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India",
    "paragraphs": [
     "I am delighted to share my thoughts on the occasion of the release of the first edition of our International Innovation Magazine. This initiative is particularly meaningful as it provides a common platform for our students, faculty members, researchers, and academic collaborators to present their ideas, share their work, and learn from one another.",
     "At our university, we have always believed that education should create opportunities for students to think independently and apply their knowledge to real-life situations. In the field of engineering and technology, learning becomes more meaningful when students get the opportunity to design, develop, experiment, and find solutions to practical problems. Encouraging this approach is an important part of building a strong academic and research culture.",
@@ -106,8 +106,8 @@
    "id": "project-my1drlcz",
    "pages": 4,
    "sample": false,
-   "department": "",
-   "title": "AgriLease",
+   "department": "Agriculture and digital platforms",
+   "title": "Agricultural Resource Management System Using Hybrid Recommendation, Geospatial Analysis and Multi-Criteria Optimization Algorithms",
    "subtitle": "Connecting Idle Farmland with Aspiring Cultivator",
    "authors": "Manaswini Yasam",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
@@ -394,7 +394,7 @@
     {
      "heading": "Economic and Social Impact",
      "paragraphs": [
-      "BioFerment AI can give operators better visibility of the process, more consistent records and earlier attention to deviations. It can reduce reliance on isolated manual observations, subject to sensor calibration and validation on real batches. Future work includes building and testing a sensor prototype with calibrated probes, collecting labelled data across recipes, batches and conditions, and comparing machine-learning models with transparent rule-based baselines. Mobile notifications, cloud history and multi-vessel support can then be added, with predictions validated by domain experts and laboratory measurements. The goal is to turn fermentation measurements into timely, interpretable information for the person managing the process. For small producers, improved monitoring may help limit batch losses and use staff time efficiently, although savings must be confirmed through trials. Consistent records can support training, quality discussions, and process improvement, while alerts may help operators respond promptly consistently."
+      "BioFerment AI can give operators better visibility of the process, more consistent records and earlier attention to deviations. It can reduce reliance on isolated manual observations, subject to sensor calibration and validation on real batches. Future work includes building and testing a sensor prototype with calibrated probes, collecting labelled data across recipes, batches and conditions, and comparing machine-learning models with transparent rule-based baselines. Mobile notifications, cloud history and multi-vessel support can then be added, with predictions validated by domain experts and laboratory measurements. The goal is to turn fermentation measurements into timely, interpretable information for the person managing the process. For small producers, improved monitoring may help limit batch losses and use staff time efficiently, although savings must be confirmed through trials. Consistent records can support training, quality discussions, and process improvement, while alerts may help operators respond promptly."
      ]
     }
    ],
@@ -495,7 +495,7 @@
    "id": "project-mxzylmjt",
    "pages": 4,
    "sample": false,
-   "department": "",
+   "department": "Agriculture and generative AI",
    "title": "Rythu Mitra",
    "subtitle": "A Multimodal GenAI Expert System for Smart Farmer Query Support",
    "authors": "Lakshmi Durga Valasapalli",
@@ -647,7 +647,7 @@
    "id": "project-mxzyurra",
    "pages": 4,
    "sample": false,
-   "department": "",
+   "department": "Cultural heritage and urban risk",
    "title": "ECHOSCAPE Heritage",
    "subtitle": "Protecting Hidden Heritage Through Community Memories and Urban Risk Intelligence",
    "authors": "Bevara Pujitha",
@@ -726,7 +726,7 @@
    "id": "project-my1diwf9",
    "pages": 4,
    "sample": false,
-   "department": "",
+   "department": "Cybersecurity and artificial intelligence",
    "title": "Cyber Shield",
    "subtitle": "An AI-Powered Framework for Detecting and Responding to Cyber Threats",
    "authors": "Shaik Karee munnisha",
@@ -891,7 +891,7 @@
    "id": "project-my1dqb6x",
    "pages": 4,
    "sample": false,
-   "department": "",
+   "department": "Food waste and artificial intelligence",
    "title": "Nextgen Rythu Bazar",
    "subtitle": "AI-Driven Vegetable Waste Intelligence and Recovery",
    "authors": "U Amrutha",
@@ -965,7 +965,7 @@
    "id": "project-my1e7kpq",
    "pages": 4,
    "sample": false,
-   "department": "",
+   "department": "Rural empowerment and digital technology",
    "title": "Women Empowerment",
    "subtitle": "Empowering Women, Supporting Farmers and Connecting Communities Through Technology",
    "authors": "Prathipati Vaishnavi",
@@ -1018,12 +1018,14 @@
     "idea": {
      "label": "Imagination",
      "src": "images/women-empowerment-idea.png",
-     "alt": "Women Empowerment: the idea"
+     "alt": "Women Empowerment: the idea",
+     "size": 41
     },
     "flow": {
      "label": "Implementation",
      "src": "images/women-empowerment-flow.png",
-     "alt": "Women Empowerment: how it works"
+     "alt": "Women Empowerment: how it works",
+     "size": 57
     },
     "caption": ""
    },
@@ -1117,7 +1119,7 @@
    "id": "project-my1dnc58",
    "pages": 4,
    "sample": false,
-   "department": "",
+   "department": "Environment and robotics",
    "title": "Aquabot",
    "subtitle": "An AI-Powered Autonomous Robot for Surface and Underwater Water Waste Cleaning",
    "authors": "D. Sai Uma",

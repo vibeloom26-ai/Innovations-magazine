@@ -37,7 +37,7 @@
   <div class="infig" data-top="${P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" data-img="${k}figures.flow" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"${sz(F.flow)}></button>${F.flow.caption ? `<p class="cap">${esc(F.flow.caption)}</p>` : ''}` : ''}
     ${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
     // The author goes in the Contact box at the end, not in the title block
-    const end = [[/,| and /.test(P.authors || '') ? 'Authors' : 'Author', P.authors, k + 'authors'], ...(P.end || []).map((r, j) => [r[0], r[1], k + 'end.' + j + '.1'])].filter(r => r[0] && r[1]);
+    const end = [[/,| and /.test(P.authors || '') ? 'Innovators' : 'Innovator', P.authors, k + 'authors'], ...(P.end || []).map((r, j) => [r[0], r[1], k + 'end.' + j + '.1'])].filter(r => r[0] && r[1]);
     return `
 <article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}${(al => al === 'left' || al === 'justify' ? ` data-align="${al}"` : '')(P.align || P.locked?.bodyAlign)}${P.locked ? ` data-locked=""${+P.locked.textSize ? ` data-size="${+P.locked.textSize}"` : ''}` : ''}>
   <header>${head}
@@ -73,6 +73,7 @@
     const toc = [];
     const msgs = leaders.some(L => L.kicker);
     if (leaders.length) toc.push([leaders[0].id, msgs ? 'Messages' : T.leadersEntry?.title, msgs ? 'From our Chancellor and Vice-Chancellor' : T.leadersEntry?.line, thumb(T.leadersEntry?.crop ? { crop: T.leadersEntry.crop } : null)]);
+    if (C.preface) toc.push(['preface', C.preface.kicker || 'Preface', C.preface.title || '', thumb({ src: C.preface.thumb || 'images/preface-thumb.jpg' })]);
     projects.forEach(P => toc.push([P.id, P.title, P.contentsLine || P.subtitle, thumb(P.image)]));
     toc.push(['submit', S.title, S.tocLine || 'What to include for the next issue', thumb({ crop: '690 640 330 210' })]);
     return `

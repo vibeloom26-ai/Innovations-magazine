@@ -22,4 +22,4 @@ Use **Download backup** before big changes. **Load backup** restores one.
 
 ## Agreed project format
 
-4 pages. Title up to 12 words. Outline of the Innovation 200 words, Introduction 300, Conceptual Model 150, Experimental Validation 150, Technology Model 100, Economic and Social Impact 150. At most 2 pictures, 16:9 landscape.
+4 pages. Title up to 20 words. Outline of the Innovation 200 words, Introduction 300, Conceptual Model 150, Experimental Validation 150, Technology Model 100, Economic and Social Impact 150. At most 2 pictures, 16:9 landscape.
