@@ -159,15 +159,12 @@
    ],
    "figures": {
     "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/agrilease-idea.png",
-     "alt": "AgriLease: the idea"
-    },
+    "idea": null,
     "flow": {
      "label": "Implementation",
-     "src": "images/agrilease-flow.png",
-     "alt": "AgriLease: how it works"
+     "src": "images/agrilease-workflow-2.jpg",
+     "alt": "AgriLease: how it works",
+     "size": 100
     },
     "caption": ""
    },
