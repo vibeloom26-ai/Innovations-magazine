@@ -24,7 +24,7 @@
    "image": "chancellor.jpg",
    "name": "Dr. Ravi Venkat Rao",
    "role": "Chairman & Chancellor",
-   "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University, India",
    "paragraphs": [
     "It is a matter of great pride and satisfaction to introduce the inaugural edition of our International Innovation Magazine. This publication reflects our university's commitment to promoting a vibrant culture of innovation, research, creativity, and academic excellence while strengthening our engagement with the global academic and professional community.",
     "In the rapidly changing landscape of science, engineering, and technology, innovation is no longer an option but a necessity. The emergence of artificial intelligence, machine learning, robotics, Internet of Things, advanced materials, renewable energy, and other transformative technologies is creating unprecedented opportunities and challenges. Higher education institutions must prepare students not only to adapt to these changes but also to lead them through innovative thinking, research-oriented learning, and technological entrepreneurship.",
@@ -46,7 +46,7 @@
    "image": "vice-chancellor.jpg",
    "name": "Dr. K. R. S. Sambasiva Rao",
    "role": "Vice Chancellor",
-   "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University, India",
    "paragraphs": [
     "I am delighted to share my thoughts on the occasion of the release of the first edition of our International Innovation Magazine. This initiative is particularly meaningful as it provides a common platform for our students, faculty members, researchers, and academic collaborators to present their ideas, share their work, and learn from one another.",
     "At our university, we have always believed that education should create opportunities for students to think independently and apply their knowledge to real-life situations. In the field of engineering and technology, learning becomes more meaningful when students get the opportunity to design, develop, experiment, and find solutions to practical problems. Encouraging this approach is an important part of building a strong academic and research culture.",
@@ -898,7 +898,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/nextgen-rythu-bazar-image-2.jpg",
+    "src": "images/nextgen-rythu-bazar-image-3.jpg",
     "alt": "Nextgen Rythu Bazar main picture"
    },
    "sections": [
@@ -1127,7 +1127,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/aquabot-image.jpg",
-    "alt": "Aquabot main picture"
+    "alt": "Aquabot main picture",
+    "size": 92
    },
    "sections": [
     {
