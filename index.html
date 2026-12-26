@@ -88,7 +88,8 @@ h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);marg
 .phone .msg .mtext{columns:1}
 .pg.cover{padding:0;background:#f8f2f0;display:grid;place-items:center}.sheet{position:relative;width:min(var(--pw),calc(var(--ph)*.75));aspect-ratio:3/4;background:var(--cover) center/100% 100%}.sheet .logo{position:absolute;left:3.67%;top:92.4%;width:13.3%}
 .welcome .pic{margin-top:-14px}.welcome h2{margin-top:20px}
-.toc,.ask{list-style:none;margin:8px 0 0;padding:0}.toc a{display:grid;grid-template-columns:52px 1fr 92px;gap:14px;align-items:center;text-decoration:none;padding:8px 0;border-top:1px solid var(--rule)}
+.toc,.ask{list-style:none;margin:8px 0 0;padding:0}
+.toc-fill ol.toc{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}.toc-fill ol.toc>li{flex:1 1 auto;display:flex}.toc-fill ol.toc>li>a{flex:1;grid-template-columns:56px 1fr 128px;border-top:1px solid var(--rule)}.toc-fill ol.toc>li:last-child>a{border-bottom:1px solid var(--rule)}.toc-fill ol.toc>li>a>:last-child{width:128px;height:76px;align-self:center}.toc-fill .toc strong{font-size:40px}.toc-fill .toc h3{font-size:18px}.toc-fill .toc span{font-size:14.5px}.toc a{display:grid;grid-template-columns:52px 1fr 92px;gap:14px;align-items:center;text-decoration:none;padding:8px 0;border-top:1px solid var(--rule)}
 .toc h3{color:var(--ink)}.toc a:hover h3{color:var(--deep)}.toc strong{font-size:36px;line-height:1;font-weight:900;color:var(--orange);letter-spacing:-.04em}.toc span{display:block}
 .ask li{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}.ask b{font-size:var(--head);line-height:1.25}.submit .contact{margin-top:14px}
 .pg.back{padding:0;text-align:center}.back>.logo{width:240px;margin:58px auto 0}.pg .mark{font-size:58px;font-weight:900;letter-spacing:-.04em;margin:54px 0 0;line-height:1.05}.back>p{font-size:18px}.pg.back>.dek{font-size:25px;margin-top:24px}.back .low{margin-top:auto}.back .contact .dek{font-size:23px;margin-bottom:4px}.back .contact{font-size:15px}
@@ -127,7 +128,7 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-25b"></script>
+<script src="render.js?v=2026-12-26a"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
@@ -216,13 +217,18 @@ function build(m){
       if(!('plain' in p.dataset)&&bottom(p)>p.offsetHeight-62){const ol=p.querySelector('ol.toc');
         if(ol&&ol.children.length>2){let cur=p,list=ol;
           // Move entries to a "continued" page until each page fits; add more continued pages if needed
-          while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>In this issue, continued</h2><ol class="toc"></ol>';book.append(q);
+          while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>'+Magazine.esc((p.querySelector('h2')?.textContent||'Table of Contents').trim())+', continued</h2><ol class="toc"></ol>';book.append(q);
             const ol2=q.querySelector('ol');while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2)ol2.prepend(list.lastElementChild);out.push(q);cur=q;list=ol2}}
         else OVER.push((p.querySelector('h2')?.textContent||it.id).trim())}}
       // Projects open on a left-hand page, so their pages face each other in spreads: if needed, the contents list spreads over one more page
       if(m!=='phone'&&!it.matches('.project')&&out[0]?.querySelector('ol.toc')&&items[i+1]?.matches('.project')&&(pages.length+out.length)%2===0){const last=out.at(-1),list=last.querySelector('ol.toc');
-        if(list&&list.children.length>3){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>In this issue, continued</h2><ol class="toc"></ol>';book.append(q);
+        if(list&&list.children.length>3){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>'+Magazine.esc((p.querySelector('h2')?.textContent||'Table of Contents').trim())+', continued</h2><ol class="toc"></ol>';book.append(q);
           const ol2=q.querySelector('ol'),n=Math.floor(list.children.length/2);for(let j=0;j<n;j++)ol2.prepend(list.lastElementChild);out.push(q)}}
+      // A contents list over several pages: share the entries out evenly, so no page is left nearly empty
+      if(!it.matches('.project')&&out.length>1&&out[0].querySelector('ol.toc')){const lists=out.map(p=>p.querySelector('ol.toc')).filter(Boolean),all=lists.flatMap(l=>[...l.children]),base=Math.floor(all.length/lists.length),extra=all.length%lists.length;
+        let at=0;lists.forEach((l,j)=>{const n=base+(j<extra?1:0);l.append(...all.slice(at,at+n));at+=n})}
+      // Contents pages fill their whole height: the entries stretch evenly down to the footer
+      if(m!=='phone'&&!it.matches('.project')&&out[0]?.querySelector('ol.toc'))out.forEach(p=>p.classList.add('toc-fill'))
     // The back cover must be the back of the last sheet: if needed, an empty inside back cover goes before it (no text, header or footer)
     if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.push(n);owner.push(i-1)}
     out.forEach(p=>{pages.push(p);owner.push(i)})});

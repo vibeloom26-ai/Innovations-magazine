@@ -68,19 +68,20 @@
     const W = C.welcome || {}, T = C.contents || {}, S = C.submit || {}, B = C.back || {};
     const leaders = C.leaders || [], projects = C.projects || [];
     const toc = [];
-    if (leaders.length) toc.push([leaders[0].id, T.leadersEntry?.title, T.leadersEntry?.line, thumb(T.leadersEntry?.crop ? { crop: T.leadersEntry.crop } : null)]);
+    const msgs = leaders.some(L => L.kicker);
+    if (leaders.length) toc.push([leaders[0].id, msgs ? 'Messages' : T.leadersEntry?.title, msgs ? 'From our Chancellor and Vice-Chancellor' : T.leadersEntry?.line, thumb(T.leadersEntry?.crop ? { crop: T.leadersEntry.crop } : null)]);
     projects.forEach(P => toc.push([P.id, P.title, P.contentsLine || P.subtitle, thumb(P.image)]));
     toc.push(['submit', S.title, S.tocLine || 'What to include for the next issue', thumb({ crop: '690 640 330 210' })]);
     return `
 <section class="cover" data-plain aria-label="Front cover: ${esc(I.name)}, ${esc(I.date)}. Click to open."><img class="fullpage" src="${esc(I.frontPage || 'images/front-cover-2027.jpg')}" alt="Front cover of ${esc(I.name)}, ${esc(I.date)}"></section>
-${C.preface ? `<section class="blankpage" id="inside-cover" data-plain aria-label="Inside front cover"></section>${message(C.preface, 'preface.', 'preface', false)}` : ''}${leaders.map((L, n) => leader(L, n)).join('')}
-<section id="welcome">
+${leaders.map((L, n) => leader(L, n)).join('')}${C.preface ? message(C.preface, 'preface.', 'preface', false) : ''}
+${C.preface ? '' : `<section id="welcome">
   ${pic(W.image, 'pic bleed')}
   <h2${K('welcome.title')}>${esc(W.title)}</h2>
   <p class="dek"${K('welcome.intro')}>${esc(W.intro)}</p>
   <div class="cols">${paras(W.paragraphs, 'welcome.paragraphs')}</div>
   <dl class="end">${(W.credits || []).map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
-</section>
+</section>`}
 <section id="contents" data-real><h2>${esc(T.title || 'In this issue')}</h2><ol class="toc">${toc.map(([id, t, d, th]) => `<li><a href="#" data-ref="${esc(id)}"><strong></strong><div><h3>${esc(t)}</h3><span>${esc(d)}</span></div>${th}</a></li>`).join('')}</ol></section>
 ${projects.map((P, n) => project(P, n)).join('')}
 <section id="submit" data-real><h2${K('submit.title')}>${esc(S.title)}</h2><p class="dek"${K('submit.intro')}>${esc(S.intro)}</p>
