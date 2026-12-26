@@ -605,7 +605,7 @@
    "pages": 4,
    "sample": false,
    "department": "Rural empowerment and digital technology",
-   "title": "Women Empowerment",
+   "title": "Voice-Driven Platform for Skill Monetization, Agricultural Market Access, and Rural Economic Growth",
    "subtitle": "Empowering Women, Supporting Farmers and Connecting Communities Through Technology",
    "authors": "Prathipati Vaishnavi",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
@@ -1182,7 +1182,7 @@
   }
  ],
  "submit": {
-  "title": "Send us your project",
+  "title": "Share your scientific journey",
   "intro": "Finished or half finished, if you learned something from it, we want to print it.",
   "items": [
    [
@@ -1219,7 +1219,7 @@
    ]
   ],
   "contactTitle": "Send it to the editors",
-  "contactText": "Email address and closing date to be added"
+  "contactText": "Email: editor.innovation@rvrnriuniversity.edu.in"
  },
  "back": {
   "image": {
