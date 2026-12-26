@@ -255,6 +255,137 @@
    ]
   },
   {
+   "id": "edge-intelligent-12v-ev-bms",
+   "pages": 2,
+   "sample": false,
+   "department": "Electric vehicles and embedded systems",
+   "title": "Edge-Intelligent 12V EV Auxiliary BMS",
+   "subtitle": "Beating the “Brick Effect”: Giving Electric Vehicles a Smart, Off-Grid Nervous System",
+   "authors": "Vijay Krishna Ravulapalli",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/bms-fig-1-2.jpg",
+    "alt": "Cloud-dependent telematics compared with a localized edge BMS using sub-GHz LoRa",
+    "caption": "Figure 1.2: Cloud-Dependent Telematics vs. Localized Edge-BMS with Sub-GHz LoRa",
+    "size": 100
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Modern electric vehicle (EV) refuse to start—even when its massive main battery is fully charged and it happens because of a component: the 12-volt auxiliary battery. While the high-voltage traction pack (350 V–800 V) moves the wheels, the 12 V battery acts as the vehicle’s nervous system, waking up Electronic Control Units (ECUs), powering safety electronics, and engaging the main contactors. When this small battery degrades or drains unexpectedly, the entire EV suffers sudden immobilization—often called the \"brick effect.\"",
+      "Conventional EVs monitor their main traction packs with sophisticated systems, yet the 12 V auxiliary battery usually receives only basic voltage checks. Worse, sending battery data to the cloud introduces delays, recurring cellular fees, and complete blind spots in underground parking garages, tunnels, or remote areas.",
+      "To solve this, my project introduces an Edge-Intelligent 12 V Auxiliary Battery Management System (BMS) built on a compact ESP32-S3 dual-core microcontroller running FreeRTOS. Instead of relying on remote cloud servers, all the intelligence lives right next to the battery, split cleanly across two processor cores:",
+      "• **Core 1 (Real-Time Charge Tracking):** Runs a drift-resilient 2-state Extended Kalman Filter (EKF) to track State-of-Charge (SoC) under dynamic loads. In 3,600-second simulations of a 12.8 V (4S LiFePO₄) battery, the EKF slashed estimation error down to 0.273% RMSE, compared to 20.769% for standard Coulomb counting.",
+      "• **Core 0 (On-Device AI & Off-Grid Radio):** Executes an ultra-compact, INT8-quantized TinyML neural network—squeezed into just 5,528 bytes—to predict State-of-Health (SoH) locally with 0.520% MAE (R² = 0.9925). It then packs key metrics and safety flags into a lean 14-byte binary frame protected by a CRC-8 checksum—cutting payload size by 84.6% over a 91-byte JSON message—for long-range, subscription-free sub-GHz LoRa telemetry.",
+      "By completing both algorithmic benchmarking in Python and dual-core virtual prototyping in Wokwi, this work proves that reliable, real-time AI diagnostics don't require expensive cloud connections. With physical bench testing on real hardware up next, this architecture offers a practical blueprint for smarter, safer, and truly off-grid electric vehicles."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "",
+    "caption": "",
+    "idea": {
+     "label": "",
+     "src": "images/bms-fig-3-1.jpg",
+     "alt": "Dual-core edge-intelligent auxiliary BMS system architecture and dataflow",
+     "caption": "Figure 3.1: Dual-Core Edge-Intelligent Auxiliary BMS System Architecture & Dataflow",
+     "size": 100
+    },
+    "flow": {
+     "label": "",
+     "src": "images/bms-fig-4-1.png",
+     "alt": "Wokwi virtual prototype wiring diagram",
+     "caption": "Figure 4.1: Wokwi Virtual Prototype Wiring Diagram"
+    }
+   },
+   "end": [
+    [
+     "Department",
+     ""
+    ],
+    [
+     "Designation",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "project-my1dqb6x",
+   "pages": 4,
+   "sample": false,
+   "department": "Food waste and artificial intelligence",
+   "title": "Transforming Agricultural Market Waste into Value through Automated AI Shredding and Packaging",
+   "subtitle": "AI-Driven Vegetable Waste Intelligence and Recovery",
+   "authors": "U Amrutha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/nextgen-rythu-bazar-image-4.jpg",
+    "alt": "Nextgen Rythu Bazar main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Rythu Bazaars and other vegetable markets generate large quantities of damaged and unsold produce. Much of this is mixed together and dumped, even though some may be recovered and the rest can become compost. NextGen Bazar addresses this issue by combining computer vision, machine learning and automated processing. Cameras capture waste on a conveyor, and deep learning models identify the vegetable varieties present. A reusability module recommends whether each item should go for human inspection, recovery or composting. An optimization model then suggests suitable processing pathways and shredder settings from waste composition. NextGen Bazar also studies vendor-wise and seasonal waste patterns to forecast future generation from history and weather. Further models predict compost nutrient quality, detect possible compost failure and estimate production cost. The platform is designed to share clear reports with market authorities so they can review waste levels and plan suitable action. Based on these reports, authorities may improve collection schedules, guide vendors, allocate machine capacity and control operating expenses. The main aim of NextGen Bazar is to reduce vegetable waste, recover useful resources, lower processing costs and promote cleaner, sustainable markets."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Vegetables are an essential part of daily food, but they are highly perishable and easily damaged during harvesting, transport, storage and sale. According to the NABCONS study of 2022, commissioned by the Ministry of Food Processing Industries, India loses between 4.87 and 11.61 percent of its vegetables during harvest and post-harvest stages, amounting to about 11.97 million tonnes annually. Rythu Bazaars, where farmers sell produce directly to consumers, handle large volumes of fresh vegetables each day. Unsold, bruised and spoiled items often accumulate as mixed waste. Manual sorting is slow, labour-intensive and unhygienic, and usable material may be discarded along with rotten produce. Without proper information about the type, quantity and source of waste, it becomes difficult for market authorities to plan collection, processing and composting. Consider a market where a large quantity of tomatoes spoils during a hot week, but the increase is not recorded or predicted. Vendors continue to bring the same stock, waste piles up, and the composting unit receives a wet mixture that may produce foul odour. This is where NextGen Bazar comes into the picture. NextGen Bazar is proposed as an intelligent industrial system that connects computer vision, machine learning, sensors and automated processing machinery. A camera identifies vegetables on a conveyor, while AI models recommend inspection, recovery or composting. The system analyses organic composition, selects a suitable processing pathway and recommends shredder operating parameters. It also records vendor waste behaviour, forecasts seasonal waste and estimates compost quality, failure risk and production cost. The platform aims to share market-wise reports with authorities so they can identify major waste sources, arrange suitable resources and take preventive measures. Through NextGen Bazar, our objective is to reduce waste, improve processing efficiency, control operational expenses and help Rythu Bazaars move towards cleaner and more sustainable agricultural waste management."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "NextGen Bazar follows a workflow connecting vendors, sorting equipment, AI models, processing machinery and market authorities. Waste from vendor stalls is weighed, recorded and placed on a conveyor. A camera captures images, and deep learning models identify vegetable varieties and visible damage. Each item is directed to one of three routes: human inspection, recovery or composting. Compostable material is shredded using settings suited to its composition, while sensors monitor temperature, moisture and pH during composting. Machine learning models predict nutrient quality, warn about possible failure and estimate processing cost. Finished compost is packaged. Market-wise reports help authorities identify major waste sources, plan capacity and take preventive measures. Thus, NextGen Bazar connects ground-level waste data with analysis and automation for timely action."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "NextGen Bazar is proposed as a prototype to support intelligent vegetable waste identification and processing. Images of fresh, damaged and mixed vegetables will be collected from Rythu Bazaars and labelled for training and testing. Deep learning models will be evaluated on their ability to identify vegetable varieties and visible damage in varied conditions. Reusability recommendations will be compared with decisions made by human inspectors. Compost predictions will be checked against laboratory analysis and sensor readings from composting trials. Waste forecasts and cost estimates will be compared with actual market records. Validation focuses on detection accuracy, prediction error, processing time and cost per tonne. Further testing in real markets and feedback from vendors, operators and agricultural experts will help evaluate the system's reliability and practical challenges."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "NextGen Bazar uses a layered architecture connecting cameras, sensors, AI models, machinery and a web dashboard. Python, OpenCV and a YOLO-based deep learning model will identify vegetables on the conveyor. Machine learning models such as Random Forest and XGBoost will support waste forecasting, compost quality prediction, failure detection and cost estimation. A microcontroller will collect temperature, moisture and pH readings and control shredder settings. A React.js dashboard will display waste reports, alerts and recommendations, helping operators and market authorities understand processing needs."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Efficient waste management is important for Rythu Bazaars, where large amounts of vegetable material can affect hygiene and increase disposal costs. NextGen Bazar aims to help make better use of available resources by identifying recoverable produce and converting unsuitable material into compost. Instead of handling all waste in the same way, operators can use AI-based recommendations to choose a suitable processing route. This can reduce effort, lower transport to dumping sites, improve machine utilization and support better budgeting. Compost can also provide additional income and return nutrients to agricultural soil. Socially, NextGen Bazar encourages vendors to understand their waste patterns, plan stock carefully and keep market surroundings clean. It also connects vendors, farmers and local authorities through shared information. By combining automation, prediction and resource recovery, NextGen Bazar aims to support healthier communities and sustainable agriculture."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/nextgen-rythu-bazar-idea.png",
+     "alt": "Nextgen Rythu Bazar: the idea"
+    },
+    "flow": {
+     "label": "",
+     "src": "images/nextgen-rythu-bazar-flow.png",
+     "alt": "Nextgen Rythu Bazar: how it works",
+     "size": 71
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "amruthaubbapalli@gmail.com"
+    ]
+   ]
+  },
+  {
    "id": "her-echo",
    "pages": 4,
    "sample": false,
@@ -436,7 +567,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/bioferment-ai-main.jpg",
+    "src": "images/bioferment-ai-image-2.jpg",
     "alt": "BioFerment AI main picture"
    },
    "sections": [
@@ -908,137 +1039,6 @@
    ],
    "figures": null,
    "end": []
-  },
-  {
-   "id": "edge-intelligent-12v-ev-bms",
-   "pages": 2,
-   "sample": false,
-   "department": "Electric vehicles and embedded systems",
-   "title": "Edge-Intelligent 12V EV Auxiliary BMS",
-   "subtitle": "Beating the “Brick Effect”: Giving Electric Vehicles a Smart, Off-Grid Nervous System",
-   "authors": "Vijay Krishna Ravulapalli",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/bms-fig-1-2.jpg",
-    "alt": "Cloud-dependent telematics compared with a localized edge BMS using sub-GHz LoRa",
-    "caption": "Figure 1.2: Cloud-Dependent Telematics vs. Localized Edge-BMS with Sub-GHz LoRa",
-    "size": 100
-   },
-   "sections": [
-    {
-     "heading": "",
-     "paragraphs": [
-      "Modern electric vehicle (EV) refuse to start—even when its massive main battery is fully charged and it happens because of a component: the 12-volt auxiliary battery. While the high-voltage traction pack (350 V–800 V) moves the wheels, the 12 V battery acts as the vehicle’s nervous system, waking up Electronic Control Units (ECUs), powering safety electronics, and engaging the main contactors. When this small battery degrades or drains unexpectedly, the entire EV suffers sudden immobilization—often called the \"brick effect.\"",
-      "Conventional EVs monitor their main traction packs with sophisticated systems, yet the 12 V auxiliary battery usually receives only basic voltage checks. Worse, sending battery data to the cloud introduces delays, recurring cellular fees, and complete blind spots in underground parking garages, tunnels, or remote areas.",
-      "To solve this, my project introduces an Edge-Intelligent 12 V Auxiliary Battery Management System (BMS) built on a compact ESP32-S3 dual-core microcontroller running FreeRTOS. Instead of relying on remote cloud servers, all the intelligence lives right next to the battery, split cleanly across two processor cores:",
-      "• **Core 1 (Real-Time Charge Tracking):** Runs a drift-resilient 2-state Extended Kalman Filter (EKF) to track State-of-Charge (SoC) under dynamic loads. In 3,600-second simulations of a 12.8 V (4S LiFePO₄) battery, the EKF slashed estimation error down to 0.273% RMSE, compared to 20.769% for standard Coulomb counting.",
-      "• **Core 0 (On-Device AI & Off-Grid Radio):** Executes an ultra-compact, INT8-quantized TinyML neural network—squeezed into just 5,528 bytes—to predict State-of-Health (SoH) locally with 0.520% MAE (R² = 0.9925). It then packs key metrics and safety flags into a lean 14-byte binary frame protected by a CRC-8 checksum—cutting payload size by 84.6% over a 91-byte JSON message—for long-range, subscription-free sub-GHz LoRa telemetry.",
-      "By completing both algorithmic benchmarking in Python and dual-core virtual prototyping in Wokwi, this work proves that reliable, real-time AI diagnostics don't require expensive cloud connections. With physical bench testing on real hardware up next, this architecture offers a practical blueprint for smarter, safer, and truly off-grid electric vehicles."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "",
-    "caption": "",
-    "idea": {
-     "label": "",
-     "src": "images/bms-fig-3-1.jpg",
-     "alt": "Dual-core edge-intelligent auxiliary BMS system architecture and dataflow",
-     "caption": "Figure 3.1: Dual-Core Edge-Intelligent Auxiliary BMS System Architecture & Dataflow",
-     "size": 100
-    },
-    "flow": {
-     "label": "",
-     "src": "images/bms-fig-4-1.png",
-     "alt": "Wokwi virtual prototype wiring diagram",
-     "caption": "Figure 4.1: Wokwi Virtual Prototype Wiring Diagram"
-    }
-   },
-   "end": [
-    [
-     "Department",
-     ""
-    ],
-    [
-     "Designation",
-     ""
-    ]
-   ]
-  },
-  {
-   "id": "project-my1dqb6x",
-   "pages": 4,
-   "sample": false,
-   "department": "Food waste and artificial intelligence",
-   "title": "Nextgen Rythu Bazar",
-   "subtitle": "AI-Driven Vegetable Waste Intelligence and Recovery",
-   "authors": "U Amrutha",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/nextgen-rythu-bazar-image-3.jpg",
-    "alt": "Nextgen Rythu Bazar main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Rythu Bazaars and other vegetable markets generate large quantities of damaged and unsold produce. Much of this is mixed together and dumped, even though some may be recovered and the rest can become compost. NextGen Bazar addresses this issue by combining computer vision, machine learning and automated processing. Cameras capture waste on a conveyor, and deep learning models identify the vegetable varieties present. A reusability module recommends whether each item should go for human inspection, recovery or composting. An optimization model then suggests suitable processing pathways and shredder settings from waste composition. NextGen Bazar also studies vendor-wise and seasonal waste patterns to forecast future generation from history and weather. Further models predict compost nutrient quality, detect possible compost failure and estimate production cost. The platform is designed to share clear reports with market authorities so they can review waste levels and plan suitable action. Based on these reports, authorities may improve collection schedules, guide vendors, allocate machine capacity and control operating expenses. The main aim of NextGen Bazar is to reduce vegetable waste, recover useful resources, lower processing costs and promote cleaner, sustainable markets."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Vegetables are an essential part of daily food, but they are highly perishable and easily damaged during harvesting, transport, storage and sale. According to the NABCONS study of 2022, commissioned by the Ministry of Food Processing Industries, India loses between 4.87 and 11.61 percent of its vegetables during harvest and post-harvest stages, amounting to about 11.97 million tonnes annually. Rythu Bazaars, where farmers sell produce directly to consumers, handle large volumes of fresh vegetables each day. Unsold, bruised and spoiled items often accumulate as mixed waste. Manual sorting is slow, labour-intensive and unhygienic, and usable material may be discarded along with rotten produce. Without proper information about the type, quantity and source of waste, it becomes difficult for market authorities to plan collection, processing and composting. Consider a market where a large quantity of tomatoes spoils during a hot week, but the increase is not recorded or predicted. Vendors continue to bring the same stock, waste piles up, and the composting unit receives a wet mixture that may produce foul odour. This is where NextGen Bazar comes into the picture. NextGen Bazar is proposed as an intelligent industrial system that connects computer vision, machine learning, sensors and automated processing machinery. A camera identifies vegetables on a conveyor, while AI models recommend inspection, recovery or composting. The system analyses organic composition, selects a suitable processing pathway and recommends shredder operating parameters. It also records vendor waste behaviour, forecasts seasonal waste and estimates compost quality, failure risk and production cost. The platform aims to share market-wise reports with authorities so they can identify major waste sources, arrange suitable resources and take preventive measures. Through NextGen Bazar, our objective is to reduce waste, improve processing efficiency, control operational expenses and help Rythu Bazaars move towards cleaner and more sustainable agricultural waste management."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "NextGen Bazar follows a workflow connecting vendors, sorting equipment, AI models, processing machinery and market authorities. Waste from vendor stalls is weighed, recorded and placed on a conveyor. A camera captures images, and deep learning models identify vegetable varieties and visible damage. Each item is directed to one of three routes: human inspection, recovery or composting. Compostable material is shredded using settings suited to its composition, while sensors monitor temperature, moisture and pH during composting. Machine learning models predict nutrient quality, warn about possible failure and estimate processing cost. Finished compost is packaged. Market-wise reports help authorities identify major waste sources, plan capacity and take preventive measures. Thus, NextGen Bazar connects ground-level waste data with analysis and automation for timely action."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "NextGen Bazar is proposed as a prototype to support intelligent vegetable waste identification and processing. Images of fresh, damaged and mixed vegetables will be collected from Rythu Bazaars and labelled for training and testing. Deep learning models will be evaluated on their ability to identify vegetable varieties and visible damage in varied conditions. Reusability recommendations will be compared with decisions made by human inspectors. Compost predictions will be checked against laboratory analysis and sensor readings from composting trials. Waste forecasts and cost estimates will be compared with actual market records. Validation focuses on detection accuracy, prediction error, processing time and cost per tonne. Further testing in real markets and feedback from vendors, operators and agricultural experts will help evaluate the system's reliability and practical challenges."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "NextGen Bazar uses a layered architecture connecting cameras, sensors, AI models, machinery and a web dashboard. Python, OpenCV and a YOLO-based deep learning model will identify vegetables on the conveyor. Machine learning models such as Random Forest and XGBoost will support waste forecasting, compost quality prediction, failure detection and cost estimation. A microcontroller will collect temperature, moisture and pH readings and control shredder settings. A React.js dashboard will display waste reports, alerts and recommendations, helping operators and market authorities understand processing needs."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Efficient waste management is important for Rythu Bazaars, where large amounts of vegetable material can affect hygiene and increase disposal costs. NextGen Bazar aims to help make better use of available resources by identifying recoverable produce and converting unsuitable material into compost. Instead of handling all waste in the same way, operators can use AI-based recommendations to choose a suitable processing route. This can reduce effort, lower transport to dumping sites, improve machine utilization and support better budgeting. Compost can also provide additional income and return nutrients to agricultural soil. Socially, NextGen Bazar encourages vendors to understand their waste patterns, plan stock carefully and keep market surroundings clean. It also connects vendors, farmers and local authorities through shared information. By combining automation, prediction and resource recovery, NextGen Bazar aims to support healthier communities and sustainable agriculture."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/nextgen-rythu-bazar-idea.png",
-     "alt": "Nextgen Rythu Bazar: the idea"
-    },
-    "flow": {
-     "label": "",
-     "src": "images/nextgen-rythu-bazar-flow.png",
-     "alt": "Nextgen Rythu Bazar: how it works",
-     "size": 71
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "amruthaubbapalli@gmail.com"
-    ]
-   ]
   },
   {
    "id": "project-my1e7kpq",
