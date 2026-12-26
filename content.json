@@ -667,6 +667,84 @@
    ]
   },
   {
+   "id": "project-my4abzw0",
+   "pages": 4,
+   "sample": false,
+   "department": "",
+   "title": "Expert System - Smart Agricultural Advisory and Expert Decision Support",
+   "subtitle": "Subtitle of the project",
+   "authors": "Lakshmi Durga Valasapalli",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/expert-system-image.jpg",
+    "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Farmers often need quick answers on crops, but expert help, market information and agriculture services are scattered across many places. This is a proposed early-stage system that brings them together through one user login. The aim is to give one starting point, so that a farmer need not search in many places before acting. The user registers, logs in and sends a query using natural language, image, audio or video. A generative AI multimodal system prepares a prompt based on the user's geo-location. During processing, the system checks the SMART AI historical database for a solution. If one is available, it is used. If not, the query goes to the expert system, which is supported by data centres and an Intelligent Information System. The solution is then given to the user. The login also offers crop registration, crop product comparison data, and suggestions and recommendations. An integration platform connects public direct buying, government schemes, buyer and seller information with market price, a data warehouse, fertilizers, transportation, customer support, pesticide services, the agriculture department and banks. The agriculture department provides training. The system is intended to support experts and officers, and its benefits will be tested through a farmer pilot."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Agriculture supports a large part of India's population. A farmer may face a pest attack, leaf disease or poor growth at any time, and may also quickly need to know market prices, government schemes or where to obtain fertilizers. Today these needs are often met by different people, offices and websites, which takes time and can cause confusion. A delay in getting the right information can affect both the crop and the family's income.",
+      "The proposed solution is one smart system for these needs. It starts with user login. Through this login, a farmer can complete registration, register crops, view crop product comparison data and receive suggestions and recommendations.",
+      "For a problem, the farmer raises a query in the most convenient form. It may be text or spoken words handled through natural language processing, a photograph, an audio clip or a video. The query is processed with the help of a prompt based on geo-location, so that the answer can suit the local area. This helps farmers who cannot type.",
+      "The central idea is simple. When a solution already exists in the SMART AI historical database, it can be reused. When it does not, the expert system takes up the query using its data centres and Intelligent Information System. The expert system and historical database exchange information, so useful solutions remain available for later queries.",
+      "After the output reaches the user, the integration platform opens further services. These include public direct buying, government schemes, buyer and seller information with market price, data warehousing, fertilizers, transportation, customer support, pesticide services, bank integration, and agriculture department training. The farmer can also reach this platform directly after login. The system therefore links problem solving with everyday farming services in one place. It is meant to assist agriculture experts, not to replace them."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The model begins with User Login, which leads to registration, suggestions and recommendations, crop registration and crop product comparison data. A direct path also connects login to the integration platform. The Query block then accepts natural language, image, audio and video inputs. These are handled by a generative AI multimodal system using a geo-location based prompt. The Processing block is the decision point. If a solution is found, it comes from the SMART AI historical database. Otherwise, the query moves to the expert system. The expert system is connected to several data centres and an Intelligent Information System, and it exchanges information with the historical database. The result goes to Output to User and then to the integration platform. This platform links public direct buying, government schemes, buyer and seller information, data warehouse, fertilizers, transportation, customer support, pesticide services, bank integration and the agriculture department, which provides training to farmers."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "The system is at an early stage, so no field results or user data are available yet. Validation is planned block by block, following the diagram. Login tests will check registration, crop registration, crop product comparison data, and suggestions and recommendations. Query tests will use natural language, image, audio and video inputs. Processing tests will confirm that a known problem is answered from the SMART AI historical database. A new problem must reach the expert system, and its solution should be saved for later use. Agriculture experts will review the answers for correctness, especially advice about pesticides and fertilizers. Integration tests will check each service, including market price information, government schemes, bank services and transportation. A small farmer pilot will then measure answer accuracy, response time, the share of queries solved from the database, expert system referrals, ease of use and satisfaction. The findings will guide improvements before wider use."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The user interface provides login, registration and query input through text, image, audio and video.",
+      "Natural language processing and a generative AI multimodal system interpret each query using a geo-location based prompt. The processing layer chooses between the SMART AI historical database and the expert system. Data centres and the Intelligent Information System support expert answers. The integration platform connects the data warehouse, banks, agriculture department and other services. Protected login, user consent for location and controlled access will safeguard farmer information. A mobile-friendly design keeps steps simple. Expert review will help keep stored answers reliable and up to date."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Agriculture and allied activities contribute nearly one-fifth of India's national income and account for 46.1 per cent of the workforce (Economic Survey 2025-26). Even small improvements in farming decisions can therefore affect many rural households. Local village economies depend on them too. The system can help farmers act sooner on crop problems, which may reduce avoidable losses and unnecessary spending. Market price information and public direct buying can support better selling decisions and fairer returns. Easier access to government schemes and bank services may help farmers obtain support. Fertilizer suppliers, pesticide service providers and transporters may also gain more business from wider demand. Socially, voice, image and video inputs can help users who find typing difficult. Agriculture department training can improve awareness, and stored solutions can spread useful knowledge among nearby villages. These are expected benefits, not guarantees. No rupee value is claimed until a farmer pilot produces real evidence."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/expert-system-idea.png",
+     "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support: the idea"
+    },
+    "flow": {
+     "label": "Implementation",
+     "src": "images/expert-system-flow.png",
+     "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support: how it works"
+    },
+    "caption": "Illustrative block diagram and work flow of the proposed system"
+   },
+   "end": [
+    [
+     "Contact",
+     "sudharanivalasapalli@gmail.com"
+    ]
+   ]
+  },
+  {
    "id": "her-echo",
    "pages": 4,
    "sample": false,
@@ -1097,84 +1175,6 @@
    ],
    "figures": null,
    "end": []
-  },
-  {
-   "id": "project-my4abzw0",
-   "pages": 4,
-   "sample": false,
-   "department": "",
-   "title": "Expert System - Smart Agricultural Advisory and Expert Decision Support",
-   "subtitle": "Subtitle of the project",
-   "authors": "Lakshmi Durga Valasapalli",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/expert-system-image.jpg",
-    "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Farmers often need quick answers on crops, but expert help, market information and agriculture services are scattered across many places. This is a proposed early-stage system that brings them together through one user login. The aim is to give one starting point, so that a farmer need not search in many places before acting. The user registers, logs in and sends a query using natural language, image, audio or video. A generative AI multimodal system prepares a prompt based on the user's geo-location. During processing, the system checks the SMART AI historical database for a solution. If one is available, it is used. If not, the query goes to the expert system, which is supported by data centres and an Intelligent Information System. The solution is then given to the user. The login also offers crop registration, crop product comparison data, and suggestions and recommendations. An integration platform connects public direct buying, government schemes, buyer and seller information with market price, a data warehouse, fertilizers, transportation, customer support, pesticide services, the agriculture department and banks. The agriculture department provides training. The system is intended to support experts and officers, and its benefits will be tested through a farmer pilot."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Agriculture supports a large part of India's population. A farmer may face a pest attack, leaf disease or poor growth at any time, and may also quickly need to know market prices, government schemes or where to obtain fertilizers. Today these needs are often met by different people, offices and websites, which takes time and can cause confusion. A delay in getting the right information can affect both the crop and the family's income.",
-      "The proposed solution is one smart system for these needs. It starts with user login. Through this login, a farmer can complete registration, register crops, view crop product comparison data and receive suggestions and recommendations.",
-      "For a problem, the farmer raises a query in the most convenient form. It may be text or spoken words handled through natural language processing, a photograph, an audio clip or a video. The query is processed with the help of a prompt based on geo-location, so that the answer can suit the local area. This helps farmers who cannot type.",
-      "The central idea is simple. When a solution already exists in the SMART AI historical database, it can be reused. When it does not, the expert system takes up the query using its data centres and Intelligent Information System. The expert system and historical database exchange information, so useful solutions remain available for later queries.",
-      "After the output reaches the user, the integration platform opens further services. These include public direct buying, government schemes, buyer and seller information with market price, data warehousing, fertilizers, transportation, customer support, pesticide services, bank integration, and agriculture department training. The farmer can also reach this platform directly after login. The system therefore links problem solving with everyday farming services in one place. It is meant to assist agriculture experts, not to replace them."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The model begins with User Login, which leads to registration, suggestions and recommendations, crop registration and crop product comparison data. A direct path also connects login to the integration platform. The Query block then accepts natural language, image, audio and video inputs. These are handled by a generative AI multimodal system using a geo-location based prompt. The Processing block is the decision point. If a solution is found, it comes from the SMART AI historical database. Otherwise, the query moves to the expert system. The expert system is connected to several data centres and an Intelligent Information System, and it exchanges information with the historical database. The result goes to Output to User and then to the integration platform. This platform links public direct buying, government schemes, buyer and seller information, data warehouse, fertilizers, transportation, customer support, pesticide services, bank integration and the agriculture department, which provides training to farmers."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "The system is at an early stage, so no field results or user data are available yet. Validation is planned block by block, following the diagram. Login tests will check registration, crop registration, crop product comparison data, and suggestions and recommendations. Query tests will use natural language, image, audio and video inputs. Processing tests will confirm that a known problem is answered from the SMART AI historical database. A new problem must reach the expert system, and its solution should be saved for later use. Agriculture experts will review the answers for correctness, especially advice about pesticides and fertilizers. Integration tests will check each service, including market price information, government schemes, bank services and transportation. A small farmer pilot will then measure answer accuracy, response time, the share of queries solved from the database, expert system referrals, ease of use and satisfaction. The findings will guide improvements before wider use."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "The user interface provides login, registration and query input through text, image, audio and video.",
-      "Natural language processing and a generative AI multimodal system interpret each query using a geo-location based prompt. The processing layer chooses between the SMART AI historical database and the expert system. Data centres and the Intelligent Information System support expert answers. The integration platform connects the data warehouse, banks, agriculture department and other services. Protected login, user consent for location and controlled access will safeguard farmer information. A mobile-friendly design keeps steps simple. Expert review will help keep stored answers reliable and up to date."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Agriculture and allied activities contribute nearly one-fifth of India's national income and account for 46.1 per cent of the workforce (Economic Survey 2025-26). Even small improvements in farming decisions can therefore affect many rural households. Local village economies depend on them too. The system can help farmers act sooner on crop problems, which may reduce avoidable losses and unnecessary spending. Market price information and public direct buying can support better selling decisions and fairer returns. Easier access to government schemes and bank services may help farmers obtain support. Fertilizer suppliers, pesticide service providers and transporters may also gain more business from wider demand. Socially, voice, image and video inputs can help users who find typing difficult. Agriculture department training can improve awareness, and stored solutions can spread useful knowledge among nearby villages. These are expected benefits, not guarantees. No rupee value is claimed until a farmer pilot produces real evidence."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/expert-system-idea.png",
-     "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support: the idea"
-    },
-    "flow": {
-     "label": "Implementation",
-     "src": "images/expert-system-flow.png",
-     "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support: how it works"
-    },
-    "caption": "Illustrative block diagram and work flow of the proposed system"
-   },
-   "end": [
-    [
-     "Contact",
-     "sudharanivalasapalli@gmail.com"
-    ]
-   ]
   }
  ],
  "submit": {
