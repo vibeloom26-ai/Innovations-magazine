@@ -36,7 +36,7 @@ button,a{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--orang
 /* On every page */
 .logo{display:block;height:auto}
 .run{position:absolute;left:var(--pad);right:var(--pad);top:24px;padding-bottom:8px;border-bottom:2.5px solid var(--orange)}
-.run b{font-weight:900;font-size:17px;letter-spacing:-.02em;line-height:1.5}.run i,.mark i{font-style:normal;color:var(--orange)}.run .logo{position:absolute;right:0;bottom:5px;width:67px}
+.run b{font-weight:900;font-size:17px;letter-spacing:-.02em;line-height:1.5}.run i,.mark i{font-style:normal;color:var(--orange)}.run .logo{position:absolute;right:0;bottom:5px;width:67px}.run .vol{position:absolute;right:0;bottom:10px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#1d2a4a}
 .foot{position:absolute;left:0;right:0;bottom:0;height:62px}.foot svg{position:absolute;inset:0;width:100%;height:100%}
 .foot p{position:absolute;left:var(--pad);right:var(--pad);bottom:8px;margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px}.foot b{font-size:16px}.pg:nth-child(2) .foot p{flex-direction:row-reverse}
 .pic{background-image:var(--cover);background-repeat:no-repeat;margin:0}.bleed{margin-inline:calc(var(--pad)*-1)}
@@ -239,7 +239,7 @@ function build(m){
   const N=pages.length,first=id=>owner.indexOf(items.findIndex(x=>x.id===id))+1;
   pages.forEach((p,i)=>{
     p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
-    if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>${Magazine.esc(ISSUE.name||'').toUpperCase().replace(/O/,'<i>O</i>')}</b></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>${Magazine.esc(ISSUE.date||'')}${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
+    if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>${Magazine.esc(ISSUE.name||'').toUpperCase().replace(/O/,'<i>O</i>')}</b><span class="vol">${Magazine.esc(ISSUE.volumeLine||'Vol. 1 | Issue 1')}</span></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>${Magazine.esc(ISSUE.date||'')}${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
   if(PREVIEW||window.MagEditorInit)editable();
   if(PREVIEW)parent.postMessage({type:'magazine:report',fit:FIT,pages:N,over:OVER},location.origin);
   leaves=[];for(let i=0;i<N;i+=m==='two'?2:1){const d=el('div','leaf');d.append(pages[i],(m==='two'&&pages[i+1])||el('section','pg'));book.append(d);leaves.push(d)}
