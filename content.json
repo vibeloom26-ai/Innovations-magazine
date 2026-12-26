@@ -396,7 +396,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/aquabot-image-2.jpg",
+    "src": "images/aquabot-image-3.jpg",
     "alt": "Aquabot main picture",
     "size": 92
    },
@@ -442,15 +442,11 @@
     "heading": "From Imagination to Implementation",
     "idea": {
      "label": "Imagination",
-     "src": "images/aquabot-idea.png",
+     "src": "images/aquabot-idea-2.jpg",
      "alt": "Aquabot: the idea",
      "size": null
     },
-    "flow": {
-     "label": "",
-     "src": "images/aquabot-flow.jpg",
-     "alt": "Aquabot: how it works"
-    },
+    "flow": null,
     "caption": ""
    },
    "end": [
@@ -750,6 +746,76 @@
    ]
   },
   {
+   "id": "nethra-eye-care",
+   "pages": 4,
+   "sample": false,
+   "department": "Eye health and artificial intelligence",
+   "title": "Early Screening, Longitudinal Tracking, and Preventive Management of Digital Eye Strain",
+   "subtitle": "AI-Based Early Screening and Prevention of Screen-Induced Eye Problem",
+   "authors": "Kannikanti Yashmitha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/nethra-eye-care-main.jpg",
+    "alt": "Nethra Eye Care main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "The growing use of mobile phones and laptops has increased minor eye problems such as dryness, redness, irritation and strain. These problems are often ignored until they become serious and need expensive treatment or even surgery. Existing eye-care applications mainly focus on conditions such as cataract and retinal disease, and few help ordinary screen users notice early changes in their eyes. This project proposes an artificial intelligence based platform that screens for minor eye problems caused by long screen use. Eye images are captured using a low-cost USB digital microscope macro camera or a dedicated 5 megapixel USB iriscope. A trained image analysis model examines these images, together with symptoms and screen-time habits entered by the user, and predicts the possible condition and its level of risk. Each result is saved in a health history, so users can compare changes over time and take preventive steps early. The system also suggests diet and eye care habits that support eye health. If the condition appears serious, the application alerts the user and recommends a doctor and nearby eye hospitals. The platform is meant for early screening and awareness and does not replace a clinical diagnosis. By combining affordable image capture, prediction, history tracking, diet guidance and hospital recommendation in one application, the project aims to protect eye health and reduce avoidable surgeries."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "In today's digital era, continuous use of smartphones, laptops and desktop monitors has become part of daily work, education and entertainment. While digital devices improve productivity, long screen use strains the eyes and can lead to dry eye, digital eye strain, redness and eye fatigue. Many people dismiss these early symptoms as temporary tiredness until they grow into chronic problems that need costly treatment or even surgery. Most existing artificial intelligence applications in ophthalmology focus on serious conditions such as cataract, glaucoma and diabetic retinopathy, which usually need expensive hospital-grade equipment. There is a clear gap in accessible, everyday screening tools for minor screen-related eye problems at their earliest stage. To bridge this gap, Nethra Eye Care: AI-Based Early Screening and Prevention of Screen-Induced Eye Problems offers an affordable and non-invasive eye health monitoring platform. Using a low-cost USB 5MP iriscope or digital macro camera, the system captures magnified images of the external eye. Machine learning models analyse these images, along with symptoms and screen-time habits entered by the user, to estimate the possible condition and its level of risk. Beyond screening, Nethra Eye Care keeps a health history so users can compare results over time. Based on each result, it gives eye-healthy diet suggestions and simple care habits, such as regular screen breaks and blinking. When the risk appears high, the application alerts the user and recommends nearby eye hospitals and specialists, so that medical help is not delayed. The platform is designed for students, office workers and everyday screen users who may never visit an eye clinic until a problem becomes serious. It supports early screening and awareness and does not replace a clinical diagnosis. By moving eye care from treatment after damage to daily prevention, the project helps users protect their vision early and avoid preventable surgery."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The conceptual model of Nethra Eye Care follows an end-to-end pipeline of image acquisition, deep learning classification and preventive care delivery. First, external eye and iris images are captured using a USB 5MP iriscope or digital macro camera and preprocessed through noise reduction, contrast enhancement and region-of-interest cropping. Next, a Convolutional Neural Network using MobileNetV2 or EfficientNet transfer learning extracts features such as scleral redness, eyelid changes and surface irritation, and classifies minor screen-induced eye conditions with low computational cost. Symptoms and screen-time habits entered by the user support this prediction. The resulting risk level is stored in a relational health history database to track trends over time. Based on severity, a rule-based recommendation engine suggests eye-healthy diet and care habits for mild cases, while high-risk results trigger an alert that uses geolocation to recommend nearby eye hospitals and specialists, and every result is shown as screening support, not diagnosis."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "Nethra Eye Care is at an early stage, so no clinical results or user data are available yet. The expected output is an application in which a user can capture an eye image with a USB iriscope or macro camera, enter symptoms and screen-time habits, and receive a risk level, saved history, diet and care suggestions, and nearby hospital recommendations when the risk is high. Validation will first test the image model on a labelled dataset, reviewed and confirmed by an eye specialist, using accuracy, precision, recall and F1-score. It will also check that poor-quality images are rejected, that high-risk results always trigger an alert, that history is saved correctly and that every result is shown as screening support, not diagnosis. A small pilot with students and office workers will then measure usability, user satisfaction, consistency of repeated screenings and practical difficulties, such as room lighting, camera distance and handling."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "Nethra Eye Care uses emerging technologies in a layered design. A USB 5MP iriscope or digital macro camera captures eye images, which are preprocessed using computer vision. A Convolutional Neural Network with MobileNetV2 or EfficientNet transfer learning classifies the images and estimates risk, and lightweight deployment allows analysis on ordinary devices. A cross-platform mobile and web application, supported by a cloud backend, provides the user interface. A relational database stores health history, while a rule-based engine gives diet and care suggestions. Geolocation and mapping services recommend nearby eye hospitals, and encryption with consent-based access protects eye images and health data."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Screen use is now a daily part of study, work and entertainment, so minor eye problems can affect a large number of people. Nethra Eye Care can help users notice early signs of dryness, redness and strain before they become serious. Early awareness may reduce repeated clinic visits, avoidable treatment costs and time lost from work or study. Low-cost USB imaging devices can make regular screening affordable for students, office workers and families, and referrals to nearby eye hospitals can help serious cases reach a doctor sooner. The platform may also create demand for local eye clinics, device suppliers and digital health services. Socially, it can spread eye care awareness, encourage healthy screen habits such as regular breaks, support preventive care and make eye checks easier in areas with few specialists. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": null,
+    "flow": {
+     "label": "",
+     "src": "images/nethra-eye-care-flow.jpg",
+     "alt": "Nethra Eye Care block diagram",
+     "size": 86
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "kannikantiyashmitha@gmail.com"
+    ]
+   ]
+  },
+  {
    "id": "her-echo",
    "pages": 4,
    "sample": false,
@@ -847,76 +913,6 @@
     [
      "Contact",
      "p8.pradeepa@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "nethra-eye-care",
-   "pages": 4,
-   "sample": false,
-   "department": "Eye health and artificial intelligence",
-   "title": "Nethra Eye Care",
-   "subtitle": "AI-Based Early Screening and Prevention of Screen-Induced Eye Problem",
-   "authors": "Kannikanti Yashmitha",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/nethra-eye-care-main.jpg",
-    "alt": "Nethra Eye Care main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "The growing use of mobile phones and laptops has increased minor eye problems such as dryness, redness, irritation and strain. These problems are often ignored until they become serious and need expensive treatment or even surgery. Existing eye-care applications mainly focus on conditions such as cataract and retinal disease, and few help ordinary screen users notice early changes in their eyes. This project proposes an artificial intelligence based platform that screens for minor eye problems caused by long screen use. Eye images are captured using a low-cost USB digital microscope macro camera or a dedicated 5 megapixel USB iriscope. A trained image analysis model examines these images, together with symptoms and screen-time habits entered by the user, and predicts the possible condition and its level of risk. Each result is saved in a health history, so users can compare changes over time and take preventive steps early. The system also suggests diet and eye care habits that support eye health. If the condition appears serious, the application alerts the user and recommends a doctor and nearby eye hospitals. The platform is meant for early screening and awareness and does not replace a clinical diagnosis. By combining affordable image capture, prediction, history tracking, diet guidance and hospital recommendation in one application, the project aims to protect eye health and reduce avoidable surgeries."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "In today's digital era, continuous use of smartphones, laptops and desktop monitors has become part of daily work, education and entertainment. While digital devices improve productivity, long screen use strains the eyes and can lead to dry eye, digital eye strain, redness and eye fatigue. Many people dismiss these early symptoms as temporary tiredness until they grow into chronic problems that need costly treatment or even surgery. Most existing artificial intelligence applications in ophthalmology focus on serious conditions such as cataract, glaucoma and diabetic retinopathy, which usually need expensive hospital-grade equipment. There is a clear gap in accessible, everyday screening tools for minor screen-related eye problems at their earliest stage. To bridge this gap, Nethra Eye Care: AI-Based Early Screening and Prevention of Screen-Induced Eye Problems offers an affordable and non-invasive eye health monitoring platform. Using a low-cost USB 5MP iriscope or digital macro camera, the system captures magnified images of the external eye. Machine learning models analyse these images, along with symptoms and screen-time habits entered by the user, to estimate the possible condition and its level of risk. Beyond screening, Nethra Eye Care keeps a health history so users can compare results over time. Based on each result, it gives eye-healthy diet suggestions and simple care habits, such as regular screen breaks and blinking. When the risk appears high, the application alerts the user and recommends nearby eye hospitals and specialists, so that medical help is not delayed. The platform is designed for students, office workers and everyday screen users who may never visit an eye clinic until a problem becomes serious. It supports early screening and awareness and does not replace a clinical diagnosis. By moving eye care from treatment after damage to daily prevention, the project helps users protect their vision early and avoid preventable surgery."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The conceptual model of Nethra Eye Care follows an end-to-end pipeline of image acquisition, deep learning classification and preventive care delivery. First, external eye and iris images are captured using a USB 5MP iriscope or digital macro camera and preprocessed through noise reduction, contrast enhancement and region-of-interest cropping. Next, a Convolutional Neural Network using MobileNetV2 or EfficientNet transfer learning extracts features such as scleral redness, eyelid changes and surface irritation, and classifies minor screen-induced eye conditions with low computational cost. Symptoms and screen-time habits entered by the user support this prediction. The resulting risk level is stored in a relational health history database to track trends over time. Based on severity, a rule-based recommendation engine suggests eye-healthy diet and care habits for mild cases, while high-risk results trigger an alert that uses geolocation to recommend nearby eye hospitals and specialists, and every result is shown as screening support, not diagnosis."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "Nethra Eye Care is at an early stage, so no clinical results or user data are available yet. The expected output is an application in which a user can capture an eye image with a USB iriscope or macro camera, enter symptoms and screen-time habits, and receive a risk level, saved history, diet and care suggestions, and nearby hospital recommendations when the risk is high. Validation will first test the image model on a labelled dataset, reviewed and confirmed by an eye specialist, using accuracy, precision, recall and F1-score. It will also check that poor-quality images are rejected, that high-risk results always trigger an alert, that history is saved correctly and that every result is shown as screening support, not diagnosis. A small pilot with students and office workers will then measure usability, user satisfaction, consistency of repeated screenings and practical difficulties, such as room lighting, camera distance and handling."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "Nethra Eye Care uses emerging technologies in a layered design. A USB 5MP iriscope or digital macro camera captures eye images, which are preprocessed using computer vision. A Convolutional Neural Network with MobileNetV2 or EfficientNet transfer learning classifies the images and estimates risk, and lightweight deployment allows analysis on ordinary devices. A cross-platform mobile and web application, supported by a cloud backend, provides the user interface. A relational database stores health history, while a rule-based engine gives diet and care suggestions. Geolocation and mapping services recommend nearby eye hospitals, and encryption with consent-based access protects eye images and health data."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Screen use is now a daily part of study, work and entertainment, so minor eye problems can affect a large number of people. Nethra Eye Care can help users notice early signs of dryness, redness and strain before they become serious. Early awareness may reduce repeated clinic visits, avoidable treatment costs and time lost from work or study. Low-cost USB imaging devices can make regular screening affordable for students, office workers and families, and referrals to nearby eye hospitals can help serious cases reach a doctor sooner. The platform may also create demand for local eye clinics, device suppliers and digital health services. Socially, it can spread eye care awareness, encourage healthy screen habits such as regular breaks, support preventive care and make eye checks easier in areas with few specialists. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/nethra-eye-care-flow.jpg",
-     "alt": "Nethra Eye Care block diagram",
-     "size": 86
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "kannikantiyashmitha@gmail.com"
     ]
    ]
   },
