@@ -62,6 +62,7 @@ h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);marg
 .project .pg .step,.pg .step{text-align:center}
 .project header{border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:11px}
 .pg header .topcap{margin:6px 0 2px;text-align:center}
+.colfig{margin:4px 0 12px;break-inside:avoid}.colfig .zoom{display:block;margin:0;padding:0;border:0;background:none;width:100%}.colfig img{display:block;width:100%;height:auto;max-height:none}.colfig .cap{margin:4px 0 0;font-size:calc(var(--text)*.9);text-align:center}
 /* Two-page articles: a more compact opening so the article fits its two pages */
 .pg.short header h2{font-size:calc(var(--title)*.6);margin-bottom:4px}.pg.short header .dep{margin:10px 0 6px}.pg.short header .dek{font-size:calc(var(--intro)*.86);margin-bottom:6px}.pg.short .zoom.top img{max-height:236px}.pg.short .contact-end{padding:7px 12px;margin-top:8px}.pg.short .contact-end h3{margin:0 0 2px}.figrow{margin:0 0 10px}.figrow .cells{display:flex;gap:16px;align-items:flex-start}.figrow .cell{flex:1 1 0;min-width:0}.figrow .cell:first-child{flex-grow:1.55}.figrow .zoom{margin:0}.figrow .zoom img{width:100%;max-height:260px;object-fit:contain}.figrow .cap{margin:4px 0 0;font-size:calc(var(--text)*.92)}.pg.short header .topcap{margin:4px 0 0}.pg.short .figs .cap,.pg.short .infig .cap{margin:4px 0 0}.pg.short .figs{margin-bottom:6px}.pg.short .infig{margin-bottom:8px}
 .final-page .final{display:flex;flex-direction:column;gap:10px}.final-page .final .figs,.final-page .final .infig{margin:0}.final-page .final .contact-end{margin-top:6px}.final-page .zoom img{max-height:none}
@@ -128,7 +129,7 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-26a"></script>
+<script src="render.js?v=2026-12-26b"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;

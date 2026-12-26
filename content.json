@@ -335,7 +335,7 @@
      "label": "",
      "src": "images/nethra-eye-care-flow.jpg",
      "alt": "Nethra Eye Care block diagram",
-     "size": 92
+     "size": 86
     },
     "caption": ""
    },
@@ -1031,6 +1031,85 @@
     [
      "Contact",
      "vaiishnaviprathipati07@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "project-my41mtlt",
+   "pages": 2,
+   "sample": false,
+   "department": "Power plant engineering and artificial intelligence",
+   "title": "Burner tilt optimisation through hybrid GRNN-GA algorithms for minimum sprays in pulverised-coal boilers",
+   "subtitle": "Tilting a boiler’s burners can do much of the work of steam temperature control that otherwise costs efficiency. A hybrid neural network and genetic algorithm method looks for the tilt settings that need the least spray water.",
+   "authors": "Dr K.S. Madhavan",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "Steam temperature control with less attemperator spray",
+   "image": {
+    "src": "images/burner-tilt-figure-1.png",
+    "alt": "Furnace cross-sections showing the fireball position with burners tilted down, level and up",
+    "caption": "Figure 1. Burner tilt moves the fireball (schematic, not to scale)."
+   },
+   "sections": [
+    {
+     "heading": "The problem",
+     "paragraphs": [
+      "Pulverised-coal boilers must keep steam hot enough for efficiency, but not so hot that tubes suffer creep damage. The usual remedy for excess temperature is attemperator spray: water injected into the steam. It works, but at a price. Reheater spray bypasses the high-pressure turbine and worsens heat rate, while superheater spray also wastes available energy.",
+      "In a tangentially fired boiler there is another lever. Tilting the burner nozzles up moves the fireball towards the superheater and reheater; tilting them down increases heat absorption by the furnace walls. The difficulty is that the link between tilt and spray is nonlinear, and it shifts with coal, mills, excess air and load."
+     ]
+    },
+    {
+     "heading": "The innovative idea",
+     "paragraphs": [
+      "The idea is to learn that link from plant data, express it as a simple equation, and let an optimiser search it.",
+      "**1.** A General Regression Neural Network (GRNN) predicts reheater and superheater spray from burner tilt, excess air and unit load.",
+      "**2.** A quadratic curve, Spray = c·Tilt² + b·Tilt + a, is fitted to those predictions.",
+      "**3.** A Genetic Algorithm tunes the curve coefficients, four tilt points, excess air and load. It minimises the squared error against standard spray values, subject to a steam temperature limit of 545 °C with a 5 °C tolerance.",
+      "The quadratic curve is the bridge: it turns a data-driven model into something an engineer can read, check and build into a control system."
+     ]
+    },
+    {
+     "heading": "Results",
+     "paragraphs": [
+      "The study used the B6 mill combination, with standard spray values from BHEL Trichy.",
+      "• **Reheater spray:** fitness function (squared error) 12.156 before optimisation, 0.0293 after, a 99.8% reduction.",
+      "• **Superheater spray:** fitness function (squared error) 0.1441 before optimisation, 0.00259 after, a 98.2% reduction.",
+      "These figures measure how closely the curve matches the standard values, not the amount of spray water saved. After simulation, superheater outlet temperature settles near 540 °C for online tilts between −2.6° and +2.5°. The reheater is more sensitive, with one point reaching 546.5 °C, inside the tolerance band."
+     ]
+    },
+    {
+     "heading": "Why it matters",
+     "paragraphs": [
+      "The optimised settings could feed the tilt controller as a feed-forward bias, with temperature feedback as a trim and spray held in reserve for transients. This offers a route to better heat rate with no new pressure-part hardware.",
+      "Before plant use, the method needs validation on a larger data set, since each curve rests on only four points. One optimised reheater tilt, −29.6°, is probably beyond nozzle travel. A change of coal or mill combination also calls for retraining."
+     ]
+    },
+    {
+     "heading": "Acknowledgements",
+     "paragraphs": [
+      "I wish to thank Corp. R&D, BHEL & BHEL Trichy R&D for supporting the work."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "",
+    "caption": "",
+    "idea": null,
+    "flow": {
+     "label": "",
+     "src": "images/burner-tilt-figure-2.png",
+     "alt": "Flow from plant data through the GRNN and quadratic curve to the genetic algorithm with a temperature constraint",
+     "caption": "Figure 2. The hybrid GRNN and genetic algorithm method.",
+     "after": 1
+    }
+   },
+   "end": [
+    [
+     "Position",
+     "Addl. General Manager (Retd.), Corp. R&D, BHEL"
+    ],
+    [
+     "Visiting Professor",
+     "Vasavi College of Engineering, Hyderabad"
     ]
    ]
   },

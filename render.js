@@ -24,11 +24,14 @@
       ? `<button class="zoom bleed top" data-img="${k}image" aria-label="Enlarge: ${esc(P.title)} picture"><img src="${esc(P.image.src)}" alt="${esc(P.image.alt)}"${sz(P.image)}></button>${P.image.caption ? `<p class="cap topcap">${esc(P.image.caption)}</p>` : ''}`
       : pic(P.image, 'pic bleed', ` data-img="${k}image"`);
     const F = P.figures;
+    // A figure placed inside the text (after a given section), at column width, with its caption: as in the author's document
+    const inl = F?.flow?.src && Number.isInteger(F.flow.after) ? F.flow : null;
+    const inlineFig = inl ? `<figure class="colfig"><button class="zoom" data-img="${k}figures.flow" aria-label="Enlarge: ${esc(inl.caption || 'figure')}"><img src="${esc(inl.src)}" alt="${esc(inl.alt)}"${sz(inl)}></button>${inl.caption ? `<figcaption class="cap">${esc(inl.caption)}</figcaption>` : ''}</figure>` : '';
     // A two-page article with two figures shows them side by side, each with its caption
     const cell = (f, slot) => `<div class="cell"><button class="zoom" data-img="${k}figures.${slot}" aria-label="Enlarge: ${esc(f.caption || f.label || 'figure')}"><img src="${esc(f.src)}" alt="${esc(f.alt)}"${sz(f)}></button>${f.caption ? `<p class="cap">${esc(f.caption)}</p>` : ''}</div>`;
     const row = P.pages === 2 && F?.idea?.src && F?.flow?.src ? `
   <div class="figrow" data-top="2">${F.heading ? `<h3>${esc(F.heading)}</h3>` : ''}<div class="cells">${cell(F.idea, 'idea')}${cell(F.flow, 'flow')}</div>${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
-    const figs = row ? row : F && (F.idea?.src || F.flow?.src) ? `
+    const figs = row ? row : inl && !F.idea?.src ? '' : F && (F.idea?.src || F.flow?.src) ? `
   <div class="figs" data-top="${P.pages || 2}">${F.heading === '' ? '' : `<h3>${esc(F.heading || 'From Imagination to Implementation')}</h3>`}
     ${F.idea?.src ? `${F.idea.label === '' ? '' : `<p class="step">${esc(F.idea.label || 'Imagination')}</p>`}<button class="zoom" data-img="${k}figures.idea" aria-label="Enlarge: ${esc(F.idea.label || 'Imagination')}"><img src="${esc(F.idea.src)}" alt="${esc(F.idea.alt)}"${sz(F.idea)}></button>${F.idea.caption ? `<p class="cap">${esc(F.idea.caption)}</p>` : ''}` : ''}</div>
   <div class="infig" data-top="${P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" data-img="${k}figures.flow" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"${sz(F.flow)}></button>${F.flow.caption ? `<p class="cap">${esc(F.flow.caption)}</p>` : ''}` : ''}
@@ -39,7 +42,7 @@
 <article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}${(al => al === 'left' || al === 'justify' ? ` data-align="${al}"` : '')(P.align || P.locked?.bodyAlign)}${P.locked ? ` data-locked=""${+P.locked.textSize ? ` data-size="${+P.locked.textSize}"` : ''}` : ''}>
   <header>${head}
   <span class="dep"${K(k + 'department')}>${esc(P.department)}</span><h2${K(k + 'title')}>${esc(P.title)}</h2><p class="dek"${K(k + 'subtitle')}>${esc(P.subtitle)}</p></header>${figs}
-  ${(P.sections || []).map((s, j) => `${s.heading ? `<h3${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>` : ''}${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}`).join('\n  ')}
+  ${(P.sections || []).map((s, j) => `${s.heading ? `<h3${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>` : ''}${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}${inl && inl.after === j ? inlineFig : ''}`).join('\n  ')}
   ${end.length ? `<div class="end contact-end"><h3>Contact</h3><dl>${end.map(r => `<dt>${esc(r[0])}</dt><dd${K(r[2])}>${esc(r[1])}</dd>`).join('')}</dl></div>` : ''}
 </article>`;
   }
