@@ -303,7 +303,7 @@
    "end": [
     [
      "Phone",
-     "8331942954"
+     ""
     ],
     [
      "Email",
@@ -454,6 +454,221 @@
     "caption": ""
    },
    "end": []
+  },
+  {
+   "id": "bioferment-ai",
+   "pages": 4,
+   "sample": false,
+   "department": "Food technology and artificial intelligence",
+   "title": "BioFerment AI",
+   "subtitle": "AI-Powered Smart Fermentation Monitoring and Prediction",
+   "authors": "Dey Balaji Raju Chakravaram",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/bioferment-ai-image-2.jpg",
+    "alt": "BioFerment AI main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Fermentation is widely used in food and beverage production, yet its progress is often monitored through periodic manual checks. These checks can miss rapid process changes and make endpoint estimation inconsistent. BioFerment AI is a proposed smart monitoring system that combines sensor readings, such as temperature, pH and a fermentation-activity proxy, with time-stamped data logging and machine-learning based analysis. The workflow cleans incoming readings, extracts trends, identifies unusual patterns and estimates the fermentation stage and remaining time when a suitable labelled training dataset is available. A dashboard can display live trends, process status and configurable alerts to support timely operator decisions. The system is a decision-support tool and does not replace validated recipes, laboratory testing or food-safety controls. No experimental dataset or measured prototype results are available yet, so performance is to be established through controlled trials using prediction error, stage-classification F1-score and alert latency. The intended outcome is more consistent, observable and data-informed fermentation management."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Fermentation is influenced by several interacting factors, including temperature, acidity, and microbial activity, which continuously change throughout the process and require regular monitoring. Traditional manual monitoring is labour-intensive and may result in delayed detection of process deviations and inaccurate identification of fermentation endpoints. To overcome these challenges, BioFerment AI is proposed as a low-cost, intelligent fermentation monitoring system that continuously records temperature, pH, and activity-proxy readings at regular intervals and displays real-time values and historical trends through a user-friendly dashboard. Using trained and validated machine learning models, the system aims to predict the current fermentation stage and estimate the remaining fermentation time while generating alerts whenever sensor readings exceed predefined process limits. The system integrates multiple sensors with a microcontroller to collect fermentation data and transmit it to the monitoring application. The collected readings are stored as time-series data, allowing users to observe changes throughout different fermentation stages. Historical data can also be used to train and improve prediction models, helping the system recognize patterns associated with normal and abnormal fermentation conditions. The dashboard provides graphical representations of sensor readings, fermentation progress and predicted completion time, making the monitoring process easier to understand. Users can also configure suitable threshold values based on the type of fermentation and receive notifications when readings move outside the desired range. This helps reduce the need for continuous manual observation and supports more consistent fermentation conditions. The proposed system can be applied in dairy and cultured-food production, such as yogurt and cultured milk fermentation, as well as beverage production involving kombucha, vinegar and other fermented drinks. Additionally, it provides small-scale producers with an affordable monitoring solution and enables research and educational laboratories to collect consistent time-series data for experiments and academic projects. By combining sensor-based monitoring, machine learning predictions and automated alerts, BioFerment AI aims to improve process visibility, reduce monitoring effort and support better decision-making during fermentation."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The system follows an end-to-end flow from the physical process to sensing, analytics and operator action. Calibrated sensors send readings to a controller, and time-stamped records are checked and stored. The model workflow has five steps: acquire sensor values with a timestamp; validate them through range checks and missing-value handling; prepare the data by smoothing signals and building trend features; infer the stage and remaining time and apply anomaly rules; and respond by displaying status and triggering alerts. The inputs are temperature, pH, time since batch start and an optional activity proxy such as CO₂ or mass change. A feedback path supports sensor checks and model improvement. The interface also allows operators to compare readings with expected ranges and review batch history. Each value is linked to its time and batch, helping users trace changes, investigate causes, and make informed adjustments while maintaining a record for review."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "BioFerment AI is a proposed prototype, so no measured results are available yet. Time prediction will be evaluated using mean absolute error (MAE) and root mean square error (RMSE), where lower error means a closer endpoint estimate. The stage classifier will be assessed with precision, recall and F1-score. Anomaly detection will be checked through recall and false-alarm rate, and system response through alert latency and data uptime. Multiple batches with trusted stage or endpoint labels will be collected and split by batch for validation. Predictions will be accepted only if they outperform a simple time-based or threshold-based baseline on unseen batches. Trend plots are expected to reveal process drift earlier than isolated manual readings."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The application is organised as a connected pipeline. The sensor layer measures temperature, pH and fermentation activity. An edge or IoT microcontroller time-stamps and transmits the readings, with a local buffer and data quality check. The data and AI layer cleans the data, builds features, makes predictions and detects anomalies. Process thresholds and trend rules form the baseline, and a Random Forest or gradient-boosted model trained on labelled batches is the machine-learning option. The dashboard presents trends, status and alerts. Sensor selection and connectivity depend on the chosen fermentation setup. Communication may use wired connections or wireless protocols, depending on vessel location and network availability. Secure storage, access controls, and backups can protect batch records. The design should support sensor recalibration, component replacement, and software updates without disrupting monitoring reliably."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "BioFerment AI can give operators better visibility of the process, more consistent records and earlier attention to deviations. It can reduce reliance on isolated manual observations, subject to sensor calibration and validation on real batches. Future work includes building and testing a sensor prototype with calibrated probes, collecting labelled data across recipes, batches and conditions, and comparing machine-learning models with transparent rule-based baselines. Mobile notifications, cloud history and multi-vessel support can then be added, with predictions validated by domain experts and laboratory measurements. The goal is to turn fermentation measurements into timely, interpretable information for the person managing the process. For small producers, improved monitoring may help limit batch losses and use staff time efficiently, although savings must be confirmed through trials. Consistent records can support training, quality discussions, and process improvement, while alerts may help operators respond promptly."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/bioferment-ai-idea.png",
+     "alt": "BioFerment AI: the idea"
+    },
+    "flow": {
+     "label": "Implementation",
+     "src": "images/bioferment-ai-workflow.png",
+     "alt": "BioFerment AI: how it works",
+     "size": 100
+    },
+    "caption": "Illustrative prototype and work flow of BioFerment AI"
+   },
+   "end": [
+    [
+     "Contact",
+     "deybalaji2@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "q-mind",
+   "pages": 4,
+   "sample": false,
+   "department": "Human–computer interaction and quantum computing",
+   "title": "Q-Mind",
+   "subtitle": "Beyond Wearables, A Quantum-Assisted Multi-Agent Framework for Human Intention Prediction Systems",
+   "authors": "Bolem Jaichandu",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/q-mind-image-2.jpg",
+    "alt": "Q-Mind main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Q-MIND introduces a proposed approach to human–computer interaction in which digital systems estimate a person’s next possible action without requiring a wearable device, implanted chip, or deliberate command. Instead of attempting to read thoughts, the framework analyses consented signals, including movement, posture, object interaction, interface activity, and broader environmental context. The innovation combines five elements. First, non-wearable multimodal perception gathers relevant information from approved ambient sensors and connected environments. Second, temporal artificial intelligence models identify patterns and rank possible next actions. Third, a multi-agent architecture distributes tasks among specialist agents responsible for perception, behaviour analysis, context reasoning, intention prediction, privacy checking, explanation, and response planning. An orchestrator coordinates their outputs. Fourth, quantum and quantum-inspired techniques are investigated for selected representation or optimization tasks, with results compared against classical methods. Fifth, a confidence-gated response mechanism ensures that assistance is offered or performed only when user permissions and safety conditions are satisfied. Q-MIND’s distinctive contribution is therefore not a claim of mind reading or guaranteed quantum advantage. It is an integrated research framework connecting non-wearable sensing, collaborative AI agents, carefully scoped quantum experimentation, explainable predictions, and human control. The concept aims to make future technology more responsive while remaining transparent and safe."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Human–computer interaction has traditionally depended on explicit commands such as typing, speaking, touching a screen, or pressing a control. Although these methods remain essential, emerging applications increasingly require systems that can understand context and respond before users complete every interaction. Smart homes, assistive technologies, autonomous robots, and adaptive workplaces could benefit from anticipating a person’s likely next action. Such anticipation may reduce repetitive input, improve accessibility, and support smoother collaboration between people and machines. Human intention, however, is not directly observable. A person’s movement or behaviour can have several meanings, depending on the surrounding situation, personal preferences, and immediate goals. A responsible prediction system must therefore interpret multiple signals over time, consider context, and communicate uncertainty rather than presenting an estimate as a fact. It must also avoid intrusive monitoring and preserve the individual’s right to choose whether assistance is provided. Q-MIND explores this challenge through a proposed combination of multimodal sensing, advanced artificial intelligence, multi-agent coordination, and experimental quantum-assisted computation. Unlike wearable-based approaches, its core concept investigates whether approved environmental and interaction signals can support useful predictions without requiring devices attached to the body. Possible inputs may include movement captured by permitted ambient sensors, posture, object activity, interface interactions, and contextual information. The framework further introduces multiple specialized AI agents rather than relying on a single model to perform every task. These agents can examine observations, interpret context, estimate possible intentions, review privacy requirements, explain predictions, and recommend suitable responses. A coordinating agent combines their findings before any action is considered. Q-MIND is a future research direction, not a completed or scientifically validated product. Its development requires controlled experiments, reliable datasets, transparent evaluation, and strong safeguards. The central objective is to explore more intuitive human–machine interaction while keeping prediction probabilistic, assistance permission-based, and people firmly in control."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The proposed Q-MIND model follows a sequence of connected stages. First, a sensing layer collects approved non-wearable signals from the surrounding environment, such as movement, posture, object interaction, and interface activity. A preprocessing stage filters noise, aligns observations over time, and extracts relevant features. Second, a multimodal intelligence layer uses temporal AI models to identify behavioural patterns and estimate a probability distribution over possible next actions. Third, specialist agents examine different aspects of the estimate. Perception and Behaviour Agents interpret observations; a Context Agent considers the environment; an Intention Agent ranks possible actions; and Privacy and Explainability Agents review permissions and provide understandable reasons. A central orchestrator coordinates these agents and flags disagreement. A Quantum Experiment Agent evaluates selected quantum or quantum-inspired optimization methods without assuming an advantage. Finally, a response planner checks confidence, user preferences, authorization, and risk. It may offer a suggestion or perform a permitted low-risk action."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "Validation should follow a phased approach, starting with simulations and progressing to controlled studies when initial results are promising. Researchers should use public datasets and consent-based recordings to test classical AI models and compare single-signal and multimodal approaches. Performance should be assessed using prediction accuracy, F1-score, latency, reliability, safety and resource consumption. Quantum-assisted methods should be tested on specific tasks and compared fairly with classical alternatives. Finally, voluntary user studies can evaluate usability, trust, accessibility and user control."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "Q-MIND can be developed as a software platform. Ambient sensors and approved connected devices provide input to a preprocessing service, while Python-based machine-learning components perform feature extraction and temporal prediction. Transformer or recurrent models may analyse sequences of observations. A multi-agent orchestration framework coordinates specialist agents through messages and records their decisions. Quantum experiments can be implemented with tools such as Qiskit or PennyLane, using simulators or hardware where suitable. A web dashboard may display signal status, prediction probabilities, explanations, and system alerts. Secure storage, encryption, access controls, consent management, and data-retention limits should be built into the platform early."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "If developed and validated responsibly, Q-MIND could create opportunities across assistive technology, smart environments, robotics, and healthcare support. Context-aware interfaces may reduce the number of repetitive commands required to operate digital systems. Potential economic benefits include productivity and innovation in intelligent sensing, AI software, robotics, and privacy-preserving computing. However, these benefits remain prospective.",
+      "The social implications require attention. Systems that infer actions could create risks of surveillance, biased predictions, misinterpretation, or unwanted automation. Users must understand what is being sensed, be able to withdraw consent, and retain control over consequential decisions. Data should be minimized, protected, and retained only as long as necessary. Predictions should be presented as uncertain estimates, with human confirmation required for sensitive actions. Inclusive testing must consider different abilities, environments, and patterns of movement. With transparent governance and meaningful oversight, Q-MIND could contribute to more supportive human–machine interaction without treating prediction as permission."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": null,
+    "flow": {
+     "label": "",
+     "src": "images/q-mind-diagram.png",
+     "alt": "Q-Mind block diagram",
+     "size": 100
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "bolemjaichandu@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "project-my1e7kpq",
+   "pages": 4,
+   "sample": false,
+   "department": "Rural empowerment and digital technology",
+   "title": "Women Empowerment",
+   "subtitle": "Empowering Women, Supporting Farmers and Connecting Communities Through Technology",
+   "authors": "Prathipati Vaishnavi",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/women-empowerment-image-2.jpg",
+    "alt": "Women Empowerment main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Women Empowerment is an integrated digital platform designed to empower women, support farmers, and connect local communities with customers through technology. The project aims to address common challenges such as limited employment opportunities, lack of market access, and difficulties in using digital applications. The platform provides separate facilities for customers, skilled individuals, and farmers through role-based access. Skilled women and other individuals can register, create profiles, display their skills, and receive service requests from customers. Farmers can list their agricultural and organic products with images, prices, and available quantities. Customers can easily search for services and products and place requests through the application. An important feature of Women Empowerment is its voice-based interaction system. It aims to help users who face difficulties with typing and navigating mobile applications. Through multilingual voice assistance, users can interact with the platform and receive information in their preferred language. The application also aims to provide service booking, product ordering, notifications, and order tracking facilities. These features help users manage their activities conveniently. Women Empowerment focuses on creating income opportunities for women, improving farmers’ market access, encouraging local businesses, and promoting digital inclusion. By bringing skills, agriculture, and technology together, the platform aims to support rural development and community growth."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "In today’s digital world, technology plays an important role in improving employment opportunities, agricultural development, and communication. However, many skilled individuals and farmers still face difficulties in reaching potential customers and accessing better markets. Women with skills such as tailoring, handicrafts, cooking, and other services often depend on personal contacts to find work. Similarly, farmers may depend on traditional markets and intermediaries to sell their agricultural products. These challenges can limit their income opportunities and business growth. Women Empowerment is an integrated digital platform designed to address these problems by connecting skilled individuals, farmers, and customers through a single mobile application. The main objective of the project is to create better opportunities for local communities by bringing skill-based services and agricultural product marketing together. Through Women Empowerment, skilled individuals can register, create personal profiles, display their skills, and receive service requests from customers. Farmers can list their agricultural and organic products by adding product images, prices, and available quantities. Customers can search for required services and products, view the available details, and place requests through the application. One of the important features of Women Empowerment is its voice-based interaction system. Many farmers and rural users may find typing and navigating mobile applications difficult. To reduce this problem, the platform aims to support voice-based registration, form filling, searching, and application usage. Its multilingual conversational assistant is designed to allow users to ask questions and receive understandable responses in their preferred language. The application also includes role-based access, service request management, product ordering, notifications, and order tracking facilities. These features help users manage their activities in an organized manner. Overall, Women Empowerment aims to promote women’s empowerment, support farmers, improve digital accessibility, and encourage local economic development. It brings people, skills, agricultural products, and technology together to create opportunities for shared growth."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The conceptual model of Women Empowerment is based on an integrated digital platform that connects customers, skilled individuals, and farmers. The process begins with user registration through voice or text input, followed by language selection and role-based authentication. After registration, users can access their respective dashboards. Skilled individuals can create profiles, add their skills, and manage service requests. Farmers can upload details of their agricultural and organic products, including images, prices, and available quantities. Customers can search for required services and products through the marketplace.A voice-based AI assistant helps users interact with the application by understanding spoken questions and providing responses in their preferred language. The platform also supports service bookings, product ordering, notifications, and order tracking. The model combines user registration, marketplace services, voice assistance, and request management into one application. It aims to make digital services more accessible and create better opportunities for women, farmers, and local communities."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "The Women Empowerment prototype can be evaluated through functional testing of its major application modules. Registration testing checks whether users can create accounts using text and voice-based inputs. Language testing verifies whether users can interact with the application in their selected language. Marketplace testing checks whether skilled-person profiles and agricultural products are displayed correctly during searches. Product listing testing verifies the display of product images, prices, and available quantities. Service booking testing examines whether customers can send requests and skilled individuals can accept or reject them. Order management testing checks whether product orders are recorded and their status is displayed correctly. Tracking validation verifies whether status updates are visible to customers. Voice assistant testing evaluates speech recognition and the relevance of responses to user questionsThese validation activities help identify functional errors, usability issues, and areas that need improvement. They also help assess the application’s ability to support women, farmers, and customers through a common digital platform."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "Women Empowerment uses modern digital technologies to improve accessibility and communication. Artificial Intelligence (AI) supports the conversational assistant by providing relevant responses to user queries. Speech Recognition technology allows users to interact with the application through voice commands instead of typing. Natural Language Processing (NLP) helps understand spoken and written questions. Multilingual technology supports communication in regional languages, making the platform easier for rural users. Mobile application technology provides access to skill-based services and agricultural products. Cloud-based data management can be used to store and organize user profiles, product details, service requests, and order information. Together, these technologies support an accessible digital platform."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Women Empowerment aims to create positive economic and social changes by connecting skilled individuals, farmers, and customers through a common digital platform. Economically, it can provide additional income opportunities for women by helping them showcase their skills and reach more customers. Farmers can benefit from displaying their agricultural and organic products online, improving their visibility and access to potential buyers. This can also encourage local businesses and small entrepreneurs to grow. Socially, Women Empowerment promotes women’s empowerment by supporting independent work and financial participation. Its voice-based and multilingual features aim to make digital services easier to access for farmers and rural communities, especially those who face difficulties with typing or using mobile applications. The platform also encourages the recognition of local skills and supports connections between producers and consumers. Overall, Women Empowerment aims to promote digital inclusion, rural development, self-employment, and community growth through technology."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": null,
+    "flow": {
+     "label": "Implementation",
+     "src": "images/women-empowerment-flow-2.jpg",
+     "alt": "Women Empowerment: how it works",
+     "size": 65
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "vaiishnaviprathipati07@gmail.com"
+    ]
+   ]
   },
   {
    "id": "her-echo",
@@ -623,151 +838,6 @@
     [
      "Contact",
      "kannikantiyashmitha@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "bioferment-ai",
-   "pages": 4,
-   "sample": false,
-   "department": "Food technology and artificial intelligence",
-   "title": "BioFerment AI",
-   "subtitle": "AI-Powered Smart Fermentation Monitoring and Prediction",
-   "authors": "Dey Balaji Raju Chakravaram",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/bioferment-ai-image-2.jpg",
-    "alt": "BioFerment AI main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Fermentation is widely used in food and beverage production, yet its progress is often monitored through periodic manual checks. These checks can miss rapid process changes and make endpoint estimation inconsistent. BioFerment AI is a proposed smart monitoring system that combines sensor readings, such as temperature, pH and a fermentation-activity proxy, with time-stamped data logging and machine-learning based analysis. The workflow cleans incoming readings, extracts trends, identifies unusual patterns and estimates the fermentation stage and remaining time when a suitable labelled training dataset is available. A dashboard can display live trends, process status and configurable alerts to support timely operator decisions. The system is a decision-support tool and does not replace validated recipes, laboratory testing or food-safety controls. No experimental dataset or measured prototype results are available yet, so performance is to be established through controlled trials using prediction error, stage-classification F1-score and alert latency. The intended outcome is more consistent, observable and data-informed fermentation management."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Fermentation is influenced by several interacting factors, including temperature, acidity, and microbial activity, which continuously change throughout the process and require regular monitoring. Traditional manual monitoring is labour-intensive and may result in delayed detection of process deviations and inaccurate identification of fermentation endpoints. To overcome these challenges, BioFerment AI is proposed as a low-cost, intelligent fermentation monitoring system that continuously records temperature, pH, and activity-proxy readings at regular intervals and displays real-time values and historical trends through a user-friendly dashboard. Using trained and validated machine learning models, the system aims to predict the current fermentation stage and estimate the remaining fermentation time while generating alerts whenever sensor readings exceed predefined process limits. The system integrates multiple sensors with a microcontroller to collect fermentation data and transmit it to the monitoring application. The collected readings are stored as time-series data, allowing users to observe changes throughout different fermentation stages. Historical data can also be used to train and improve prediction models, helping the system recognize patterns associated with normal and abnormal fermentation conditions. The dashboard provides graphical representations of sensor readings, fermentation progress and predicted completion time, making the monitoring process easier to understand. Users can also configure suitable threshold values based on the type of fermentation and receive notifications when readings move outside the desired range. This helps reduce the need for continuous manual observation and supports more consistent fermentation conditions. The proposed system can be applied in dairy and cultured-food production, such as yogurt and cultured milk fermentation, as well as beverage production involving kombucha, vinegar and other fermented drinks. Additionally, it provides small-scale producers with an affordable monitoring solution and enables research and educational laboratories to collect consistent time-series data for experiments and academic projects. By combining sensor-based monitoring, machine learning predictions and automated alerts, BioFerment AI aims to improve process visibility, reduce monitoring effort and support better decision-making during fermentation."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The system follows an end-to-end flow from the physical process to sensing, analytics and operator action. Calibrated sensors send readings to a controller, and time-stamped records are checked and stored. The model workflow has five steps: acquire sensor values with a timestamp; validate them through range checks and missing-value handling; prepare the data by smoothing signals and building trend features; infer the stage and remaining time and apply anomaly rules; and respond by displaying status and triggering alerts. The inputs are temperature, pH, time since batch start and an optional activity proxy such as CO₂ or mass change. A feedback path supports sensor checks and model improvement. The interface also allows operators to compare readings with expected ranges and review batch history. Each value is linked to its time and batch, helping users trace changes, investigate causes, and make informed adjustments while maintaining a record for review."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "BioFerment AI is a proposed prototype, so no measured results are available yet. Time prediction will be evaluated using mean absolute error (MAE) and root mean square error (RMSE), where lower error means a closer endpoint estimate. The stage classifier will be assessed with precision, recall and F1-score. Anomaly detection will be checked through recall and false-alarm rate, and system response through alert latency and data uptime. Multiple batches with trusted stage or endpoint labels will be collected and split by batch for validation. Predictions will be accepted only if they outperform a simple time-based or threshold-based baseline on unseen batches. Trend plots are expected to reveal process drift earlier than isolated manual readings."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "The application is organised as a connected pipeline. The sensor layer measures temperature, pH and fermentation activity. An edge or IoT microcontroller time-stamps and transmits the readings, with a local buffer and data quality check. The data and AI layer cleans the data, builds features, makes predictions and detects anomalies. Process thresholds and trend rules form the baseline, and a Random Forest or gradient-boosted model trained on labelled batches is the machine-learning option. The dashboard presents trends, status and alerts. Sensor selection and connectivity depend on the chosen fermentation setup. Communication may use wired connections or wireless protocols, depending on vessel location and network availability. Secure storage, access controls, and backups can protect batch records. The design should support sensor recalibration, component replacement, and software updates without disrupting monitoring reliably."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "BioFerment AI can give operators better visibility of the process, more consistent records and earlier attention to deviations. It can reduce reliance on isolated manual observations, subject to sensor calibration and validation on real batches. Future work includes building and testing a sensor prototype with calibrated probes, collecting labelled data across recipes, batches and conditions, and comparing machine-learning models with transparent rule-based baselines. Mobile notifications, cloud history and multi-vessel support can then be added, with predictions validated by domain experts and laboratory measurements. The goal is to turn fermentation measurements into timely, interpretable information for the person managing the process. For small producers, improved monitoring may help limit batch losses and use staff time efficiently, although savings must be confirmed through trials. Consistent records can support training, quality discussions, and process improvement, while alerts may help operators respond promptly."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/bioferment-ai-idea.png",
-     "alt": "BioFerment AI: the idea"
-    },
-    "flow": {
-     "label": "Implementation",
-     "src": "images/bioferment-ai-workflow.png",
-     "alt": "BioFerment AI: how it works",
-     "size": 100
-    },
-    "caption": "Illustrative prototype and work flow of BioFerment AI"
-   },
-   "end": [
-    [
-     "Contact",
-     "deybalaji2@gmail.com"
-    ]
-   ]
-  },
-  {
-   "id": "q-mind",
-   "pages": 4,
-   "sample": false,
-   "department": "Human–computer interaction and quantum computing",
-   "title": "Q-Mind",
-   "subtitle": "Beyond Wearables, A Quantum-Assisted Multi-Agent Framework for Human Intention Prediction Systems",
-   "authors": "Bolem Jaichandu",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/q-mind-main.jpg",
-    "alt": "Q-Mind main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Q-MIND introduces a proposed approach to human–computer interaction in which digital systems estimate a person’s next possible action without requiring a wearable device, implanted chip, or deliberate command. Instead of attempting to read thoughts, the framework analyses consented signals, including movement, posture, object interaction, interface activity, and broader environmental context. The innovation combines five elements. First, non-wearable multimodal perception gathers relevant information from approved ambient sensors and connected environments. Second, temporal artificial intelligence models identify patterns and rank possible next actions. Third, a multi-agent architecture distributes tasks among specialist agents responsible for perception, behaviour analysis, context reasoning, intention prediction, privacy checking, explanation, and response planning. An orchestrator coordinates their outputs. Fourth, quantum and quantum-inspired techniques are investigated for selected representation or optimization tasks, with results compared against classical methods. Fifth, a confidence-gated response mechanism ensures that assistance is offered or performed only when user permissions and safety conditions are satisfied. Q-MIND’s distinctive contribution is therefore not a claim of mind reading or guaranteed quantum advantage. It is an integrated research framework connecting non-wearable sensing, collaborative AI agents, carefully scoped quantum experimentation, explainable predictions, and human control. The concept aims to make future technology more responsive while remaining transparent and safe."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Human–computer interaction has traditionally depended on explicit commands such as typing, speaking, touching a screen, or pressing a control. Although these methods remain essential, emerging applications increasingly require systems that can understand context and respond before users complete every interaction. Smart homes, assistive technologies, autonomous robots, and adaptive workplaces could benefit from anticipating a person’s likely next action. Such anticipation may reduce repetitive input, improve accessibility, and support smoother collaboration between people and machines. Human intention, however, is not directly observable. A person’s movement or behaviour can have several meanings, depending on the surrounding situation, personal preferences, and immediate goals. A responsible prediction system must therefore interpret multiple signals over time, consider context, and communicate uncertainty rather than presenting an estimate as a fact. It must also avoid intrusive monitoring and preserve the individual’s right to choose whether assistance is provided. Q-MIND explores this challenge through a proposed combination of multimodal sensing, advanced artificial intelligence, multi-agent coordination, and experimental quantum-assisted computation. Unlike wearable-based approaches, its core concept investigates whether approved environmental and interaction signals can support useful predictions without requiring devices attached to the body. Possible inputs may include movement captured by permitted ambient sensors, posture, object activity, interface interactions, and contextual information. The framework further introduces multiple specialized AI agents rather than relying on a single model to perform every task. These agents can examine observations, interpret context, estimate possible intentions, review privacy requirements, explain predictions, and recommend suitable responses. A coordinating agent combines their findings before any action is considered. Q-MIND is a future research direction, not a completed or scientifically validated product. Its development requires controlled experiments, reliable datasets, transparent evaluation, and strong safeguards. The central objective is to explore more intuitive human–machine interaction while keeping prediction probabilistic, assistance permission-based, and people firmly in control."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The proposed Q-MIND model follows a sequence of connected stages. First, a sensing layer collects approved non-wearable signals from the surrounding environment, such as movement, posture, object interaction, and interface activity. A preprocessing stage filters noise, aligns observations over time, and extracts relevant features. Second, a multimodal intelligence layer uses temporal AI models to identify behavioural patterns and estimate a probability distribution over possible next actions. Third, specialist agents examine different aspects of the estimate. Perception and Behaviour Agents interpret observations; a Context Agent considers the environment; an Intention Agent ranks possible actions; and Privacy and Explainability Agents review permissions and provide understandable reasons. A central orchestrator coordinates these agents and flags disagreement. A Quantum Experiment Agent evaluates selected quantum or quantum-inspired optimization methods without assuming an advantage. Finally, a response planner checks confidence, user preferences, authorization, and risk. It may offer a suggestion or perform a permitted low-risk action."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "Validation should follow a phased approach, starting with simulations and progressing to controlled studies when initial results are promising. Researchers should use public datasets and consent-based recordings to test classical AI models and compare single-signal and multimodal approaches. Performance should be assessed using prediction accuracy, F1-score, latency, reliability, safety and resource consumption. Quantum-assisted methods should be tested on specific tasks and compared fairly with classical alternatives. Finally, voluntary user studies can evaluate usability, trust, accessibility and user control."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "Q-MIND can be developed as a software platform. Ambient sensors and approved connected devices provide input to a preprocessing service, while Python-based machine-learning components perform feature extraction and temporal prediction. Transformer or recurrent models may analyse sequences of observations. A multi-agent orchestration framework coordinates specialist agents through messages and records their decisions. Quantum experiments can be implemented with tools such as Qiskit or PennyLane, using simulators or hardware where suitable. A web dashboard may display signal status, prediction probabilities, explanations, and system alerts. Secure storage, encryption, access controls, consent management, and data-retention limits should be built into the platform early."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "If developed and validated responsibly, Q-MIND could create opportunities across assistive technology, smart environments, robotics, and healthcare support. Context-aware interfaces may reduce the number of repetitive commands required to operate digital systems. Potential economic benefits include productivity and innovation in intelligent sensing, AI software, robotics, and privacy-preserving computing. However, these benefits remain prospective.",
-      "The social implications require attention. Systems that infer actions could create risks of surveillance, biased predictions, misinterpretation, or unwanted automation. Users must understand what is being sensed, be able to withdraw consent, and retain control over consequential decisions. Data should be minimized, protected, and retained only as long as necessary. Predictions should be presented as uncertain estimates, with human confirmation required for sensitive actions. Inclusive testing must consider different abilities, environments, and patterns of movement. With transparent governance and meaningful oversight, Q-MIND could contribute to more supportive human–machine interaction without treating prediction as permission."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/q-mind-diagram.png",
-     "alt": "Q-Mind block diagram",
-     "size": 100
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "bolemjaichandu@gmail.com"
     ]
    ]
   },
@@ -1109,81 +1179,6 @@
    ],
    "figures": null,
    "end": []
-  },
-  {
-   "id": "project-my1e7kpq",
-   "pages": 4,
-   "sample": false,
-   "department": "Rural empowerment and digital technology",
-   "title": "Women Empowerment",
-   "subtitle": "Empowering Women, Supporting Farmers and Connecting Communities Through Technology",
-   "authors": "Prathipati Vaishnavi",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/women-empowerment-image.jpg",
-    "alt": "Women Empowerment main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Women Empowerment is an integrated digital platform designed to empower women, support farmers, and connect local communities with customers through technology. The project aims to address common challenges such as limited employment opportunities, lack of market access, and difficulties in using digital applications. The platform provides separate facilities for customers, skilled individuals, and farmers through role-based access. Skilled women and other individuals can register, create profiles, display their skills, and receive service requests from customers. Farmers can list their agricultural and organic products with images, prices, and available quantities. Customers can easily search for services and products and place requests through the application. An important feature of Women Empowerment is its voice-based interaction system. It aims to help users who face difficulties with typing and navigating mobile applications. Through multilingual voice assistance, users can interact with the platform and receive information in their preferred language. The application also aims to provide service booking, product ordering, notifications, and order tracking facilities. These features help users manage their activities conveniently. Women Empowerment focuses on creating income opportunities for women, improving farmers’ market access, encouraging local businesses, and promoting digital inclusion. By bringing skills, agriculture, and technology together, the platform aims to support rural development and community growth."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "In today’s digital world, technology plays an important role in improving employment opportunities, agricultural development, and communication. However, many skilled individuals and farmers still face difficulties in reaching potential customers and accessing better markets. Women with skills such as tailoring, handicrafts, cooking, and other services often depend on personal contacts to find work. Similarly, farmers may depend on traditional markets and intermediaries to sell their agricultural products. These challenges can limit their income opportunities and business growth. Women Empowerment is an integrated digital platform designed to address these problems by connecting skilled individuals, farmers, and customers through a single mobile application. The main objective of the project is to create better opportunities for local communities by bringing skill-based services and agricultural product marketing together. Through Women Empowerment, skilled individuals can register, create personal profiles, display their skills, and receive service requests from customers. Farmers can list their agricultural and organic products by adding product images, prices, and available quantities. Customers can search for required services and products, view the available details, and place requests through the application. One of the important features of Women Empowerment is its voice-based interaction system. Many farmers and rural users may find typing and navigating mobile applications difficult. To reduce this problem, the platform aims to support voice-based registration, form filling, searching, and application usage. Its multilingual conversational assistant is designed to allow users to ask questions and receive understandable responses in their preferred language. The application also includes role-based access, service request management, product ordering, notifications, and order tracking facilities. These features help users manage their activities in an organized manner. Overall, Women Empowerment aims to promote women’s empowerment, support farmers, improve digital accessibility, and encourage local economic development. It brings people, skills, agricultural products, and technology together to create opportunities for shared growth."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "The conceptual model of Women Empowerment is based on an integrated digital platform that connects customers, skilled individuals, and farmers. The process begins with user registration through voice or text input, followed by language selection and role-based authentication. After registration, users can access their respective dashboards. Skilled individuals can create profiles, add their skills, and manage service requests. Farmers can upload details of their agricultural and organic products, including images, prices, and available quantities. Customers can search for required services and products through the marketplace.A voice-based AI assistant helps users interact with the application by understanding spoken questions and providing responses in their preferred language. The platform also supports service bookings, product ordering, notifications, and order tracking. The model combines user registration, marketplace services, voice assistance, and request management into one application. It aims to make digital services more accessible and create better opportunities for women, farmers, and local communities."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "The Women Empowerment prototype can be evaluated through functional testing of its major application modules. Registration testing checks whether users can create accounts using text and voice-based inputs. Language testing verifies whether users can interact with the application in their selected language. Marketplace testing checks whether skilled-person profiles and agricultural products are displayed correctly during searches. Product listing testing verifies the display of product images, prices, and available quantities. Service booking testing examines whether customers can send requests and skilled individuals can accept or reject them. Order management testing checks whether product orders are recorded and their status is displayed correctly. Tracking validation verifies whether status updates are visible to customers. Voice assistant testing evaluates speech recognition and the relevance of responses to user questionsThese validation activities help identify functional errors, usability issues, and areas that need improvement. They also help assess the application’s ability to support women, farmers, and customers through a common digital platform."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "Women Empowerment uses modern digital technologies to improve accessibility and communication. Artificial Intelligence (AI) supports the conversational assistant by providing relevant responses to user queries. Speech Recognition technology allows users to interact with the application through voice commands instead of typing. Natural Language Processing (NLP) helps understand spoken and written questions. Multilingual technology supports communication in regional languages, making the platform easier for rural users. Mobile application technology provides access to skill-based services and agricultural products. Cloud-based data management can be used to store and organize user profiles, product details, service requests, and order information. Together, these technologies support an accessible digital platform."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Women Empowerment aims to create positive economic and social changes by connecting skilled individuals, farmers, and customers through a common digital platform. Economically, it can provide additional income opportunities for women by helping them showcase their skills and reach more customers. Farmers can benefit from displaying their agricultural and organic products online, improving their visibility and access to potential buyers. This can also encourage local businesses and small entrepreneurs to grow. Socially, Women Empowerment promotes women’s empowerment by supporting independent work and financial participation. Its voice-based and multilingual features aim to make digital services easier to access for farmers and rural communities, especially those who face difficulties with typing or using mobile applications. The platform also encourages the recognition of local skills and supports connections between producers and consumers. Overall, Women Empowerment aims to promote digital inclusion, rural development, self-employment, and community growth through technology."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/women-empowerment-idea.png",
-     "alt": "Women Empowerment: the idea",
-     "size": 41
-    },
-    "flow": {
-     "label": "Implementation",
-     "src": "images/women-empowerment-flow.png",
-     "alt": "Women Empowerment: how it works",
-     "size": 57
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "vaiishnaviprathipati07@gmail.com"
-    ]
-   ]
   }
  ],
  "submit": {
