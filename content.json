@@ -302,12 +302,8 @@
    },
    "end": [
     [
-     "Department",
-     ""
-    ],
-    [
-     "Designation",
-     ""
+     "Contact",
+     "8331942954"
     ]
    ]
   },
@@ -384,6 +380,76 @@
      "amruthaubbapalli@gmail.com"
     ]
    ]
+  },
+  {
+   "id": "project-my1dnc58",
+   "pages": 4,
+   "sample": false,
+   "department": "Environment and robotics",
+   "title": "Aquatic Waste Detection and Dual-Level Collection System Using Intelligent Path Planning Algorithm",
+   "subtitle": "An AI-Powered Autonomous Robot for Surface and Underwater Water Waste Cleaning",
+   "authors": "D. Sai Uma",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/aquabot-image-2.jpg",
+    "alt": "Aquabot main picture",
+    "size": 92
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "AQUABOT is a proposed autonomous water-cleaning robot designed to reduce the difficulty and risk of removing waste from rivers, lakes, ponds and canals. The project combines a floating platform with an underwater inspection and collection unit. Its main purpose is to identify visible waste at two levels: floating waste on the water surface and submerged waste that can be seen by an underwater camera. The surface camera and underwater camera provide visual input to an AI processing unit. The AI model classifies visible objects as possible waste, while sensors support obstacle awareness and safe movement. A navigation system guides the robot towards detected waste. A conveyor or front collection net gathers floating debris into a storage bin. An underwater robotic arm with a gripper is planned to pick up reachable submerged objects and place them in a collection basket. A control unit operates the motors, thrusters and collection mechanisms. Battery power supports the electronic and mechanical systems, while a solar panel may provide supplementary charging. The robot can send location, operating status, bin-level alerts and collected-waste information to an operator dashboard. The project will first be developed as a small controlled-water prototype and tested with safe sample waste. Its performance will be assessed through detection accuracy, collection success, navigation stability, operating time and safety. AQUABOT is intended as a practical support system for water-body maintenance, not a replacement for complete water-quality treatment or municipal waste management."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Water bodies such as rivers, lakes, ponds and canals are important for people, agriculture, animals and the environment. However, plastic bottles, food wrappers, bags and other discarded materials are often thrown into or carried into these water bodies. Some waste remains floating on the surface, while some becomes submerged or trapped near the banks and underwater structures. Removing this waste manually can be difficult, time-consuming and unsafe, especially in deep, polluted or fast-moving water. Regular cleaning also requires workers to locate waste and travel to different polluted areas. AQUABOT is proposed as an AI-powered autonomous water-cleaning robot that can inspect and collect waste from both the surface and reachable underwater areas. The design uses a stable floating platform, preferably with two pontoons, to carry the battery, processing unit and collection equipment. A surface camera observes floating debris. A waterproof underwater camera observes visible submerged objects. The camera feeds are processed by an AI-based computer-vision model to identify likely waste. GPS can record the robot’s approximate outdoor location, while distance and obstacle sensors support navigation. The robot can move using electric thrusters or propellers. Two different collection mechanisms are planned because surface and underwater waste need different handling. A front conveyor or mesh scoop gathers floating waste and transfers it into a storage container. For underwater waste, a small robotic arm with a gripper can pick up reachable objects and place them in a basket. A suction unit may be considered for selected small debris, but it must include a filter and should not draw in fish, plants or other aquatic life. The system will stop or request operator assistance when an object cannot be safely collected. The first version will be a small prototype tested in a tank or controlled pond. This will help verify the mechanical design, camera visibility, AI detection, movement and collection process before any larger deployment. The project focuses on reducing manual effort, improving cleaning coverage and providing useful information to people responsible for maintaining water bodies."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "AQUABOT follows a sense–decide–act model. First, the surface camera and waterproof underwater camera capture images of the surrounding water. The AI processing unit analyses these images and identifies visible objects that may be waste. GPS, distance sensors and other safety inputs provide location and obstacle information. Based on the detected waste and the robot’s position, the navigation logic selects a safe direction and sends movement instructions to the control unit. The control unit, such as an ESP32, operates the thrusters and collection motors. Floating debris is guided onto a conveyor or mesh scoop and moved into a storage bin. Reachable submerged debris is picked up by a robotic arm and placed in an underwater basket or transfer compartment. The system monitors battery condition and bin capacity. When the bin is full, visibility is poor or an obstacle cannot be avoided, the robot pauses and alerts the operator. The design therefore combines AI detection, navigation, mechanical collection and human safety supervision."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "AQUABOT is a proposed prototype, and its performance must be established through physical testing. Initial testing will take place in a tank or small controlled pond rather than an open river. Safe sample objects such as empty plastic bottles and clean wrappers will be placed at known surface and shallow underwater locations. The surface and underwater cameras will be checked under different lighting and water-clarity conditions. The AI model will be evaluated by recording correct detections, missed objects and false detections. Navigation tests will measure whether the robot can approach a target while avoiding fixed obstacles. Collection tests will record how many surface objects are captured by the conveyor and how many reachable underwater objects are picked up by the robotic arm. The team will also observe platform stability, water leakage, battery duration, communication range and bin-full alerts. Results can be reported using detection precision, collection success rate, average collection time and operating time per charge. No field performance or cleaning capacity is claimed until these tests are completed."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The prototype uses a Raspberry Pi or similar single-board computer for camera input and AI-based waste detection. A trained computer-vision model identifies visible waste in surface and underwater images. An ESP32 microcontroller handles motor control, sensor readings and actuator commands. GPS supports outdoor location logging, while ultrasonic or suitable waterproof ranging sensors help detect obstacles. Electric thrusters provide movement. A conveyor or mesh scoop collects floating debris, and a waterproof robotic arm with a gripper handles reachable submerged waste."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "AQUABOT may reduce the amount of manual effort required to collect visible waste from selected water bodies. By handling floating debris and reachable submerged objects, it can support regular cleaning in locations where manual collection is difficult or risky. Cleaner surroundings may improve the appearance and usability of public water bodies and help reduce the movement of plastic waste through waterways. The robot can also create useful records, such as the location of detected waste, collection activity, operating time and bin-full events. These records may help local bodies plan cleaning schedules and identify frequently polluted areas. The project may create opportunities for technicians, robotics developers, maintenance workers and local fabricators who build or service the system. The main costs include the floating frame, waterproof cameras, controller, battery, thrusters, collection mechanisms and maintenance. Economic benefits will depend on the robot’s reliability, cleaning capacity and operating cost compared with existing methods. AQUABOT cannot remove dissolved chemicals or guarantee safe water quality; separate water testing and treatment are still required."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/aquabot-idea.png",
+     "alt": "Aquabot: the idea",
+     "size": null
+    },
+    "flow": {
+     "label": "",
+     "src": "images/aquabot-flow.jpg",
+     "alt": "Aquabot: how it works"
+    },
+    "caption": ""
+   },
+   "end": []
   },
   {
    "id": "her-echo",
@@ -1114,76 +1180,6 @@
      "vaiishnaviprathipati07@gmail.com"
     ]
    ]
-  },
-  {
-   "id": "project-my1dnc58",
-   "pages": 4,
-   "sample": false,
-   "department": "Environment and robotics",
-   "title": "Aquabot",
-   "subtitle": "An AI-Powered Autonomous Robot for Surface and Underwater Water Waste Cleaning",
-   "authors": "D. Sai Uma",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/aquabot-image.jpg",
-    "alt": "Aquabot main picture",
-    "size": 92
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "AQUABOT is a proposed autonomous water-cleaning robot designed to reduce the difficulty and risk of removing waste from rivers, lakes, ponds and canals. The project combines a floating platform with an underwater inspection and collection unit. Its main purpose is to identify visible waste at two levels: floating waste on the water surface and submerged waste that can be seen by an underwater camera. The surface camera and underwater camera provide visual input to an AI processing unit. The AI model classifies visible objects as possible waste, while sensors support obstacle awareness and safe movement. A navigation system guides the robot towards detected waste. A conveyor or front collection net gathers floating debris into a storage bin. An underwater robotic arm with a gripper is planned to pick up reachable submerged objects and place them in a collection basket. A control unit operates the motors, thrusters and collection mechanisms. Battery power supports the electronic and mechanical systems, while a solar panel may provide supplementary charging. The robot can send location, operating status, bin-level alerts and collected-waste information to an operator dashboard. The project will first be developed as a small controlled-water prototype and tested with safe sample waste. Its performance will be assessed through detection accuracy, collection success, navigation stability, operating time and safety. AQUABOT is intended as a practical support system for water-body maintenance, not a replacement for complete water-quality treatment or municipal waste management."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Water bodies such as rivers, lakes, ponds and canals are important for people, agriculture, animals and the environment. However, plastic bottles, food wrappers, bags and other discarded materials are often thrown into or carried into these water bodies. Some waste remains floating on the surface, while some becomes submerged or trapped near the banks and underwater structures. Removing this waste manually can be difficult, time-consuming and unsafe, especially in deep, polluted or fast-moving water. Regular cleaning also requires workers to locate waste and travel to different polluted areas. AQUABOT is proposed as an AI-powered autonomous water-cleaning robot that can inspect and collect waste from both the surface and reachable underwater areas. The design uses a stable floating platform, preferably with two pontoons, to carry the battery, processing unit and collection equipment. A surface camera observes floating debris. A waterproof underwater camera observes visible submerged objects. The camera feeds are processed by an AI-based computer-vision model to identify likely waste. GPS can record the robot’s approximate outdoor location, while distance and obstacle sensors support navigation. The robot can move using electric thrusters or propellers. Two different collection mechanisms are planned because surface and underwater waste need different handling. A front conveyor or mesh scoop gathers floating waste and transfers it into a storage container. For underwater waste, a small robotic arm with a gripper can pick up reachable objects and place them in a basket. A suction unit may be considered for selected small debris, but it must include a filter and should not draw in fish, plants or other aquatic life. The system will stop or request operator assistance when an object cannot be safely collected. The first version will be a small prototype tested in a tank or controlled pond. This will help verify the mechanical design, camera visibility, AI detection, movement and collection process before any larger deployment. The project focuses on reducing manual effort, improving cleaning coverage and providing useful information to people responsible for maintaining water bodies."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "AQUABOT follows a sense–decide–act model. First, the surface camera and waterproof underwater camera capture images of the surrounding water. The AI processing unit analyses these images and identifies visible objects that may be waste. GPS, distance sensors and other safety inputs provide location and obstacle information. Based on the detected waste and the robot’s position, the navigation logic selects a safe direction and sends movement instructions to the control unit. The control unit, such as an ESP32, operates the thrusters and collection motors. Floating debris is guided onto a conveyor or mesh scoop and moved into a storage bin. Reachable submerged debris is picked up by a robotic arm and placed in an underwater basket or transfer compartment. The system monitors battery condition and bin capacity. When the bin is full, visibility is poor or an obstacle cannot be avoided, the robot pauses and alerts the operator. The design therefore combines AI detection, navigation, mechanical collection and human safety supervision."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "AQUABOT is a proposed prototype, and its performance must be established through physical testing. Initial testing will take place in a tank or small controlled pond rather than an open river. Safe sample objects such as empty plastic bottles and clean wrappers will be placed at known surface and shallow underwater locations. The surface and underwater cameras will be checked under different lighting and water-clarity conditions. The AI model will be evaluated by recording correct detections, missed objects and false detections. Navigation tests will measure whether the robot can approach a target while avoiding fixed obstacles. Collection tests will record how many surface objects are captured by the conveyor and how many reachable underwater objects are picked up by the robotic arm. The team will also observe platform stability, water leakage, battery duration, communication range and bin-full alerts. Results can be reported using detection precision, collection success rate, average collection time and operating time per charge. No field performance or cleaning capacity is claimed until these tests are completed."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "The prototype uses a Raspberry Pi or similar single-board computer for camera input and AI-based waste detection. A trained computer-vision model identifies visible waste in surface and underwater images. An ESP32 microcontroller handles motor control, sensor readings and actuator commands. GPS supports outdoor location logging, while ultrasonic or suitable waterproof ranging sensors help detect obstacles. Electric thrusters provide movement. A conveyor or mesh scoop collects floating debris, and a waterproof robotic arm with a gripper handles reachable submerged waste."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "AQUABOT may reduce the amount of manual effort required to collect visible waste from selected water bodies. By handling floating debris and reachable submerged objects, it can support regular cleaning in locations where manual collection is difficult or risky. Cleaner surroundings may improve the appearance and usability of public water bodies and help reduce the movement of plastic waste through waterways. The robot can also create useful records, such as the location of detected waste, collection activity, operating time and bin-full events. These records may help local bodies plan cleaning schedules and identify frequently polluted areas. The project may create opportunities for technicians, robotics developers, maintenance workers and local fabricators who build or service the system. A small prototype can be developed at a manageable scale for educational demonstrations and later improved through field feedback. The main costs include the floating frame, waterproof cameras, controller, battery, thrusters, collection mechanisms and maintenance. Economic benefits will depend on the robot’s reliability, cleaning capacity and operating cost compared with existing methods. AQUABOT cannot remove dissolved chemicals or guarantee safe water quality; separate water testing and treatment are still required. It must also be designed to avoid harming fish, plants and other aquatic life. Its social and environmental value should be measured through controlled trials and pilot deployments rather than assumed in advance."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/aquabot-idea.png",
-     "alt": "Aquabot: the idea",
-     "size": null
-    },
-    "flow": {
-     "label": "",
-     "src": "images/aquabot-flow.jpg",
-     "alt": "Aquabot: how it works"
-    },
-    "caption": ""
-   },
-   "end": []
   }
  ],
  "submit": {
