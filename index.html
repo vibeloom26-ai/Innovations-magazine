@@ -85,10 +85,10 @@ h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);marg
 .pg .fullpage{display:block;width:100%;height:100%;object-fit:cover}
 /* Messages (Chancellor, Vice-Chancellor) and the Preface: one page each, text in two columns; the text size is fitted to the page */
 .msg .mhead{display:flex;align-items:flex-end;gap:18px;padding:2px 0 10px;margin-bottom:12px;border-bottom:2.5px solid var(--orange)}
-.msg .mhead img{width:104px;height:127px;object-fit:cover;object-position:50% 20%;flex:none;border:5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.msg .mhead img{width:88px;height:108px;object-fit:cover;object-position:50% 20%;flex:none;border:5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .msg .kicker{margin:0 0 6px;color:var(--orange);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.msg h2{font-size:28px;line-height:1.1;margin:0 0 4px}.msg.preface h2{font-size:31px;margin:4px 0 2px}.msg .mrole{margin:0;font-size:13px;line-height:1.35;color:#5a514d}
-.msg .mtext{columns:2;column-gap:26px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}.msg .mtext p{font-size:var(--msg,13px);line-height:1.5;margin:0 0 .65em}
+.msg h2{font-size:26px;line-height:1.1;margin:0 0 4px}.msg.preface h2{font-size:31px;margin:4px 0 2px}.msg .mrole{margin:0;font-size:13px;line-height:1.35;color:#5a514d}
+.msg .mtext{columns:2;column-gap:26px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}.msg .mtext p{font-size:var(--msg,13px);line-height:1.46;margin:0 0 .55em}
 .msg .mtext .sign{text-align:left;margin-top:1em;break-inside:avoid;line-height:1.35}
 .phone .msg .mtext{columns:1}
 .pg.cover{padding:0;background:#f8f2f0;display:grid;place-items:center}.sheet{position:relative;width:min(var(--pw),calc(var(--ph)*.75));aspect-ratio:3/4;background:var(--cover) center/100% 100%}.sheet .logo{position:absolute;left:3.67%;top:92.4%;width:13.3%}
@@ -133,7 +133,7 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-28e"></script>
+<script src="render.js?v=2026-12-28g"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
@@ -181,7 +181,7 @@ function flow(item,out){
     // Fit the pictures and Contact box on a page: pictures shrink step by step (not below a readable size) until everything fits
     const place=host=>{host.classList.add('final-page');host.append(w);const lim=host.offsetHeight-62,imgs=[...w.querySelectorAll('img')];
       let mh=Math.floor((lim-140)/Math.max(1,imgs.length));imgs.forEach(i=>{if(!i.getAttribute('style'))i.style.maxHeight=mh+'px'});
-      for(let t=0;t<40&&bottom(host)>lim&&mh>150;t++){mh=Math.floor(mh*.92);imgs.forEach(i=>{i.style.maxHeight=mh+'px';i.style.width='auto'})}
+      for(let t=0;t<40&&bottom(host)>lim&&mh>120;t++){mh=Math.floor(mh*.92);imgs.forEach(i=>{i.style.maxHeight=mh+'px';i.style.width='auto'})}
       return bottom(host)<=lim};
     // Text that ran onto page 4 shares that page with the pictures and Contact box, if all of it fits neatly; otherwise they get a page of their own
     if(no===4&&pg.classList.contains('last')&&place(pg)){item._text=textPages;return}
@@ -201,7 +201,13 @@ function fitToc(p){p.querySelectorAll('ol.toc h3').forEach(h=>{const b=parseFloa
 let K=1;
 // Fixed text size and line spacing for every project: text never shrinks or grows to fit.
 // A project uses only the pages its text needs; one that is too long runs onto extra pages, and the editor shows how much to cut.
-function fit(item,out){const free=item.dataset.pages==='free';let T=+item.dataset.pages||2;let o=[];K=1;flow(item,o);if(free)T=o.length;
+function fit(item,out){const free=item.dataset.pages==='free';let T=+item.dataset.pages||2;let o=[];K=1;flow(item,o);
+  // Pictures and the Contact box finish the project on its own last page. If a few extra lines would push them onto an
+  // extra page, the text steps down a little (not below 91%) so everything stays within the project's pages.
+  if(mode!=='phone'){const even=n=>free?n+n%2:n,bare=pg=>!(pg.querySelector('.flow')?.textContent||'').trim(),need=()=>free?(o.length%2===1||bare(o.at(-1))):o.length>T;
+    let best=1;for(const k of [.97,.94,.91]){if(!need())break;K=k;const o2=[];flow(item,o2);
+      if(even(o2.length)<even(o.length)){o.forEach(p=>p.remove());o=o2;best=k;if(free)break}else o2.forEach(p=>p.remove())}K=best}
+  if(free)T=o.length;
   // A last page that is less than 60% full looks unfinished. If the project has pictures, try them on the last page:
   // the text then fills the earlier pages, and the pictures fill the end. Kept only if it is no longer and fills better.
   const F=[...item.querySelectorAll(':scope>[data-top]')],n=o.length;
@@ -225,7 +231,7 @@ function build(m){
   leaves.forEach(l=>l.remove());pages=[];owner=[];OVER=[];
   items.forEach((it,i)=>{const out=[];if(it.matches('.project'))fit(it,out);else{const p=newPage(it.className+' '+it.id,it);p.append(...it.cloneNode(true).childNodes);book.append(p);out.push(p);if(p.querySelector('ol.toc'))fitToc(p);
       // A message page fits on its own page: its text size steps down a little (not below 10px) until it fits
-      if(p.matches('.msg')){let z=13;p.style.setProperty('--msg',z+'px');while(bottom(p)>p.offsetHeight-62&&z>10){z=Math.round((z-.25)*100)/100;p.style.setProperty('--msg',z+'px')}p.dataset.msgSize=z}
+      if(p.matches('.msg')){let z=14.5;p.style.setProperty('--msg',z+'px');while(bottom(p)>p.offsetHeight-62&&z>10){z=Math.round((z-.25)*100)/100;p.style.setProperty('--msg',z+'px')}p.dataset.msgSize=z}
       // Fixed text size on every page: a long contents list continues on the next page; any other page that is too long is reported
       if(!('plain' in p.dataset)&&bottom(p)>p.offsetHeight-62){const ol=p.querySelector('ol.toc');
         if(ol&&ol.children.length>2){let cur=p,list=ol;
@@ -245,8 +251,7 @@ function build(m){
     // The back cover must be the back of the last sheet: if needed, an empty inside back cover goes before it (no text, header or footer)
     if(i===items.length-1&&m==='two'&&pages.length%2===0){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.push(n);owner.push(i-1)}
     out.forEach(p=>{pages.push(p);owner.push(i)})});
-  // The Chancellor's and Vice-Chancellor's messages face each other, so both use the same (smaller) text size
-  {const ms=pages.filter(p=>p.matches('.msg')&&!p.matches('.preface'));if(ms.length>1){const z=Math.min(...ms.map(p=>+p.dataset.msgSize||13));ms.forEach(p=>{p.style.setProperty('--msg',z+'px');p.dataset.msgSize=z})}}
+  // Each message page uses the largest text size that fills its own page
   const N=pages.length,first=id=>owner.indexOf(items.findIndex(x=>x.id===id))+1;
   pages.forEach((p,i)=>{
     p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
