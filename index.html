@@ -58,7 +58,7 @@ h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);marg
 .project header{text-align:center}.project .by{text-align:center}.project .dek{text-wrap:balance}
 .project .flow p{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;word-spacing:-.02em}
 .project .flow h3{text-align:left}
-.project .flow h3.art{font-size:calc(var(--head)*1.3);line-height:1.2;margin:14px 0 6px;padding-top:10px;border-top:2px solid var(--accent,#e8722a)}
+.project .flow .byline{margin:6px 0 2px auto!important;width:fit-content;max-width:100%;text-align:right!important;padding:3px 10px 3px 12px;line-height:1.3;border-right:4px solid var(--orange);background:var(--mist);border-radius:4px 0 0 4px;break-inside:avoid;text-indent:0!important}.byline b{display:block;color:var(--deep);font-size:1.08em;font-weight:800;letter-spacing:.01em}.byline span{display:block;color:#5a5450;font-size:.88em;font-weight:600}h3.art{font-size:calc(var(--head)*1.3);line-height:1.2;margin:14px 0 6px;padding-top:10px;border-top:2px solid var(--accent,#e8722a)}
 .project .flow h3.art:first-child{margin-top:0;padding-top:0;border-top:0}
 .project .zoom img,.project .figs img{margin-inline:auto}.project .figs,.project .infig{text-align:center}.project .figs h3{text-align:left}
 .project .pg .step,.pg .step{text-align:center}
@@ -133,7 +133,7 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-28g"></script>
+<script src="render.js?v=2026-12-28h"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
@@ -204,7 +204,7 @@ let K=1;
 function fit(item,out){const free=item.dataset.pages==='free';let T=+item.dataset.pages||2;let o=[];K=1;flow(item,o);
   // Pictures and the Contact box finish the project on its own last page. If a few extra lines would push them onto an
   // extra page, the text steps down a little (not below 91%) so everything stays within the project's pages.
-  if(mode!=='phone'){const even=n=>free?n+n%2:n,bare=pg=>!(pg.querySelector('.flow')?.textContent||'').trim(),need=()=>free?(o.length%2===1||bare(o.at(-1))):o.length>T;
+  if(mode!=='phone'){const even=n=>free?n+n%2:n,bare=pg=>!(pg.querySelector('.flow')?.textContent||'').trim(),need=()=>free?(o.length%2===1||bare(o.at(-1))||full(o.at(-1))<.25):o.length>T;
     let best=1;for(const k of [.97,.94,.91]){if(!need())break;K=k;const o2=[];flow(item,o2);
       if(even(o2.length)<even(o.length)){o.forEach(p=>p.remove());o=o2;best=k;if(free)break}else o2.forEach(p=>p.remove())}K=best}
   if(free)T=o.length;

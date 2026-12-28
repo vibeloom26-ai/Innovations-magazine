@@ -12,7 +12,9 @@
   const K = k => k ? ` data-k="${esc(k)}"` : '';
   // Light formatting inside paragraphs: **bold**, *italic*, __underline__, and an optional [center] / [left] / [right] / [justify] at the start
   const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<u>$1</u>').replace(/(^|[^*])\*([^*\s](?:[^*]*?[^*\s])?)\*(?!\*)/g, '$1<i>$2</i>');
-  const para = (p, k) => { const m = String(p ?? '').match(/^\[(left|center|right|justify)\]\s*/); return `<p${K(k)}${m ? ` style="text-align:${m[1]}"` : ''}>${inline(m ? String(p).slice(m[0].length) : p)}</p>`; };
+  // A student's name line at the end of an article ("[right]*Name, 1st Year, B.Tech*") is drawn as a highlighted byline
+  const byline = (p, k) => { const m = String(p ?? '').match(/^\[right\]\s*\*([^*,]+?),\s*([^*]+)\*\s*$/); return m ? `<p class="byline"${K(k)}><b>${esc(m[1].trim())}</b><span>${esc(m[2].trim())}</span></p>` : null; };
+  const para = (p, k) => { const b = byline(p, k); if (b) return b; const m = String(p ?? '').match(/^\[(left|center|right|justify)\]\s*/); return `<p${K(k)}${m ? ` style="text-align:${m[1]}"` : ''}>${inline(m ? String(p).slice(m[0].length) : p)}</p>`; };
   // A picture's own size (set by dragging its corner in the editor): a share of the available width, proportions kept
   const sz = im => im && +im.size > 0 ? ` style="width:${Math.max(10, Math.min(100, +im.size))}%;max-height:none;height:auto"` : '';
   const paras = (list, k) => (list || []).map((p, i) => para(p, k && k + '.' + i)).join('');
