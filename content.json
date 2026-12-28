@@ -188,7 +188,8 @@
    "image": {
     "src": "images/burner-tilt-figure-1.png",
     "alt": "Furnace cross-sections showing the fireball position with burners tilted down, level and up",
-    "caption": "Figure 1. Burner tilt moves the fireball (schematic, not to scale)."
+    "caption": "Figure 1. Burner tilt moves the fireball (schematic, not to scale).",
+    "size": 98
    },
    "sections": [
     {

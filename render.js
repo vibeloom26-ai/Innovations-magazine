@@ -37,7 +37,8 @@
   <div class="infig" data-top="${P.pages === 'free' ? 'end' : P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" data-img="${k}figures.flow" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"${sz(F.flow)}></button>${F.flow.caption ? `<p class="cap">${esc(F.flow.caption)}</p>` : ''}` : ''}
     ${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
     // The author goes in the Contact box at the end, not in the title block
-    const end = [[/,| and /.test(P.authors || '') ? 'Innovators' : 'Innovator', P.authors, k + 'authors'], ...(P.end || []).map((r, j) => [r[0], r[1], k + 'end.' + j + '.1'])].filter(r => r[0] && r[1]);
+    const end = [[/,| and /.test(P.authors || '') ? 'Innovators' : 'Innovator', P.authors, k + 'authors'], ...(P.end || []).map((r, j) => [r[0], r[1], k + 'end.' + j + '.1']).filter(r => /\S+@\S+\.\S+/.test(r[1] || '')).map(r => ['Email', r[1], r[2]])].filter(r => r[0] && r[1]);
+    if (!end.some(r => r[0] === 'Email')) end.push(['Email', '', k + 'end.' + (P.end || []).length + '.1']);   // no email yet: the line stays, blank, ready to be filled in   // the Contact box shows only the innovators and their email addresses
     return `
 <article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : P.pages === 'free' ? 'free' : 2}"${P.sample ? '' : ' data-real'}${(al => al === 'left' || al === 'justify' ? ` data-align="${al}"` : '')(P.align || P.locked?.bodyAlign)}${P.locked ? ` data-locked=""${+P.locked.textSize ? ` data-size="${+P.locked.textSize}"` : ''}` : ''}>
   <header>${head}
