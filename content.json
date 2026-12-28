@@ -1176,6 +1176,1743 @@
    ],
    "figures": null,
    "end": []
+  },
+  {
+   "id": "project-my6rh66o",
+   "pages": 4,
+   "sample": false,
+   "department": "",
+   "title": "SevaPoints",
+   "subtitle": "A Real-Time Points-Based System Linking Social Service to Government Welfare Schemes",
+   "authors": "Author name",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/sevapoints-image.jpg",
+    "alt": "SevaPoints main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "SevaPoints is a proposed digital platform that connects government welfare schemes with useful actions by citizens. A person earns points for verified activities such as segregating waste, taking roadside waste to a collection point, planting and protecting trees, donating blood or teaching children. When the balance reaches a set limit, the person qualifies for a linked scheme. Points are recorded and shown in real time through a mobile app, QR card and SMS. Essential support such as food, health care, children's education and pensions is kept outside the points condition, and people unable to take part because of age, disability or illness are exempted. The platform has four parts: citizen registration, activity verification, a points account and a scheme eligibility check. Each activity has a published point value, and each linked scheme has a published limit, so people know in advance what they must do. A person can view the balance, the history of activities and the points still needed. The system is meant to work with existing government departments and does not create a new welfare scheme."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Governments provide many free schemes to support people. At the same time, waste thrown on roads and weak public participation remain common problems. Most schemes do not give citizens a direct way to connect the support they receive with a contribution to society. SevaPoints proposes such a link: instead of giving selected non-essential benefits automatically, eligibility is earned through simple, verified service. The aim is to encourage cleaner surroundings and shared responsibility without excluding vulnerable people. Roadside waste blocks drains, attracts insects and animals, spoils public places and adds to the work of sanitation staff. Cleaning drives often bring short-term results because participation stops once the drive ends. A continuous and visible reward may give people a reason to take part regularly. Manual records are not suitable for this purpose, as they are slow, difficult to verify and open to favouritism. A real-time digital record can show what was done, where and when, and can apply the same rules to every participant. The project therefore focuses on transparency, fairness and ease of use."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The model follows a do, verify, earn and benefit cycle. The citizen registers once and performs an activity. A collection centre or authorised officer verifies it. The points engine adds points, compares the balance with the limit of each linked scheme and informs the citizen. Flagged or disputed entries are reviewed by a person, and every citizen has a way to appeal. Point values should reflect the effort needed. For illustration, delivering one kilogram of segregated dry waste could earn 5 points, planting a sapling and keeping it alive for six months 50 points, and one hour of approved community service 10 points. A scheme might need 200 points in a year. These figures are examples only and must be decided after the pilot and public consultation. Daily and monthly caps on points can reduce misuse. Activities should be open to people with different abilities, so that physical labour is not the only way to earn. Blood donation, if included, must follow medical eligibility rules and should never be pressured by the need for a benefit."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "SevaPoints is a proposal and has not yet been tested. A voluntary pilot in one ward or college campus is suggested for three months, without affecting anyone's existing benefits. Waste collection would be the first activity. The pilot should measure the number of participants, kilograms of waste collected, verification time, false or duplicate entries, complaints, and differences in participation by age, gender, income and disability. Results should be compared with a similar area without the system. No impact is claimed until these measurements are available. The pilot can be run in three stages. In the first month, participants are registered, operators are trained and baseline waste levels are recorded. In the second month, waste collection and points are run using paper records alongside the app to find errors. In the third month, the system runs in real time and feedback is collected through short surveys and meetings. Useful measures include the percentage of transactions verified successfully, average time from submission to points update, number of errors corrected, share of participants who return every week and change in visible roadside waste at fixed photo locations."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The prototype uses a mobile app for citizens and operators, a QR card for people without smartphones, a digital weighing scale at the collection centre, a cloud database and a web dashboard for officials. Software checks repeated photos, unusual weights and repeated scans. Personal data should be collected only with consent, kept to the minimum needed and protected by access control. The software can be built in layers. The user layer contains the citizen app, operator app and official dashboard. The service layer handles login, points calculation, scheme rules and notifications. The data layer stores citizen records, activity logs and an audit trail of every change. Collection centres with weak internet can save entries offline and upload them when the connection returns. Role-based access ensures that an operator can add entries but cannot alter old balances."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "SevaPoints may reduce roadside waste, increase recycling and encourage civic participation. It can help local bodies see which areas and activities need attention, and may create work for collection-centre operators and local developers. Costs include software, devices, staff, training and maintenance. The system also carries risks: exclusion of poor or busy people, corruption in verification and misuse of personal data. Linking any",
+      "existing scheme to points would require legal approval, and statutory entitlements cannot be changed by this platform. Its value should therefore be judged through pilot results before wider adoption. Socially, the system may build a habit of keeping surroundings clean and give recognition to people who already serve their community. Segregated waste can be sent to recyclers, and the income may help meet part of the operating cost. The amount will depend on local waste quantity and market prices. Sustainability will depend on government approval, steady funding and public trust. Clear rules, free registration, help desks, local-language support and a simple complaint process are necessary. The platform should be expanded from one ward to a town only after the pilot shows that it is fair, affordable and useful."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/sevapoints-idea.png",
+     "alt": "SevaPoints: the idea"
+    },
+    "flow": {
+     "label": "",
+     "src": "images/sevapoints-flow.png",
+     "alt": "SevaPoints: how it works"
+    },
+    "caption": ""
+   },
+   "end": []
+  },
+  {
+   "id": "project-my6twa62",
+   "pages": "free",
+   "sample": false,
+   "department": "",
+   "title": "Smart Machines, Smarter Manufacturing",
+   "subtitle": "How low-cost IoT can transform traditional machine tools",
+   "authors": "Dr. K. Baburaja",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": null,
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Modern manufacturing is experiencing an accelerated transition toward digitalization, driven by transformative technologies including Industry 4.0, the Internet of Things (IoT), Artificial Intelligence (AI), and predictive maintenance strategies that are fundamental within industrial facilities. The challenge of enabling small-scale workshops to adopt smart manufacturing patterns without requiring high-priced capital expenditure on tailored industrial machinery. The development of cost-effective, sensor-driven monitoring architectures capable of retrofitting and enhancing existing tooling infrastructure.",
+      "Conventional machine tools, such as lathes, milling machines, and drilling machine tools, establish the foundational elements of daily manufacturing operations. Inherent to their function, these devices generate vibrations from rotating shafts, cutting forces, tool wear, or minor misalignments. Unexpected or abnormal deviations within these vibrations causes mechanical failures, recognising such irregularities at an early stage, operators can decrease wear prior to catastrophic failure, thereby extending equipment longevity and enhancing overall operational reliability.",
+      "By integrating an ESP32 microcontroller with an MPU6050 accelerometer and gyroscope, a cost-effective, IoT-driven vibration monitoring prototype as shown in Picture: 1 and Picture: 2, empowers any workshop to provide traditional machinery with digital oversight.",
+      "When mounted directly upon a lathe, this sensor assembly captures real-time acceleration metrics during operation, allowing the ESP32 to process the incoming data and relay it to a computer or monitoring dashboard for comprehensive analysis and its economic accessibility.",
+      "Instead of depending on branded, high-end diagnostic suites, both students and small enterprises are empowered to construct fully functional prototypes. Transitioning a prototype into a reliable instrument for industrial environments requires thorough engineering. Precise measurements are dependent upon the rigid fixation of sensors, accurate calibration, the effective filtration of electrical noise, and rigorous validation against established reference standards. Until such comprehensive testing is completed, low-cost monitoring devices should serve as supplementary aids, rather than substitutes for, routine professional inspections. Integration of temperature sensors, machine learning algorithms, and cloud analytics holds the potential to evolve this fundamental configuration into a fully independent predictive maintenance ecosystem. Industry 4.0 extends beyond merely enhancing machine intelligence; it exists in access to sophisticated technological capabilities for every innovator and within the workshop environment."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "",
+    "idea": {
+     "label": "Picture 1",
+     "src": "images/baburaja-picture-1.jpg",
+     "alt": "Picture 1: the ESP32 and MPU6050 vibration monitoring prototype"
+    },
+    "flow": {
+     "label": "Picture 2",
+     "src": "images/baburaja-picture-2.jpg",
+     "alt": "Picture 2: the sensor assembly mounted for monitoring"
+    },
+    "caption": ""
+   },
+   "end": []
+  },
+  {
+   "id": "project-my6txs39",
+   "pages": "free",
+   "sample": false,
+   "department": "",
+   "title": "Beyond Connectivity",
+   "subtitle": "Self-Healing, Energy-Aware and Intelligent Networks for a Sustainable 6G Future",
+   "authors": "K. Thamizhmaran",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": null,
+   "sections": [
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "What if a wireless network could identify its own problems, repair communication failures, reduce unnecessary energy consumption and protect connected devices without continuously waiting for human intervention? This possibility represents an exciting direction in the evolution of intelligent communication systems. As research moves towards sixth-generation (6G) wireless technology, the focus should extend beyond communication speed towards intelligent, reliable, secure and environmentally sustainable connectivity."
+     ]
+    },
+    {
+     "heading": "An Innovative Vision: SAGE-6G",
+     "paragraphs": [
+      "A promising conceptual approach is SAGE-6G (Self-Adaptive Green and Energy-aware 6G Network), an integrated framework that combines Artificial Intelligence (AI), Machine Learning (ML), intelligent routing and energy-aware network management.",
+      "The central idea is to make communication networks capable of continuously observing their operating conditions and adapting their behaviour. For example, when a mobile device moves away from its communication partner, the network could predict a possible connection failure and identify an alternative communication route. Similarly, when network traffic increases, intelligent resource allocation could help maintain communication quality while avoiding unnecessary energy usage.",
+      "Unlike conventional approaches that mainly respond after a problem occurs, this vision emphasizes predictive and adaptive network management."
+     ]
+    },
+    {
+     "heading": "Four Intelligent Features",
+     "paragraphs": [
+      "SAGE-6G explores four interconnected capabilities:",
+      "1. Predictive Connectivity: AI-based prediction can help identify potential link failures, changing mobility patterns and network congestion before they significantly affect communication.",
+      "2. Energy-Aware Communication: Intelligent routing can consider battery levels, transmission requirements and network conditions when selecting suitable communication paths.",
+      "3. Self-Healing Networks: When a communication link becomes unavailable, the network can identify alternative routes and reorganize its connectivity to improve service continuity.",
+      "4. Security-Aware Intelligence: Machine learning-assisted monitoring can help identify unusual communication patterns and support early detection of potential network threats."
+     ]
+    },
+    {
+     "heading": "Applications for Society",
+     "paragraphs": [
+      "Such intelligent communication concepts could support disaster-response operations, smart agriculture, autonomous transportation, industrial automation, remote healthcare and connected rural communities. In disaster-affected regions, for instance, infrastructure-independent mobile communication networks could help emergency teams exchange essential information when conventional communication facilities are unavailable.",
+      "Combining energy-efficient routing with predictive intelligence could also contribute to sustainable communication infrastructure by reducing avoidable network energy consumption."
+     ]
+    },
+    {
+     "heading": "Challenges and Opportunities",
+     "paragraphs": [
+      "Developing this vision requires further research into reliable AI models, privacy protection, cybersecurity, real-time decision-making and efficient hardware implementation. Another important challenge is ensuring that intelligent networks remain affordable and accessible to rural and underserved communities.",
+      "Students and young researchers can contribute by developing simulation models, innovative routing algorithms, prototype communication systems and intelligent security mechanisms."
+     ]
+    },
+    {
+     "heading": "Conclusion",
+     "paragraphs": [
+      "The future of wireless communication should not be measured only by how fast information travels, but also by how intelligently, securely and efficiently it reaches its destination. SAGE-6G represents an innovative research vision towards adaptive, self-healing and energy-conscious communication. By combining creativity, engineering knowledge and interdisciplinary research, young innovators can help transform this vision into practical technological solutions.",
+      "Innovation begins when we move beyond existing limitations and create solutions for tomorrow's challenges."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Position",
+     "Assistant Professor (Senior Scale), Department of Electronics and Communication Engineering"
+    ],
+    [
+     "Institution",
+     "Government College of Engineering, Bodinayakanur, Theni, Tamil Nadu"
+    ],
+    [
+     "Email",
+     "thamizhmaran@gcebodi.ac.in"
+    ],
+    [
+     "ORCID",
+     "0000-0001-7813-8163"
+    ]
+   ]
+  },
+  {
+   "id": "cse-02",
+   "pages": "free",
+   "sample": false,
+   "department": "Department of CSE",
+   "title": "A Context-Aware Augmentative and Alternative Communication System",
+   "subtitle": "Using Bluetooth Low Energy technology for non-verbal users with intellectual disabilities",
+   "authors": "Dr. D. Suneetha & Venugopal Boppana",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-02.jpg",
+    "alt": "A Context-Aware Augmentative and Alternative Communication System: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "The term Augmentative and Alternative Communication system explicitly indicates that the work focuses on assistive communication technologies for individuals who are unable to rely on natural speech.”",
+      "“The phrase Context-Aware in our project, means that the system dynamically adapts communication support, based on the user’s environment, activity, and interaction patterns, rather than remaining static.” Non-verbal users typically include individuals with:",
+      "Non-verbal users typically include individuals with:",
+      "• Intellectual disabilities",
+      "• Autism Spectrum Disorder (ASD)",
+      "• Cerebral palsy",
+      "• Neurological or developmental conditions",
+      "• Speech and language impairments",
+      "• “The primary objective of this project is to scientifically enhance an already clinically validated BLE-based AAC system by incorporating neuromorphic learning and digital twin intelligence, in order to improve communication intent prediction, personalization, and real-time usability, while maintaining system stability.”",
+      "• “At the technical level, the project will deliver a functionally adaptive AAC prototype enhanced with neuromorphic learning and digital twin intelligence.”",
+      "• “At the system level, the AAC solution will demonstrate real-time response and extended battery life suitable for full-day assistive use.”",
+      "• “At the clinical level, we expect measurable improvement in communication intent prediction and personalization, validated through multi-site trials.”",
+      "• “From a technology readiness perspective, the project will advance the system from TRL-6 to TRL-7, ensuring lab-to-market readiness.”",
+      "• “At the societal level, the project will enhance communication independence, inclusion, and dignity for non-verbal individuals.”",
+      "• “A key strength of this proposal is that it builds upon an already developed and clinically validated AAC system, currently at Technology Readiness Level 6.”",
+      "• “The existing BLE-based context-aware AAC system has demonstrated reliable performance in real-world conditions, providing a stable foundation for further research.”"
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-03",
+   "pages": "free",
+   "sample": false,
+   "department": "Department of CSE",
+   "title": "CocoSmart",
+   "subtitle": "AI-powered integrated coconut processing ecosystem for automated kitchen applications and sustainable food preparation",
+   "authors": "Yarra Chandu",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-03.jpg",
+    "alt": "CocoSmart: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "CocoSmart is a fully automated coconut processing system for homes. It combines several traditional manual tasks into one smart appliance. Unlike other kitchen tools that do only one thing at a time, it can break coconuts, collect the water, remove the meat, and process it in multiple ways (grating, crushing, cubing, milk extraction) in one compact, AI-controlled device made for home use. The key innovation is the smart servo-controlled breaking system. Built-in sensors measure the density of the coconut and the thickness of the shell, and the system automatically adjusts the force applied so that the shell separates completely without breaking the kernel. Traditional manual methods lose 15 20% of the kernel through incorrect breaking; CocoSmart targets 98% kernel recovery through precise force control and real-time feedback.",
+      "CocoSmart is a coconut processing platform that works with the Internet of Things (IoT), with predictive maintenance, smartphone app control and machine-learning algorithms that change processing settings based on coconut type, size and user preference. The integrated cleaning system with high-pressure nozzles and automated sanitization cycles supports food safety and removes the tedious cleanup of manual processing. Safety is built in through multiple layers of protection – lid-detection sensors, an emergency stop, child safety lock and overload protection – unlike manual processing, which is risky because of sharp tools and unpredictable shell fragments. The motor systems use 60% less power than similar industrial equipment, and the product encourages the use of fresh ingredients instead of packaged ones, reducing packaging waste and supporting local coconut farmers.",
+      "Develop an intelligent, compact and multi-functional kitchen appliance that completely automates the coconut processing workflow – from whole coconut to ready-to-use products – using advanced mechatronics, IoT connectivity and user-centric design, transforming traditional manual coconut handling into effortless, safe and hygienic automated processing.",
+      "• Create a comprehensive automation solution that reduces coconut processing time compared to traditional manual methods while improving safety and hygiene.",
+      "• Develop smart control systems that work with smartphone apps, voice commands and touchscreens so that people of all ages and abilities can use them.",
+      "• Install advanced safety features such as child locks, emergency stops and sensor-based protection to remove the injury risks of manual coconut processing.",
+      "• Design energy-efficient systems that use no more than 300 W of power while processing coconuts quickly enough for daily household use.",
+      "• Build a modular architecture that allows future additions such as AI recipe suggestions, nutritional analysis and smart-kitchen ecosystem integration.",
+      "• Use precision processing to get the most out of each coconut with the least waste."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Venugopal Boppana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-04",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "KrishiDrone",
+   "subtitle": "Modular Precision-Agriculture Drone with DaaS Model",
+   "authors": "Yedla Erich Prakash Varma",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-04.jpg",
+    "alt": "KrishiDrone: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Farming rewards timing. A pest outbreak spotted late, or a field sprayed unevenly, can cost a family much of a season’s income. Manual spraying is slow, tiring and exposes workers to chemicals, while labour is often hard to find exactly when it is needed. Agricultural drones can ease these pressures, but buying one outright is beyond the reach of most small and marginal farmers. KrishiDrone addresses both sides of this problem by combining a modular drone platform with a Drone-as-a-Service model, in which farmers pay for the work done instead of owning the machine.",
+      "The central idea is modularity. A single airframe is designed to accept different attachments according to the task, such as a spraying tank and nozzles for crop protection, a spreader for seed or granular fertiliser, or a camera module for field surveys. This avoids the need for separate machines for separate jobs and keeps the platform useful across crop stages and seasons. A damaged part can also be replaced individually, which simplifies repair in rural areas where specialised service centres are scarce and downtime during peak season is costly.",
+      "The service model changes who can benefit. A local operator, a farmer producer organisation, a cooperative or a rural entrepreneur could own the drones and offer bookings by the acre or by the visit. A farmer requests a service, a trained pilot arrives, completes the task and leaves a simple record of the area covered and inputs used. Over time, survey images and application records can help farmers notice weak patches in a field and direct water, nutrients or pesticide only where they are required.",
+      "The promise of KrishiDrone lies in bringing precision farming within everyday reach. Targeted application can reduce wastage of inputs, limit chemical runoff and keep people away from direct contact with sprays. It can also create skilled livelihoods for rural youth as pilots, technicians and service coordinators. Success will depend on practical matters as much as engineering: reliable batteries and charging, compliance with drone regulations, pilot training, affordable service rates and support in local languages. With these foundations in place, KrishiDrone could turn an expensive technology into a shared village resource, helping small farms work with the accuracy that was once possible only for large ones.",
+      "A sensible first step would be a pilot with a single farmer group over one or two crop seasons. The team could compare the time taken, inputs used and crop condition on drone-serviced plots with those on neighbouring plots managed in the usual way. Feedback from farmers would show which attachments are used most, what price per acre they consider fair and how far in advance they need to book. Those answers would guide both the engineering of the next version and the business plan for the service."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "Venugopal Boppana, Kaza Raga Sai"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-05",
+   "pages": "free",
+   "sample": false,
+   "department": "Industry 4.0 and 5.0",
+   "title": "Integrated Automated Fish Cleaning System for Household and Small Food Processing Units",
+   "subtitle": "",
+   "authors": "Eswar Ch",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": null,
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Fish is an important and affordable source of protein, yet preparing it is one of the least pleasant kitchen and market tasks. Removing scales, opening the belly, clearing the insides and washing the fish takes time, skill and patience. It leaves behind odour and slippery waste, and sharp fins and knives can easily cause cuts. Large processing plants have machines for this work, but they are too big and costly for homes, fish stalls, canteens and small food units. This idea proposes a compact, integrated system built for that neglected middle ground.",
+      "The system brings several cleaning steps into one enclosed unit. A fish is placed in a guided holder or chamber, where rotating scaling elements loosen and remove scales without badly damaging the flesh. Water jets rinse the surface and carry the debris to a collection tray, while further stages can assist with gutting and final washing. Keeping the process enclosed limits the scatter of scales and water, and the separate collection of waste makes disposal far easier than cleaning an entire sink or work table.",
+      "Automation is valuable here because it brings consistency. A small eatery or processing unit often depends on one or two experienced hands, and quality drops when the workload rises or those workers are absent. A machine with adjustable settings for different fish sizes can give a more uniform result, reduce preparation time and allow staff to attend to cooking, packing or serving. For women-led enterprises and coastal or inland fishing communities, it may support the sale of cleaned, ready-to-cook fish, which usually earns more than the raw catch.",
+      "A good design must respect the realities of its users. Parts that touch food should be made of food-grade, corrosion-resistant material and be easy to remove and sanitise. Blades and rotating components need guards and a safety cut-off when the lid is opened. Water and power consumption should be modest, and the unit should be quiet and small enough for a counter or a compact workshop. Because fish differ greatly in shape and texture, testing with locally common varieties will be essential. If these needs are met, the system can make fish preparation cleaner, safer and quicker, while opening a modest new avenue for small businesses in the food sector.",
+      "The next step is a working prototype tested on a modest batch of fish of several sizes. Useful measures include the time taken per fish, the share of scales removed, the amount of edible flesh lost, water used and the effort needed to clean the machine afterwards. Comparing these with manual cleaning would show honestly where the system helps and where it needs refinement. The collected waste could also be studied for reuse in compost or animal feed, subject to proper processing and hygiene requirements."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Venugopal Boppana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-06",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "AgriSense",
+   "subtitle": "Solar-Powered IoT Smart Irrigation Ecosystem with Multi-Sensor Soil Analytics",
+   "authors": "Venu Teja Reddy",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-06.jpg",
+    "alt": "AgriSense: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Water is the most precious input on a farm, yet it is frequently applied by habit. A pump may run for hours because it is the usual time, or because power has just returned, even when the soil is still moist. Too much water washes away nutrients and harms roots; too little stresses the crop at critical stages. AgriSense proposes a solar-powered irrigation ecosystem that lets the condition of the soil, rather than guesswork, decide when and how much to water.",
+      "At the heart of the system are sensor units placed in the field. These measure parameters such as soil moisture and temperature, along with other indicators of soil condition and the surrounding weather. Looking at several readings together gives a fuller picture than a single moisture probe. A controller collects the data, compares it with the needs of the chosen crop and soil type, and can switch a pump or valve on and off. Solar panels and battery storage keep the sensors and controller working even where grid supply is unreliable.",
+      "The Internet of Things layer connects the field to the farmer. Readings and alerts can be viewed on a mobile phone, so a person need not walk to a distant plot at night to start a motor. The farmer can follow automatic recommendations or override them when local knowledge suggests otherwise, for instance when rain is expected. As records accumulate, they can reveal how quickly different parts of a field dry out and help plan irrigation and fertiliser use for the next crop.",
+      "The benefits reach beyond convenience. Watering according to need can save water and electricity, protect soil health and support steadier yields. The use of solar energy lowers running costs and reduces dependence on diesel. For wide adoption, the equipment must withstand heat, rain, dust and animals, sensors must be calibrated for local soils, and the interface should work in regional languages with simple icons and messages. Areas with weak internet will need the controller to keep functioning on its own. An affordable, expandable kit, where a farmer begins with one zone and adds more later, would make AgriSense a practical step towards data-informed farming that conserves resources without asking growers to become technology experts.",
+      "A practical demonstration could divide one field into two similar plots, one irrigated by habit and the other through AgriSense. Recording pump hours, water applied, energy used and crop yield across a full season would give farmers evidence they can see for themselves. It would also expose everyday problems, such as damaged cables, dirty panels or poorly placed probes. Training a few local youth to install and maintain the kit would ensure that help is close by when a reading looks wrong or a component fails during a critical week."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Dr. G. Shobana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-07",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "BuildShade",
+   "subtitle": "Foldable Solar-Powered Portable Work Shelter for Construction Workers",
+   "authors": "S Poojitha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-07.jpg",
+    "alt": "BuildShade: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Construction workers build the comfortable spaces others enjoy, often while standing for long hours under a harsh sun. At many sites, especially small ones, there is no proper place to rest, drink water or take cover from a sudden shower. Heat stress can cause exhaustion, dizziness and serious illness, and tired workers are more likely to make dangerous mistakes. BuildShade proposes a foldable, portable shelter with its own solar power, designed to move with the work and provide relief wherever it is needed.",
+      "The shelter is imagined as a lightweight yet sturdy frame that a small team can open quickly without special tools. A reflective, weather-resistant canopy blocks direct sunlight and light rain, while open or adjustable sides allow air to move through. After one stage of work is complete, the structure folds into a compact form that can be carried or wheeled to the next location. This mobility matters because shaded corners on a building site change from week to week as walls rise and materials are shifted.",
+      "Solar panels on or beside the canopy charge a battery that can run small but useful services, such as a fan, lighting for early or late shifts, and charging points for phones and hand-held devices. The design can also provide space for drinking water, a first-aid box and a bench. Simple sensors could be added to indicate high heat levels and remind supervisors to schedule breaks. Because it needs no generator or grid connection, the shelter suits road works, remote sites and temporary projects.",
+      "BuildShade treats worker welfare as part of good engineering. A shaded resting point can help people recover, stay hydrated and return to work safely, and contractors may benefit from fewer interruptions and better morale. The same unit could serve farm labourers, roadside repair crews, sanitation workers or relief teams. Its design must balance comfort with weight and cost. The frame has to remain stable in wind, electrical parts must be protected from water and impact, and folding joints should be free from pinch hazards. With careful field testing and feedback from the workers themselves, this modest structure could make a visible difference to dignity and safety on everyday construction sites.",
+      "Development could begin with a full-size mock-up used on an active site for a few weeks. Workers can judge how long it takes to open, whether it fits narrow spaces and which facilities they actually use. Measuring the temperature under the canopy and in the open would show the relief provided. Its maintenance also needs an owner, such as a site supervisor who checks joints, cleans the panels and restocks water and first-aid supplies. A rental option would help small contractors try the shelter before deciding to buy it."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "G. Jyostna"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-08",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "Edge-Vision",
+   "subtitle": "Frugal Edge-AI Pupillometer for Offline Neuro-Trauma Triage",
+   "authors": "Anusree Narapuram",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-08.jpg",
+    "alt": "Edge-Vision: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "After a head injury, the way a person’s pupils respond to light offers an important clue about what may be happening inside the brain. In routine practice this check is often done with a hand torch and the naked eye, which depends on lighting conditions and the observer’s experience. Specialised pupillometers give measured readings, but their cost keeps them out of many ambulances and small health centres. Edge-Vision proposes a frugal, portable device that uses artificial intelligence to assess the pupil response without needing an internet connection.",
+      "The device would combine a small camera, a controlled light source and a compact processor. When held over the eye, it delivers a brief flash, records the pupil’s reaction and analyses the video on the device itself. It can estimate measures such as pupil size, how quickly it narrows, how much it changes and whether the two eyes differ noticeably. The results are shown in a simple form that helps a health worker decide whether a patient needs urgent referral.",
+      "Processing at the edge is central to the idea. Accidents often occur on highways, in villages or in hilly regions where connectivity is weak and time is short. An offline tool gives an immediate reading and keeps sensitive patient images on the device. Repeated measurements during transport could also show whether the response is changing, providing useful information to the doctors who receive the patient. Battery operation and a rugged, easy-to-clean body would suit emergency use.",
+      "Edge-Vision is intended as a triage aid and cannot replace clinical examination, brain imaging or a specialist’s judgement. Its readings must be validated against accepted instruments across different ages, eye colours and lighting conditions, since drugs, previous surgery and eye disease can also affect the pupil. Regulatory approval, data protection and clear operator training will be necessary before use with patients. With that careful path, the concept could give front-line responders in resource-limited settings a more objective way to notice warning signs, helping the most critical patients reach appropriate care sooner and strengthening the first link in the chain of trauma response.",
+      "Before any use in emergencies, the team would need to work closely with neurologists, neurosurgeons and emergency physicians. A first study could compare the device readings with those of an established pupillometer in volunteers, followed by ethically approved studies with patients. Design feedback from ambulance staff is just as valuable: the unit must be quick to position, usable on a moving stretcher and clear about when a recording is too poor to trust. Honest reporting of errors and missed cases will decide whether clinicians can depend on it."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Dr. Shaik Mahaboob Basha"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-09",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "Nexa AquaPure",
+   "subtitle": "Smart Moringa Seed-Based Water Purification System",
+   "authors": "Shaik Hafisha Begum",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-09.jpg",
+    "alt": "Nexa AquaPure: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Safe drinking water remains a daily worry for many households, particularly where supplies come from ponds, rivers, open wells or muddy borewells. Commercial purifiers may need continuous power, costly cartridges and regular servicing, and some discard a good share of water. Nature offers a helpful ally in the seed of the moringa, or drumstick, tree. Its crushed seeds contain proteins that cause suspended particles to clump together and settle. Nexa AquaPure proposes to turn this traditional knowledge into a controlled, smart purification system.",
+      "The process begins with raw water entering a treatment chamber, where a measured dose of moringa seed powder or extract is added. Gentle mixing helps fine particles gather into larger flocs, which then settle at the bottom. The clearer water passes through further filtration stages and a disinfection step before collection. The smart element lies in sensing and control: turbidity and other sensors can check the incoming and treated water, guide the dose and timing, and signal when sludge must be removed or a filter cleaned.",
+      "Using a plant-based coagulant has several attractions. Moringa grows widely in India, its seeds are renewable and local collection can create a small source of income. It can reduce reliance on chemical coagulants, and the settled material is largely of natural origin. A simple display or indicator lights can tell a user whether the batch is ready, making the system suitable for schools, hostels, village points and households, with low power needs that could be met through solar energy.",
+      "It is important to be clear about what each stage does. Moringa mainly helps remove turbidity and can reduce some microbes, but it does not by itself make water safe to drink. Disinfection is therefore essential, and dissolved contaminants such as fluoride, arsenic or heavy metals need specific treatment. Treated water should be tested in accredited laboratories against drinking water standards, and excess organic matter or long storage must be avoided. When designed with these safeguards, Nexa AquaPure can combine a familiar natural resource with modern monitoring to offer an economical and environmentally considerate route to cleaner water for communities with limited access to treatment facilities.",
+      "A staged trial would help establish how well the system performs. Samples from different sources can be treated with varying doses of moringa and tested for turbidity, microbial content and residual organic matter before and after each stage. The results would indicate the right dose, settling time and type of disinfection for local conditions. Users should also be asked about taste, ease of cleaning and running effort. Clear instructions on seed storage and sludge disposal would keep the system hygienic and dependable over long periods of everyday use."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "Kaza Raga Sai, Venugopal Boppana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-10",
+   "pages": "free",
+   "sample": false,
+   "department": "Industry 4.0 and 5.0",
+   "title": "WaveNet",
+   "subtitle": "Hybrid LoRa Mesh and Satellite-Based Maritime Safety Emergency Communication System for Fishermen",
+   "authors": "Kaza Raga Sai",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-10.jpg",
+    "alt": "WaveNet: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "A fishing boat can lose mobile coverage soon after leaving the shore. From then on, an engine failure, a medical emergency or a sudden change in weather may leave the crew with no way to call for help. Satellite phones are expensive, and ordinary radios have limits in range and ease of use. WaveNet proposes a hybrid emergency communication system that joins low-power LoRa mesh networking with satellite connectivity, so that a distress message has more than one route back to land.",
+      "Each participating boat carries a compact unit with positioning, a radio module and a prominent emergency button. LoRa technology can send small packets of data over long distances using little power. In a mesh arrangement, one boat can relay another’s message onward until it reaches a vessel or shore station able to deliver it. The system therefore grows stronger as more boats join. When no nearby relay is available, a satellite link provides a fallback for critical alerts.",
+      "A distress message would carry essential details such as the boat’s identity, location, time and type of emergency. Shore stations, families, fellow fishers and rescue authorities could be informed according to an agreed protocol. The same network can carry short advisories from land to sea, including weather warnings or instructions to return. Acknowledgements are especially valuable, since a fisher who knows that the message has been received can act with greater confidence while waiting for assistance.",
+      "Designing for the sea brings special demands. Devices must resist salt, water, vibration and strong sunlight, work for long periods on battery or solar power and remain usable with wet hands. Antenna height and sea conditions affect radio range, so coverage claims need testing on actual fishing routes. Satellite use must follow Indian regulations and be priced so that fishers can afford it, perhaps through cooperatives sharing costs. False alarms should be minimised without making the button hard to press in a crisis. With community training and close coordination with coastal agencies, WaveNet could reduce the silence that surrounds boats beyond network range and give fishing families a dependable link when it matters most.",
+      "Testing should start near the shore and move gradually farther out, with a small group of boats carrying the units during routine trips. The team can record the distance at which messages are received, the delay in relaying them, battery life and the effect of rough weather. Fishers should be involved in choosing alert types and button design. It is equally important to decide who monitors the shore station day and night, since a message is only useful when a responsible person sees it and acts without delay."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Venugopal Boppana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-11",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "Nexa Marine Compass",
+   "subtitle": "Early Warning Weather Safety Companion for Fishermen",
+   "authors": "Shaik Hafisha Begum",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": null,
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "For a fisher, the decision to go to sea is also a decision about risk. Conditions can change within hours, and a calm morning may give way to strong winds and high waves. Weather bulletins are issued regularly, yet they may not reach a crew that has already sailed, or may be hard to interpret in the middle of work. Nexa Marine Compass is envisioned as an on-board safety companion that turns weather information and local measurements into clear, early warnings.",
+      "The unit would bring together positioning, a compass and environmental sensing, such as air pressure, with forecasts and official advisories received whenever a communication link is available. A rapid fall in pressure, for example, is a familiar sign that weather may be turning. By combining such signals with the boat’s location and distance from shore, the device can prompt the crew to stay alert, move closer to harbour or return at once.",
+      "Simplicity is the key to usefulness. Instead of dense charts and technical terms, the companion can show colour-coded status, sound a loud alarm and speak short messages in the local language. It can display the direction and estimated time back to a safe landing point, helping when visibility is poor. Recorded tracks may also help fishers return to productive grounds and give families and cooperatives a better idea of where a delayed boat had travelled.",
+      "The device should complement official marine forecasts and the experience of fishers, never replace them. On-board sensors capture only local conditions, and false reassurance can be as harmful as no warning. Thresholds therefore need to be set conservatively and reviewed with meteorological experts and fishing communities. The hardware must be waterproof, affordable, energy efficient and readable in bright sunlight. It should also state clearly when its information is old or a connection has been lost. Built around these principles, Nexa Marine Compass can help crews decide earlier and with better information, protecting lives, boats and livelihoods along India’s long coastline.",
+      "A pilot with a fishing village could show whether the warnings are understood and trusted. Over several months, the team can compare the alerts raised by the device with official bulletins and with the conditions fishers actually met at sea. Frequent false alarms should lead to adjusted thresholds, while any missed event needs careful review. Simple training sessions for crews and families would explain what each colour and sound means. Over time, the companion could become part of a routine safety check carried out before every departure."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "Venugopal Boppana, P. Srinivas"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-12",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "Safe Ride AI",
+   "subtitle": "AI-Powered Smart Helmet for Two-Wheeler Riders",
+   "authors": "Bavisetti Rochana",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-12.jpg",
+    "alt": "Safe Ride AI: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Two-wheelers carry millions of people to work, college and markets every day, and their riders are among the most exposed road users. A helmet protects the head during a crash, but it cannot by itself discourage risky behaviour or call for help. Safe Ride AI proposes a smart helmet that adds sensing and intelligent alerts to this essential piece of safety equipment, aiming to prevent some accidents and shorten the response time when one occurs.",
+      "Sensors inside the helmet can confirm that it is actually being worn and, through a paired unit on the vehicle, discourage starting without it. An alcohol sensor can flag a possible case of drinking before a ride. Motion sensors monitor sudden impact, unusual tilt or a fall, while other signals such as repeated head nodding may indicate drowsiness. Artificial intelligence helps interpret these patterns together, so that a bumpy road is less likely to be mistaken for a collision.",
+      "When a serious fall is detected, the system can sound an alarm and give the rider a short window to cancel it. If there is no response, it sends the location to chosen family members or emergency contacts through a connected phone. Voice prompts can also provide navigation or warnings without requiring the rider to look at a screen. These features are particularly useful for delivery workers and late-night commuters who spend long hours on the road.",
+      "Any added electronics must leave the protective performance of the helmet intact. The shell and liner should not be cut or weakened, and the finished product must meet applicable safety certification. Weight, heat, battery life and water resistance will affect whether riders accept it every day. Alcohol and drowsiness sensing can be influenced by the surroundings, so they need careful testing and honest communication of their limits. Location data should be shared only with consent. With these points addressed, Safe Ride AI could encourage responsible riding and make sure that a rider injured on a lonely road is noticed quickly, when prompt help can matter enormously.",
+      "A useful first trial would fit prototype sensors to a test rig and then to volunteers riding in a controlled area. The team can check how often a genuine fall is detected, how often an ordinary jolt raises a false alarm and whether riders can cancel an alert easily. Comfort during long rides in summer deserves equal attention. Partnering with an established helmet manufacturer would help the electronics meet safety requirements from the start, which is far wiser than adding parts to a finished helmet later."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "MVP Umamaheswara Rao, N V Satyanaryana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-13",
+   "pages": "free",
+   "sample": false,
+   "department": "Industry 4.0 and 5.0",
+   "title": "Smart Whistle Counter and Cooking Monitor for Pressure Cookers",
+   "subtitle": "",
+   "authors": "Palati Hanisha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-13.jpg",
+    "alt": "Smart Whistle Counter and Cooking Monitor for Pressure Cookers: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "In many Indian kitchens, cooking time is measured in whistles. Someone must listen, keep count and switch off the stove at the right moment. A phone call, a crying child or work in another room can easily break that count. The result may be mushy rice, burnt dal, wasted gas or a cooker left on the flame for too long. This idea offers a small and practical remedy: a smart device that counts whistles and monitors the cooking process for the user.",
+      "The unit sits near the stove and uses a microphone, or a vibration or temperature sensor, to recognise each whistle. The user selects the required number, or a saved recipe setting, before cooking. A clear display shows the count so far, and a loud buzzer, light or phone notification signals when the target is reached. Sound processing can help separate a genuine whistle from kitchen noise such as a mixer, television or conversation.",
+      "Further features can turn a counter into a kitchen monitor. It can raise an alert if no whistle is heard within an expected period, which may suggest low water, a leaking gasket or a blocked valve that needs checking. It can time the resting period after the stove is switched off and keep presets for frequently cooked dishes. An optional attachment could close an electric or gas supply automatically, provided it is designed and certified for safe operation.",
+      "The appeal of the concept is its usefulness to ordinary people. Elderly users, students, people with hearing difficulty and busy families could all benefit, especially when visual and vibration alerts are included. Small caterers and hostel kitchens may use it to keep results consistent across batches. The device should be affordable, easy to wipe clean, protected from heat and steam, and usable without a smartphone. Recognition must be tested with different cooker brands and noisy settings. It should be presented as an aid, not a replacement for cooker maintenance or supervision. By solving a familiar problem simply, this innovation can save food and fuel while making cooking less stressful and a little safer.",
+      "A prototype can be tested in a few homes and a hostel kitchen, where the noise and cooking habits differ widely. Recording every whistle alongside the count shown by the device will reveal missed or false detections. Users can also say whether the alarm is loud enough, whether the buttons are easy to understand and where they prefer to place the unit. These observations would shape a low-cost version first, with phone connectivity and additional presets offered as optional features for households that want them."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Dr. G. Shobana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-14",
+   "pages": "free",
+   "sample": false,
+   "department": "Industry 4.0 and 5.0",
+   "title": "AI-Assisted Portable AC Outdoor Unit Installation Safety System for HVAC Technicians",
+   "subtitle": "",
+   "authors": "P Samyuktha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": null,
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "The outdoor unit of an air conditioner often ends up in an awkward place: on a narrow ledge, a high wall or the side of a multi-storey building. Technicians may lean out of windows or work from unstable supports while handling heavy equipment, tools and pipes at the same time. A moment’s imbalance can lead to a fall or a dropped unit that endangers people below. This idea proposes a portable safety system, assisted by artificial intelligence, to support technicians during installation and servicing.",
+      "The system would combine wearable or clip-on sensors with a portable module at the worksite. It can check whether a safety harness is connected to an anchor, monitor the technician’s posture and sudden movement, and sense load or tilt on the mounting arrangement. A camera, where appropriate and consented to, may verify the use of protective equipment. The software interprets these inputs and gives immediate audible or vibration warnings when a risky condition is noticed.",
+      "Safety begins before the work starts. A guided checklist on a phone can ask the team to confirm anchor strength, bracket condition, electrical isolation, weather and the area below. Work can be flagged until the important items are completed. If a fall or prolonged lack of movement is detected, the system can alert a colleague or supervisor with the location. Records of near misses may show service companies where training or better equipment is needed.",
+      "Technology cannot take the place of proper fall protection. Certified harnesses, sound anchor points, suitable lifting aids and trained staff remain essential, and the electronic system should be treated as an additional layer of vigilance. It must be light, quick to set up and unobtrusive, or workers may avoid using it. Too many false warnings would also reduce trust. Field trials with HVAC technicians can refine what it detects and how it communicates. If developed responsibly, the system could build a stronger safety culture in a fast-growing trade and help skilled workers return home unharmed after every job. The team could begin by observing real installations and listing the moments when risk is highest, such as lifting the unit onto its bracket or connecting pipes from a window. A prototype can then be tried on a training wall at low height, never in a dangerous position. Technicians can report whether the sensors get in the way and whether warnings arrive in time to be useful. Service companies might also use the system during apprentice training, building safe habits from the very first job."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "Venugopal Boppana, N V Satyanaryana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-15",
+   "pages": "free",
+   "sample": false,
+   "department": "Industry 4.0 and 5.0",
+   "title": "AI-Based Machine Failure Prediction Using Sound",
+   "subtitle": "",
+   "authors": "T Nandini",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-15.jpg",
+    "alt": "AI-Based Machine Failure Prediction Using Sound: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Experienced operators can often tell that something is wrong with a machine by the way it sounds. A new rattle, a faint grinding or a change in the hum may appear well before a breakdown. In a busy workshop, however, such changes are easy to miss, and expertise is not available on every shift. This idea uses artificial intelligence to listen continuously and warn of developing faults, bringing predictive maintenance within reach of smaller industries.",
+      "A microphone or acoustic sensor is mounted near a motor, pump, compressor, gearbox or other rotating equipment. It first records the machine during healthy operation. The system extracts characteristic features from the sound, such as its frequencies and intensity, and a trained model compares new recordings against this normal pattern. When a meaningful deviation persists, an alert is sent to the maintenance team. With enough labelled examples, the model may also suggest whether the pattern resembles a worn bearing, looseness or imbalance.",
+      "Sound-based monitoring is attractive because it is non-invasive. The machine need not be opened or extensively rewired, and a single portable or fixed unit can be installed with little disruption. A dashboard can show health trends and past alerts, helping managers plan repairs during convenient hours, keep spare parts ready and avoid sudden stoppages. Processing sound on a local device can reduce internet dependence and limit the recording of unnecessary audio.",
+      "Factory floors are noisy, and that is the main technical challenge. Nearby machines, changing loads and different operating speeds can all alter the signal. Careful sensor placement, noise filtering and retraining for each machine will improve reliability, and combining sound with vibration or temperature readings may add confidence. The system should present alerts as prompts for inspection, leaving the final diagnosis to qualified maintenance staff. Privacy should be respected if human voices are likely to be captured. For micro, small and medium enterprises that cannot afford elaborate monitoring systems, this approach could reduce unplanned downtime, extend equipment life and turn a craftsman’s intuition into a tool that stays alert throughout the day and night.",
+      "A pilot can start with one motor or compressor whose failure would stop production. The team records its sound over several weeks, notes maintenance actions and compares each alert with what the technician finds on inspection. This builds a useful history and shows how often warnings are correct. Because genuine faults occur rarely, early versions may only report that something has changed. That is still helpful information, and the diagnosis can become more specific as confirmed examples accumulate across similar machines in different workshops."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "P. Srinivas"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-16",
+   "pages": "free",
+   "sample": false,
+   "department": "Industry 4.0 and 5.0",
+   "title": "AI-Enabled Smart Medicine Box with Intelligent Dose Reminder, Missed Dose Management, and Remote Patient Monitoring",
+   "subtitle": "",
+   "authors": "SK Afreen",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-16.jpg",
+    "alt": "AI-Enabled Smart Medicine Box with Intelligent Dose Reminder, Missed Dose Management, and Remote Patient Monitoring: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Many treatments work only when medicines are taken correctly and on time. For an elderly person managing several tablets, or someone who lives alone, remembering each dose can be difficult. A missed tablet may go unnoticed, and a forgetful patient may even take the same dose twice. This idea proposes a smart medicine box that reminds, records and keeps caregivers informed, adding a layer of support to everyday treatment at home.",
+      "The box is divided into compartments arranged by time or medicine. At the scheduled hour it gives a sound and light signal and highlights the correct compartment. Sensors detect whether the lid was opened or the medicine removed, and the event is recorded with the time. If there is no response, the reminder repeats and can then be followed by a message to a family member or caregiver through a connected application.",
+      "Missed dose management is where intelligence can help most. Rather than simply sounding another alarm, the system can follow instructions that a doctor or pharmacist has entered for each medicine, indicating whether to take it late, skip it or seek advice. It can prevent the next compartment from being confused with the previous one. Over weeks, it may recognise times when doses are often missed and suggest that the schedule be reviewed with a clinician.",
+      "Remote monitoring gives reassurance to children who live away from their parents and helps health workers see patterns of adherence before a follow-up visit. The record also reduces reliance on memory when a doctor asks how regularly medicines were taken. The design should use large, clear labels, voice prompts in familiar languages and a battery backup, and should remain useful when the internet is unavailable. Because opening a compartment does not prove that a tablet was swallowed, the data must be interpreted with care. Health information should be shared only with the patient’s consent and protected securely. The box does not prescribe or change medicines; it supports the plan already set by a professional. Within those limits, it can promote safer medication habits and greater independence for people managing long-term treatment.",
+      "A short trial with a few families, guided by a doctor or pharmacist, would test whether the box fits daily life. The team can observe whether users open the right compartment, how caregivers respond to alerts and how often the sensors record an event wrongly. Refilling should be simple enough to be done once a week without confusion. Affordability also matters, so a basic model with sound and light reminders could be offered alongside a connected version for families who need remote monitoring."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Dr. G. Shobana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-17",
+   "pages": "free",
+   "sample": false,
+   "department": "Energy Efficiency",
+   "title": "AI-Powered Traffic-Aware Street Lighting Optimization Network for Smart Cities",
+   "subtitle": "",
+   "authors": "Makineni Dinesh Chowdary",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-17.jpg",
+    "alt": "AI-Powered Traffic-Aware Street Lighting Optimization Network for Smart Cities: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Street lights usually burn at full brightness from dusk to dawn, whether a road is crowded or completely empty. Faulty lamps may remain dark for days until someone complains, while others stay on well after sunrise. This wastes electricity and public money and can leave dangerous gaps in safety. This idea proposes a network of street lights that uses artificial intelligence to match illumination to actual movement on the road.",
+      "Each pole, or group of poles, is fitted with a controllable LED lamp, sensors for ambient light and movement, and a communication module. Vehicles, cyclists and pedestrians are detected and counted. During busy periods the lamps stay bright; when traffic is light they dim to a safe minimum. As someone approaches, lights ahead can brighten in sequence, so that the path is well lit before they reach it.",
+      "The network learns daily and weekly patterns from the collected data. It can anticipate the evening rush near a market, the quiet after midnight in a residential lane or unusual crowds during a festival. Weather and visibility can also be taken into account, keeping light levels higher during fog or heavy rain. A central dashboard shows energy use and reports failed lamps or abnormal power consumption, enabling maintenance teams to act without waiting for complaints.",
+      "The potential gains are lower electricity bills, reduced emissions, longer lamp life and better upkeep. Traffic information gathered by the system could also assist city planning. Safety must remain the first rule: minimum brightness should be set for each type of road, junctions and accident-prone areas may need constant light, and any fault in a sensor or network should cause lamps to default to full brightness. Detection can be done without identifying individuals or storing images, which protects privacy. A pilot on a few selected streets would allow actual savings and public comfort to be measured before expansion. Designed in this way, the network offers cities a sensible balance between conserving energy and making sure that people feel secure when travelling after dark.",
+      "Before citywide adoption, the municipality could select two similar streets and fit the system on only one. Metered electricity use, lamp failures, repair time and resident feedback can then be compared over several months. The trial should include rainy days, festivals and late-night traffic to show how the network behaves in unusual conditions. Maintenance staff need training on the dashboard, and the data policy should be published openly. Clear evidence from a small stretch would help officials estimate the cost and payback for larger areas."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "Venugopal Boppana, Kaza Raga Sai"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-18",
+   "pages": "free",
+   "sample": false,
+   "department": "Renewable Energy",
+   "title": "AgriPulse",
+   "subtitle": "IoT-Driven Predictive and Closed-Loop Smart Solar Irrigation System",
+   "authors": "Makineni Dinesh Chowdary",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-18.jpg",
+    "alt": "AgriPulse: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "An irrigation timer can start a pump, but it does not know whether the crop actually needs water or whether rain is on the way. AgriPulse aims to go a step further with a solar-powered system that is both predictive and closed-loop. It looks ahead to estimate the coming water requirement and then checks the field’s response, adjusting its own action until the desired condition is reached.",
+      "Sensors record soil moisture, temperature and other field conditions. These readings are combined with information about the crop, its stage of growth and the weather forecast. A predictive model estimates how quickly the soil is likely to dry and recommends when irrigation should begin. If useful rain is expected, watering can be reduced or postponed. When the pump runs, moisture readings provide feedback, and the controller stops the flow once the root zone has received enough.",
+      "This feedback is what separates a closed-loop system from simple automation. A blocked emitter, a weak pump or an unexpected hot spell can all upset a fixed schedule. By comparing what should have happened with what the sensors report, AgriPulse can notice that water is not reaching the soil and warn the farmer. A flow sensor can add further protection by identifying leaks or a pump running dry.",
+      "Solar energy makes the system well suited to remote fields and daytime pumping, with a small battery keeping monitoring and communication alive after sunset. Farmers can view status and history on a phone, receive alerts and switch to manual control whenever they wish. The benefits may include savings in water and labour, lower energy costs and more consistent crop growth. Prediction is never perfect, so safe limits, reliable sensors and calibration for local soil are necessary, and the system should continue with basic rules if the internet connection fails. Offering shared or instalment-based purchase options through farmer groups could help with the initial cost. AgriPulse thus brings together clean power and intelligent control to help agriculture produce more from every drop, a goal of growing importance where rainfall is uncertain and groundwater is under pressure.",
+      "A field trial would show how accurate the predictions are under local conditions. The team can compare the forecast soil moisture with later sensor readings and note the occasions when weather forecasts were wrong. Water delivered, pumping energy and crop growth should be recorded against a conventionally irrigated plot. These results would help tune the model for each crop stage. Farmers should always be able to see why the system started or stopped a pump, because trust grows when automatic decisions are easy to understand."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "Kaza Raga Sai, Venugopal Boppana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-19",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "BreathScan",
+   "subtitle": "Multi-Marker Breath Health Screening Device",
+   "authors": "Yarra Chandu",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-19.jpg",
+    "alt": "BreathScan: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Every breath carries small amounts of gases produced by the body. Changes in some of these compounds have been associated with conditions affecting metabolism, the lungs, the gut and other organs. Collecting breath is painless and needs no needle, which makes it an appealing route for early screening. BreathScan proposes a portable device that measures several breath markers together and highlights patterns that may deserve medical attention.",
+      "The user blows through a hygienic, disposable mouthpiece into a sampling chamber. An array of sensors measures selected gases and compounds, such as acetone, ammonia or carbon monoxide, along with temperature and humidity so that readings can be corrected. A processing unit analyses the combined signal instead of relying on any single value. Results are presented in simple categories, with a record that can be compared over time.",
+      "Such a device could be useful at health camps, primary health centres and workplaces, where many people can be checked quickly. Someone whose pattern falls outside the expected range can be advised to undergo proper laboratory tests and consult a doctor. Trends from repeated readings may encourage people to seek care earlier or to follow up on lifestyle advice. Low operating cost and ease of use would be major strengths in areas with limited diagnostic facilities.",
+      "The scientific caution is substantial. Breath composition changes with food, smoking, medicines, exercise, mouth hygiene and the surrounding air. Low-cost sensors may also drift or react to more than one gas. BreathScan should therefore be described as a screening aid, not a diagnostic test, and a normal result must never be taken as proof of good health. Clinical studies comparing its output with established tests are needed to show which conditions it can reliably indicate. Regular calibration, infection control, consent and secure handling of health data are equally important. With rigorous validation and honest claims, the concept could become a convenient first step that guides people towards timely investigation, showing how sensing technology and data analysis may support preventive healthcare.",
+      "Development should begin with repeatable measurements on known gas mixtures, to check the sensitivity and stability of each sensor. Studies with volunteers, approved by an ethics committee, can then examine how readings vary with food, time of day and other factors. Only after this groundwork should the team test whether patterns differ between people with and without a particular condition. Focusing on one or two well-studied markers at first would make the claims clearer and give clinicians a sounder basis for judging the device."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "M. Lakshmi Durga"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-20",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "EYELINKAI",
+   "subtitle": "AI Eye-Blink Communication System for Paralyzed Patients",
+   "authors": "Yerninti Venu",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-20.jpg",
+    "alt": "EYELINKAI: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Paralysis caused by stroke, injury or progressive disease can take away speech and hand movement while leaving a person fully aware. Expressing thirst, pain or a simple wish may then depend on others guessing correctly. In many such cases, control of the eyelids remains. EYELINKAI proposes an artificial intelligence system that turns intentional eye blinks into words, commands and calls for help. A camera placed in front of the user tracks the eyes, and software detects when they close and for how long. It learns to distinguish deliberate blinks from the natural ones that occur all the time. A screen or audio guide moves through choices such as water, food, pain, toilet, or letters of the alphabet, and the person blinks to select. The chosen message is displayed and spoken aloud, and urgent requests can be sent to a caregiver’s phone.",
+      "Personalisation is essential because every patient’s abilities differ. Blink duration, scanning speed and vocabulary should be adjustable, and frequently used phrases can be placed first to reduce effort. Predictive text can shorten the time needed to build a sentence. Regional language support would let patients communicate naturally with their families. Using a standard camera and computer or tablet can keep the cost far lower than many specialised assistive devices.",
+      "The system must also respect comfort and fatigue. Long sessions can tire the eyes, so rest options and a clear pause command are needed. It should work in dim rooms, with spectacles and in different lying positions, and include a reliable way to confirm selections and correct mistakes. Video is best processed on the device to protect privacy. Trials guided by therapists and caregivers will show how well it works for people with varying conditions, and it may not suit those whose eye control is severely affected. Where it does suit them, EYELINKAI can restore something deeply human: the ability to ask, refuse, explain and join a conversation. That independence may ease anxiety for patients and families alike and improve the quality of daily care.",
+      "The most valuable guidance will come from patients, families, speech therapists and nurses. A first version could offer only a few essential choices and add the alphabet once the user is comfortable. The team can measure how long a selection takes, how many errors occur and how tired the person feels after use. An emergency blink pattern that works from any screen would add safety. Caregivers also need a quick way to adjust the camera and settings, so that communication is never delayed by the setup."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Syed Nahida"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-21",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "MediVoice",
+   "subtitle": "Talking Medical Box for Medication Management",
+   "authors": "MD Fiza Anjuman",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-21.jpg",
+    "alt": "MediVoice: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "A silent alarm or a blinking light tells a person that something is due, but not what to take. Patients with weak eyesight or limited reading ability may struggle with small labels and similar-looking strips. MediVoice proposes a talking medical box that gives spoken guidance in a familiar language, making medication routines easier to understand and follow.",
+      "A caregiver sets up the schedule once, assigning medicines to compartments and recording or selecting the voice messages. At the correct time, the box announces the dose, for example which compartment to open and whether the medicine is to be taken before or after food. The compartment lights up to match the instruction. A sensor or confirmation button records the response, and the reminder is repeated if none is received.",
+      "Voice makes the device feel approachable. Messages in the mother tongue, delivered clearly and patiently, can be easier to trust than a text notification. A family member could even record the reminders. The box can announce when a compartment is running low, warn if the wrong one is opened and keep a simple history for review. Caregiver alerts can be offered as an option, while the basic speaking and reminder functions continue without a smartphone or internet connection.",
+      "The concept is particularly relevant for senior citizens, visually impaired users and households managing long-term conditions such as diabetes or blood pressure. It reduces the burden on family members who must otherwise repeat instructions many times a day. Good design would include large buttons, adjustable volume, a replay option, battery backup and locking or child-resistant storage. Accuracy depends on correct loading and an updated prescription, so a pharmacist or caregiver should check the contents periodically, especially after a change in treatment. MediVoice supports adherence but does not replace medical advice. Its value lies in simplicity: a box that speaks at the right moment can help people feel more confident and independent in looking after their health, without asking them to learn complicated technology.",
+      "A trial among elderly users would show which messages are easiest to understand. The team can test different voices, speaking speeds and reminder intervals, and note whether users act correctly without help. Caregivers can report how long weekly setup takes and whether changing a prescription is straightforward. The device should announce a low battery well in advance. Offering several regional languages and a hearing-friendly volume with a bright light would widen its usefulness to people with different abilities and living arrangements."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "MVP Uma Maheswara Rao, P. Srinivas"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-22",
+   "pages": "free",
+   "sample": false,
+   "department": "Industry 4.0 and 5.0",
+   "title": "PlasticGuard AI",
+   "subtitle": "Portable Device for Microplastic Detection in Food and Water",
+   "authors": "Bekkam Lakshmi Tulasi",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": null,
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Plastic does not simply disappear when it is discarded. It breaks into tiny fragments that have been reported in water, salt, seafood and many other items people consume. Scientists are still studying what this means for health, but detecting these particles usually requires skilled staff and costly laboratory instruments. PlasticGuard AI proposes a portable screening device that could make the first level of checking quicker and more accessible.",
+      "A liquid sample, or a prepared food extract, passes through a fine filter that captures suspended particles. A suitable dye may be used to make likely plastic fragments glow under a particular light. A magnifying camera records the filter, and an AI model examines the images to count particles and classify them by size and shape, such as fibres or fragments. The device then reports an estimated level and stores the result for comparison.",
+      "Artificial intelligence reduces the tedious work of counting by eye and can apply the same criteria to every image. Portability allows checks closer to the source, whether at a water point, a food unit, a school laboratory or a field survey. Results gathered from many locations could help researchers and local bodies identify places that need detailed study. The device can also serve as an educational tool that makes an invisible form of pollution visible.",
+      "A reliable result depends on careful sampling. Fibres from clothing, containers or room air can contaminate a sample, and natural particles may take up dye and look like plastic. Clean handling, blank tests and validation against established laboratory methods are therefore essential. Optical imaging also has limits for very small particles and cannot always confirm the type of polymer. PlasticGuard AI is best positioned as a screening instrument that flags samples for confirmatory analysis, not as a certificate of safety. With transparent reporting of its detection range and uncertainty, it could help small food and water enterprises monitor their processes and encourage wider awareness about plastic use and waste, linking environmental protection with concern for what reaches the plate and glass.",
+      "The first milestone should be a set of carefully prepared samples containing known numbers and sizes of particles. Running them repeatedly through the device will show how many it finds, how often it mistakes other material for plastic and how consistent its counts are. Selected real samples can then be sent to an equipped laboratory for comparison. Publishing the smallest size the device can reliably detect would help users interpret results sensibly. A disposable or easily cleaned filter holder would reduce cross-contamination between tests."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Dr. K. V. Sambasiva Rao"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-23",
+   "pages": "free",
+   "sample": false,
+   "department": "Industry 4.0 and 5.0",
+   "title": "SMARTRETRO",
+   "subtitle": "Universal Modular IIoT Retrofit Platform for Predictive Maintenance and Energy Optimization of Legacy MSME Machinery",
+   "authors": "V Pranathi",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-23.jpg",
+    "alt": "SMARTRETRO: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Across India’s small industries, lathes, presses, looms, compressors and pumps continue to work many years after installation. They remain mechanically useful but provide little information about their health or energy use. Replacing them with new connected machines is often unaffordable. SMARTRETRO proposes a modular Industrial Internet of Things kit that adds digital awareness to existing equipment, allowing enterprises to modernise step by step.",
+      "The platform consists of a common gateway and plug-in sensor modules. Depending on the machine, a user may add sensors for vibration, temperature, electric current, power, speed or operating time. External and clamp-on sensors reduce the need to alter the original controls. The gateway gathers data, performs basic analysis near the machine and sends selected information to a dashboard available on a computer or phone.",
+      "Two benefits follow. For maintenance, changes in vibration, heat or current can reveal wear, misalignment or overload before a failure stops production. For energy, the system can show how much power is used during productive work, idling and start-up. Owners may discover that a motor runs unnecessarily between jobs or that one machine consumes much more than a similar one. Alerts and simple reports turn these observations into action.",
+      "Modularity and universality make the idea attractive to MSMEs with mixed equipment. A workshop can begin with one critical machine and expand as savings are demonstrated. Installation should be quick, the dashboard should use plain language, and the system should store data locally when the network is down. Because no two machines behave identically, a baseline must be recorded for each and alert limits tuned with maintenance staff. Electrical safety, secure communication and ownership of production data also need attention. The kit provides early information but does not replace inspection or repair. By extending the useful life of existing assets, reducing wasted energy and limiting unexpected downtime, SMARTRETRO offers a realistic path to Industry 4.0 that builds on what small manufacturers already own instead of asking them to start again.",
+      "A good starting point is a single enterprise with a mix of old machines. After installing the kit on one of them, the team can spend a few weeks recording normal operation, idle time and power use. The owner and operators can then agree which alerts deserve action. Savings should be calculated from measured readings, not assumed in advance. A short training session and a printed guide would help staff relocate sensors, check connections and read the dashboard without depending on outside experts for every small change."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Kaza Raga Sai"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-24",
+   "pages": "free",
+   "sample": false,
+   "department": "Robotics and Automation",
+   "title": "Smart Wildlife Protection System Using AI-Enabled Drones",
+   "subtitle": "",
+   "authors": "Palati Hanisha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-24.jpg",
+    "alt": "Smart Wildlife Protection System Using AI-Enabled Drones: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Forest staff are expected to guard large and difficult landscapes with limited people and visibility. Poaching, forest fires, injured animals and wildlife straying towards villages all demand quick attention. Patrolling on foot or by vehicle cannot cover every area, particularly at night. This idea proposes a wildlife protection system that uses drones equipped with artificial intelligence to observe, detect and alert.",
+      "Drones fly planned routes or respond to reports from field sensors and staff. Ordinary and thermal cameras capture images, while AI models help identify animals, people, vehicles and signs of fire. When something of concern is detected, its location and image are sent to a control room, where trained personnel verify it and decide the response. Thermal imaging is especially helpful for noticing warm bodies in darkness or light vegetation.",
+      "The system can support conflict prevention as well as enforcement. If elephants or other large animals are seen approaching farmland or a settlement, forest officials can warn residents early and organise a safe response. Aerial surveys may also help in monitoring water sources, habitat damage and animal movement. Records of repeated incidents can guide patrol planning and show where fences, warning systems or habitat restoration might be most useful.",
+      "Drones must be used with sensitivity. Noise and low flights can stress animals and birds, so routes, altitude and timing should follow expert guidance. Permissions from forest and aviation authorities are required, and the privacy and rights of forest-dwelling communities must be respected. Images of rare species and their locations need protection so that they are not misused. Battery life, dense canopy, rain and poor connectivity will limit coverage, which means drones should strengthen ground teams and not replace them. A carefully monitored pilot can establish where the technology performs well and how often it raises false alarms. Used responsibly, it can give forest personnel earlier information and reduce the need to enter dangerous situations blindly, contributing to the safety of both wildlife and the people who live beside it.",
+      "A pilot should be planned with the forest department in a limited area where a known problem exists, such as repeated crop raiding by animals. The team can record detection distance, false alarms, flight time and how quickly staff are able to respond. Local residents should know why drones are flying and how to report sightings. Observing animal behaviour during flights will help set safe altitudes. Findings from the pilot would show whether drones add value beyond existing patrols, watchtowers and community warning networks."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Dr. G. Shobana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-25",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "Smart Wound Monitoring System (SWMS)",
+   "subtitle": "Continuous Wound Monitoring without Removing Dressing",
+   "authors": "N Lalithya",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-25.jpg",
+    "alt": "Smart Wound Monitoring System (SWMS): concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "To check how a wound is healing, a dressing is usually opened. Doing this often can cause pain, disturb fragile new tissue and expose the area to germs. Leaving it closed for long periods, however, may delay the discovery of infection. The Smart Wound Monitoring System proposes a way to follow important signs continuously while the dressing stays in place.",
+      "Thin, flexible sensors are placed within or beside the dressing in a safe, skin-compatible layer. They can measure indicators such as temperature, moisture and pH, changes in which may suggest inflammation, infection or a dressing that is saturated. A small electronic module collects the readings and sends them wirelessly to a phone or nursing station. An alert is raised when values move away from the patient’s expected pattern.",
+      "Continuous information could change the timing of care. A dressing may be changed when there is a reason, and not only because a fixed interval has passed. Nurses can prioritise patients whose readings are worsening, and those recovering at home may avoid some unnecessary trips. This could be valuable for people with diabetic foot ulcers, pressure injuries, burns or surgical wounds, particularly where skilled wound care is far away. A history of readings also gives the doctor a clearer picture between visits.",
+      "The system is a support for clinical care, not a substitute for examination. Readings can vary with body position, room temperature and type of dressing, and no single value confirms infection. Fever, spreading redness, increasing pain or a foul smell should prompt medical attention whatever the device shows. Sensors and dressings must be sterile where required and tested for skin safety, comfort and accuracy through clinical trials. Electronics should be low power and either safely disposable or easy to disinfect. Patient data must be secured. If these requirements are met, SWMS can help detect problems earlier while sparing patients needless disturbance, making follow-up more comfortable and better informed for both caregivers and clinicians.",
+      "Early work can be done on laboratory models that simulate changes in temperature, moisture and pH under a dressing. Once the sensors prove stable, ethically approved clinical studies can compare their readings with the assessment of wound care specialists. Nurses and patients should comment on comfort, ease of application and how alerts appear. Starting with one type of chronic wound would make the evaluation more focused. The team must also decide who receives an alert and how soon they are expected to respond to it."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Kaza Raga Sai"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-26",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "SnapQC",
+   "subtitle": "Plug-and-Play Edge-AI Visual Quality Inspection Device for MSMEs",
+   "authors": "Palvi Sharma",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-26.jpg",
+    "alt": "SnapQC: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Quality decides whether a small manufacturer wins repeat orders or faces rejected consignments. In many units, inspection still depends on a worker examining each item by eye. Attention naturally fades over a long shift, standards differ between people and defects can slip through. Industrial vision systems are available, but their cost and setup can discourage smaller firms. SnapQC proposes a plug-and-play device that brings automated visual inspection to the MSME shop floor.",
+      "The unit combines a camera, consistent lighting and a small edge computer. It is mounted over a work table or conveyor and shown examples of acceptable and defective products. An AI model then examines each new item and flags problems such as scratches, cracks, missing parts, wrong colour or poor printing. A light, buzzer or simple rejection signal tells the operator what to do, and counts are recorded automatically.",
+      "Because processing happens on the device, inspection is fast and does not depend on an internet connection. Product images remain within the factory, which matters to firms handling a customer’s designs. A guided interface could let a supervisor set up a new product without writing code. Daily summaries reveal which defects occur most often and when, helping the team trace causes back to a tool, material batch or process setting.",
+      "SnapQC can change the role of the inspector from repetitive checking to solving the problems that create defects. Consistent inspection may reduce waste, rework and complaints, and help small suppliers meet the expectations of larger buyers. Performance will depend on good lighting, stable positioning and enough representative samples, especially of rare faults. Shiny, transparent or irregular items can be difficult, and the model should be checked periodically and updated when products change. It is wise to run it alongside manual inspection at first and compare results. Offered as an affordable and portable kit, with rental or shared options, SnapQC could make digital quality control a practical first step for enterprises that want to grow their reputation without heavy investment in new production lines.",
+      "A trial on one product line is the best way to begin. Operators can collect pictures of good and defective items, run the device beside manual inspection and record every disagreement between the two. Reviewing those cases will improve both the model and the written quality standard. The firm can then measure changes in rejections, rework and inspection time. A clear procedure for camera cleaning, lighting checks and retraining after a design change will keep performance steady long after the initial installation."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "O. Jahnavi, S Sai Bala Krishna"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-27",
+   "pages": "free",
+   "sample": false,
+   "department": "Automotive Technology",
+   "title": "ThermSense",
+   "subtitle": "Acoustic and Gas Sensor Fusion Early Warning Retrofit for EV Battery Thermal Runaway",
+   "authors": "Mahankali Karunya Prem",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-27.jpg",
+    "alt": "ThermSense: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Electric vehicles are becoming a common sight, and public confidence in them depends greatly on battery safety. A damaged or faulty cell can enter thermal runaway, a self-accelerating rise in temperature that may spread to neighbouring cells and lead to fire. Temperature sensors alone may notice trouble late, particularly if they are far from the affected cell. ThermSense proposes a retrofit unit that listens and sniffs for earlier warning signs.",
+      "A stressed cell can release gases as internal reactions begin, and the opening of its safety vent may produce a distinctive sound. ThermSense combines gas sensors with an acoustic sensor placed in or near the battery enclosure. A processor examines both signals together with available temperature data. When the pattern suggests danger, the device warns the driver with sound and light and can send a notification to the owner.",
+      "Sensor fusion is valuable because each signal has weaknesses on its own. Road noise can resemble a sharp sound, and outside fumes may affect a gas reading. Requiring the evidence to agree, or weighing the signals intelligently, can reduce false alarms while preserving sensitivity. The retrofit approach also matters, since many electric two-wheelers, three-wheelers and storage packs already in use could benefit without being redesigned or replaced.",
+      "Early warning can give people time to stop, move away and alert emergency services, especially during charging when a vehicle may be unattended. The device does not extinguish a fire or repair a cell, and it should never encourage anyone to inspect a suspect battery closely. Installation inside high-voltage equipment requires qualified technicians and must not compromise the sealing, warranty or certification of the pack. The sensors must survive vibration, heat, water and ageing, and their performance needs controlled testing by specialised battery laboratories. Once validated, ThermSense could add a useful independent layer of protection alongside the battery management system, supporting safer adoption of electric mobility for riders, fleet operators and the families who charge vehicles close to their homes. All abuse testing of cells must be carried out by qualified laboratories inside proper protective chambers. Such tests can show which gases and sounds appear, and how much warning time the unit provides before temperature rises sharply. Road trials with healthy batteries can then measure false alarms caused by traffic, rain or fuel fumes. The team should report both detection rates and missed events. Clear instructions for users, telling them to move away and call for help, must accompany every alert."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "Lingamaneni Indraja, Gummadi Jithendra"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-28",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "ThermoShield",
+   "subtitle": "Man-Portable Modular All-Climate Shelter",
+   "authors": "Perla Jaswanth Surya Teja Kalyan",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": null,
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Shelter is one of the first needs when people work or take refuge in harsh surroundings. Disaster relief teams, soldiers, surveyors, trekkers and displaced families may face fierce heat, biting cold, rain or wind, sometimes within the same week. An ordinary tent offers limited insulation, while sturdier structures are heavy and slow to move. ThermoShield proposes a modular shelter that a person can carry and adapt to different climates.",
+      "The design is built around a lightweight frame and interchangeable layers. A reflective outer surface can reduce heat gain in summer, a waterproof sheet can keep out rain and an added insulating liner can retain warmth in cold conditions. Vents allow moisture and stale air to escape. Panels and poles pack into a carry bag, and colour-coded connectors can help users assemble the shelter quickly, even with gloves or in poor light.",
+      "Modularity means users take only what the situation requires. Several units may be joined to form a larger space for a medical post, store or family. A raised or well-insulated floor can protect against damp ground. Optional solar charging for a small lamp and communication device would be helpful where power has failed. Damaged components can be replaced individually, extending the life of the whole system and reducing waste.",
+      "The real test lies in the balance between weight, comfort, strength and cost. All-climate performance has to be demonstrated through trials measuring inside temperature, water resistance, wind stability and setup time. Materials should resist fire and ultraviolet damage and be safe for enclosed occupation. Users must be clearly warned against burning fuel inside without proper ventilation. Anchoring methods should suit sand, soil, rock and snow. With feedback from relief workers and field users, ThermoShield can be refined into a dependable, rapidly deployable space. Its promise is straightforward: to give people protection and a measure of dignity wherever conditions are difficult and permanent buildings are out of reach.",
+      "Prototypes can be pitched during hot, wet and cold conditions, with temperature and moisture recorded inside and outside each configuration. Volunteers can time the assembly, carry the packed shelter over a fixed distance and note which connectors or panels cause difficulty. Repeated opening and folding will reveal weak seams and joints. Cost should be assessed layer by layer, so that agencies can order a basic version for mild weather and add insulation only where needed. Repair patches and spare poles should travel with each kit."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Venugopal Boppana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "cse-29",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "FraudLens AI",
+   "subtitle": "Explainable Multi-Modal Screenshot Authentication and Fraud Prevention",
+   "authors": "Kaza Raga Sai",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-29.jpg",
+    "alt": "FraudLens AI: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "A screenshot is often accepted as proof of payment, a message or a booking. Yet images can be edited with freely available tools, and fabricated screenshots may be used to mislead shopkeepers, sellers, employers and ordinary families. A hurried glance rarely reveals the change. FraudLens AI proposes a system that examines screenshots from several angles and explains why one appears suspicious.",
+      "The user uploads an image, and the system reads its text while also studying its layout, fonts, spacing, alignment, compression patterns and available file information. It checks whether details agree with one another, such as dates, amounts, reference formats and the usual structure of the claimed application. Visual analysis and language understanding are combined into a risk assessment, with questionable regions highlighted on the image.",
+      "Explainability sets the idea apart. A bare label of genuine or fake gives a user little reason to trust it. FraudLens AI can instead point out that a figure uses a slightly different typeface, that pixels around a name look altered or that the timestamp conflicts with other information. This helps people make informed decisions and teaches them what to watch for. Small merchants could use it as an immediate caution before releasing goods.",
+      "Analysis of an image can never prove that a transaction happened. A skilled forgery may pass, and heavy compression may make an honest screenshot look suspicious. Payments should therefore be confirmed in the recipient’s bank account or official application, and other claims verified with the issuing source. The system should express uncertainty plainly and allow human review. Screenshots often contain personal and financial details, so uploads need encryption, limited storage and clear consent, with sensitive fields masked wherever possible. Models must be updated as apps change their design and fraudsters change their methods. Used as a warning tool alongside proper verification, FraudLens AI can reduce hasty acceptance of false evidence and strengthen trust in everyday digital dealings.",
+      "To build the system responsibly, the team needs a varied collection of genuine and deliberately altered screenshots gathered with permission. Testing on images the model has never seen will show how well it copes with new apps, languages and editing methods. Both error types should be reported: forgeries that slip through and genuine images wrongly flagged. A simple mobile interface with plain explanations would suit busy shopkeepers. Awareness messages within the app can also remind users never to share passwords or one-time codes."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor",
+     "Venugopal Boppana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "group-counselling-motivation",
+   "pages": "free",
+   "sample": false,
+   "department": "Psychology and education",
+   "title": "Impact of Group Counselling to Enhance Intrinsic Motivation",
+   "subtitle": "Group counselling can turn “I have to” into “I want to”. In a safe, guided circle, people rediscover their own reasons to learn, work and grow",
+   "authors": "K.V. Padmavathi",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/group-counselling-image-2.jpg",
+    "alt": "A counsellor with a small group sitting in a circle",
+    "size": 72
+   },
+   "sections": [
+    {
+     "heading": "Why motivation fades",
+     "paragraphs": [
+      "Intrinsic motivation is the drive to do something because it is interesting, meaningful or satisfying in itself. Marks, salaries, praise and punishment can push us for a while. When they become the only reason, curiosity often shrinks. Comparison, fear of failure and constant criticism make matters worse.",
+      "Psychologists Edward Deci and Richard Ryan, in their Self-Determination Theory, identify three needs that nourish inner drive: autonomy (having a choice), competence (feeling capable) and relatedness (feeling connected). A well-run group can serve all three."
+     ]
+    },
+    {
+     "heading": "How the group helps",
+     "paragraphs": [
+      "A counselling group usually brings together six to twelve members with a trained counsellor. Its power lies in what members give one another.",
+      "• **Belonging:** Discovering that others share the same doubts reduces isolation and shame.",
+      "• **Hope:** Watching a peer overcome a hurdle makes change seem possible.",
+      "• **Feedback:** Honest, kind observations help members notice strengths they had overlooked.",
+      "• **Ownership:** Members set personal goals, so the effort feels chosen rather than imposed.",
+      "• **Confidence:** Role-play, sharing and problem-solving offer small successes that build self-belief."
+     ]
+    },
+    {
+     "heading": "What changes",
+     "paragraphs": [
+      "Consider a student who studies only to avoid scolding. Over several sessions, she explores what she enjoys, links her studies to a future she cares about and reports her progress to the group. Gradually, the question shifts from “What will others think?” to “What do I want to achieve?”",
+      "The same process can help teachers facing burnout, employees who feel stuck and adults starting afresh. Likely gains include greater persistence, self-awareness, participation and willingness to take on challenges."
+     ]
+    },
+    {
+     "heading": "Making it work",
+     "paragraphs": [
+      "Group counselling is not a lecture or a one-day pep talk. It needs regular sessions, clear rules of confidentiality and voluntary participation. The counsellor should encourage every voice without forcing anyone to speak. Activities such as goal journals, strength mapping and reflection circles keep the learning alive between meetings.",
+      "Results also differ from person to person. Some members may need individual counselling as well, especially when low motivation stems from depression, anxiety or difficulties at home."
+     ]
+    },
+    {
+     "heading": "The spark within",
+     "paragraphs": [
+      "Motivation cannot simply be poured into someone. It can, however, be awakened. By offering acceptance, choice and encouragement, group counselling helps people hear their own reasons for moving forward. Schools, colleges and workplaces that make room for such groups invest in something lasting: individuals who keep going even when no one is watching."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Position",
+     "Assistant Professor (Psychology)"
+    ],
+    [
+     "Institution",
+     "Dr. RVR NRI University"
+    ]
+   ]
+  },
+  {
+   "id": "cse-30",
+   "pages": "free",
+   "sample": false,
+   "department": "Other Frontier Technologies",
+   "title": "CyberShield MSME",
+   "subtitle": "Plug-and-Play Cybersecurity, Compliance and Co-operative Backup Appliance",
+   "authors": "S Sai Bala Krishna",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/cse-30.jpg",
+    "alt": "CyberShield MSME: concept illustration"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Small businesses now depend on computers and phones for invoices, orders, stock and customer records. Many have no information technology staff, use shared passwords and keep their only copy of data on one machine. A ransomware attack, theft or disk failure can halt operations for days. CyberShield MSME proposes a single appliance that brings basic protection, compliance guidance and backup together in an easy form.",
+      "The device connects to the office network and guides the owner through setup. It can filter known harmful websites, apply firewall rules, watch for unusual network activity and list devices that are connected. Alerts are written in plain language and explain what to do next. A compliance dashboard turns good practice and applicable data protection duties into a checklist, covering matters such as access control, software updates and records of incidents.",
+      "The co-operative backup feature is a distinctive element. Participating businesses could store encrypted fragments of one another’s backups, so that a copy survives away from the original premises without depending entirely on expensive services. Data is encrypted before it leaves the owner, meaning partners holding it cannot read it. Versioned copies make it possible to return to a state from before an infection or accidental deletion.",
+      "For an MSME, the attraction lies in having sensible defaults and one place to see the health of its digital systems. Still, no appliance can guarantee security. Staff awareness, strong unique passwords, multifactor authentication and timely updates remain necessary. The product itself must receive secure updates, and recovery should be tested regularly, since an untested backup may fail when needed. The co-operative model also requires clear agreements on storage, availability, liability and what happens when a member leaves, along with careful protection of encryption keys. Designed with these safeguards, CyberShield MSME could make a reasonable level of cyber resilience affordable to shops, clinics, workshops and offices, helping them continue serving customers with confidence even after something goes wrong.",
+      "A small group of friendly businesses could try the appliance first. The pilot can record setup time, the number of useful and unnecessary alerts, and whether owners act on the advice given. Planned recovery drills should confirm that files can be restored within an acceptable time, even when one partner is offline. Feedback would help simplify the checklist and the language of warnings. A local support partner offering periodic health checks could give owners without technical staff the confidence to keep the system properly maintained."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": [
+    [
+     "Mentor(s)",
+     "Kaza Raga Sai, Venugopal Boppana"
+    ],
+    [
+     "Department",
+     "Computer Science and Engineering"
+    ]
+   ]
+  },
+  {
+   "id": "project-my6t41zk",
+   "pages": "free",
+   "sample": false,
+   "department": "",
+   "title": "Student Innovation Submissions",
+   "subtitle": "",
+   "authors": "",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": null,
+   "sections": [
+    {
+     "heading": "Smart Women Safety System Using Mobile App and Smart Technology",
+     "paragraphs": [
+      "I would like to submit my innovative idea for the college science magazine \"INNOVATION\".",
+      "Project Title: Smart Women Safety System Using Mobile App and Smart Technology"
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Women's safety is an important issue in today's society. Technology can play an important role in improving women's safety. My idea is to develop a Smart Women Safety System using a mobile application and a smart wearable device."
+     ]
+    },
+    {
+     "heading": "Problem Statement",
+     "paragraphs": [
+      "Women may face safety problems while travelling alone, walking at night, or in unfamiliar places. During emergencies, contacting family members or trusted people quickly can be difficult."
+     ]
+    },
+    {
+     "heading": "Proposed Solution",
+     "paragraphs": [
+      "I propose a Smart Women Safety System that connects a mobile application with a smart wearable device such as a smart bracelet or smartwatch. This system helps users send emergency alerts and share their location with trusted contacts."
+     ]
+    },
+    {
+     "heading": "Working Process",
+     "paragraphs": [
+      "1. The user connects the smart wearable device to the mobile application. 2. The application allows users to add emergency contacts. 3. In an emergency, the user can activate the SOS alert feature. 4. The mobile application sends an emergency notification to selected contacts. 5. The application can share the user's live location when location services and internet connectivity are available.",
+      "6. Trusted contacts can use this information to provide assistance."
+     ]
+    },
+    {
+     "heading": "Main Features",
+     "paragraphs": [
+      "• Emergency SOS alert.",
+      "• Live location sharing.",
+      "• Smart wearable device connectivity.",
+      "• Emergency contact management.",
+      "• Simple and user-friendly interface."
+     ]
+    },
+    {
+     "heading": "Advantages",
+     "paragraphs": [
+      "This system can help women contact trusted people quickly during emergencies. It is useful for students, working women, and women who travel alone. It also encourages the use of technology to solve real-world problems."
+     ]
+    },
+    {
+     "heading": "Future Scope",
+     "paragraphs": [
+      "In the future, this system can be improved by adding voice assistance, smart sensors, and better connectivity features. It can also be developed with additional languages to make it accessible to more users."
+     ]
+    },
+    {
+     "heading": "Conclusion",
+     "paragraphs": [
+      "The Smart Women Safety System is an innovative idea that combines mobile applications and smart technology. My aim is to use technology to support women's safety and help create a safer society.",
+      "[right]*Bhavana, 1st Year, B.Tech*"
+     ]
+    },
+    {
+     "heading": "ShopWise AI – A Personalised Multi-Platform Shopping Intelligence Assistant",
+     "paragraphs": [
+      "I'm proposing an innovative technology concept for consideration in our college magazine, INNOVATION.",
+      "SHOPWISE AI – A Personalised Multi-Platform Shopping Intelligence Assistant",
+      "SHOPWISE AI is a proposed AI-powered application that helps users compare products and services across multiple platforms, including Amazon, Flipkart, Meesho, Myntra, AJIO, Swiggy, Zomato and IKEA, through a single interface.",
+      "Its key innovation is personalised, account-based price comparison. By securely connecting users' shopping accounts through authorised integrations, the application aims to identify their individual benefits, such as coupons, first-order discounts, cashback, loyalty rewards, Flipkart SuperCoins and membership offers.",
+      "Instead of comparing only displayed prices, it calculates the actual eligible purchase cost for each user. For example, the same product may have different effective prices for two users because their available rewards and offers differ.",
+      "The application would also compare delivery estimates, shipping charges, seller reliability, product specifications, warranties and return policies to recommend the most suitable option based on the user's budget and delivery requirements."
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "Proposed Implementation",
+     "paragraphs": [
+      "The system would combine AI-based product matching, secure account integrations, coupon and reward analysis, price comparison, delivery optimisation and an intelligent recommendation engine. It would use authorised platform APIs or other permitted data sources wherever available.",
+      "The central objective is to transform ordinary price comparison into personalised shopping intelligence, helping every user make smarter and more economical purchasing decisions.",
+      "I believe this concept would be a valuable contribution to the magazine's focus on science, technology and practical innovation. I kindly request you to consider it for publication.",
+      "[right]*Vindhya, 1st Year, B.Tech*"
+     ]
+    },
+    {
+     "heading": "Smart CCTV and Quantum Street Cleaning Route Optimizer",
+     "paragraphs": [
+      "Article Title: Smart CCTV and Quantum Street Cleaning Route Optimizer",
+      "Urban sanitation is one of the quietest tests of smart-city engineering. Across growing cities like Vijayawada, municipal garbage trucks still follow largely fixed daily schedules. When collection routes ignore live street conditions, crews lose time servicing already clean stretches while heavily soiled or overflowing lanes wait longer than they should. At the same time, computing continuous, city-wide dynamic re-routing on conventional machines becomes increasingly expensive as traffic constraints, intersections, and priority zones multiply.",
+      "The Smart CCTV & Quantum Street Cleaning Route Optimizer tackles this bottleneck by combining existing municipal infrastructure with a hybrid optimization workflow. Rather than installing costly roadside IoT sensors or asking residents to adopt another mobile app, the concept reuses existing city CCTV feeds to detect dirty roads automatically using computer vision. Those live cleanliness signals turn sanitation from a rigid timetable into a responsive feedback loop.",
+      "At the core of the design is a compact routing formulation suited for near-term quantum experimentation. Road segments or collection nodes are encoded into qubit states— separating clean, skippable segments from priority segments that require immediate dispatch. These states are then evaluated using the Quantum Approximate Optimization Algorithm (QAOA), a hybrid quantum-classical method implemented in IBM Qiskit that searches through millions of possible paths to find shorter, lower-cost routes. Framing the problem as a hybrid testbed lets engineers benchmark solution quality, fuel burn, and dispatch latency against established classical routing heuristics rather than assuming quantum hardware already wins on every graph.",
+      "A realistic deployment starts small. The local plan envisions an 8–16 qubit pilot focused on high-visibility Vijayawada corridors such as Benz Circle, Bhavanipuram, and Gollapudi, pairing quantum circuits with classical GIS maps, depot rules, and traffic constraints. This staged approach keeps costs grounded while testing how reliably real-world dispatch decisions behave under peak-hour conditions.",
+      "The potential payoff is both environmental and operational. Smarter routing reduces empty mileage and diesel consumption, keeps high-footfall commercial and residential streets cleaner, and helps sanitation supervisors allocate shifts where demand is highest. Honest engineering caveats remain essential: glare, wet asphalt, shadows, parked vehicles, and camera occlusion must be filtered so vision models do not trigger false dispatches, and quantum subroutines must demonstrate clear value over classical baselines.",
+      "For first-year Computer Science and Engineering students, projects like this show how interdisciplinary thinking turns everyday civic friction into testable research. Blending computer vision, operations research, and quantum software stacks offers a practical path toward cleaner, more resilient cities—starting right at home.",
+      "[right]*Katta Deepthi, 1st Year, B.Tech*"
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "AuditMitra AI – Forensic AI Analytics and Profit Optimization Platform",
+     "paragraphs": [
+      "I am Nagamanikanta Sai, a first-year IT student at NRI University. I am writing to present AuditMitra AI, an innovative forensic AI analytics and profit optimization platform engineered specifically for retail businesses, supermarkets, and restaurants. While conventional billing software records transactions, it fails to prevent silent profit leakage caused by inventory discrepancies, billing errors, cashier shortages, and supplier shortsupplies. AuditMitra AI closes this gap by turning everyday retail data into real-time financial control and actionable intelligence.",
+      "At the core of AuditMitra AI is full POS and ERP inventory integration. Our platform seamlessly connects via APIs with leading billing and ERP systems already used across retail—including Tally, Marg, Vyapar, Zoho, PetPooja, Eway ERP, IVNO, and enterprise retail suites. For stores without direct API connectivity, AuditMitra AI uses AI-OCR to scan supplier invoices, receipts, and bills shared over WhatsApp or email, automatically extracting item-level data. This allows us to track inward stock from godowns or suppliers, outward movement, billing records, and real-time physical stock in one unified view.",
+      "What truly sets AuditMitra AI apart is its automated 3-way reconciliation engine. Instead of relying on slow, error-prone manual audits that discover losses weeks too late, the platform continuously cross-checks Inward vs. Outward vs. Billed inventory. For example, if 10 units of a product are recorded inward but 12 units are billed to customers, AuditMitra AI immediately flags the two-unit discrepancy and traces where the anomaly originated.",
+      "To strengthen daily cash governance, AuditMitra AI introduces a shift-wise cashier audit. At the close of every shift, cashiers submit their physical cash count and shift bills, which the AI reconciles against system sales data. Store owners gain instant visibility into net profit, cash excesses, shortages, and recurring error patterns—pinpointing exactly which shift or cashier experiences higher discrepancies.",
+      "Beyond aggregate losses, the platform delivers product-level shortage detection. Rather than reporting a vague stock drop, AuditMitra AI identifies the exact missing SKU and uses pattern analysis to distinguish whether the variance stems from theft, a billing mistake, or a supplier short-supply.",
+      "Finally, AuditMitra AI serves as an action-oriented business intelligence engine. It transforms raw audit records into clear, profit-focused recommendations—alerting owners to reorder fast-moving, low-stock items before sales are lost, while advising them to phase out slowmoving inventory that ties up working capital.",
+      "In India's vast and rapidly digitizing retail market, every shop owner needs an A-to-Z profit protection system. AuditMitra AI is designed as a scalable, high-margin SaaS platform with strong recurring revenue potential and deep switching moats once integrated into store workflows.",
+      "I have prepared a comprehensive concept and business proposal detailing our architecture, target market, revenue model, and rollout roadmap. I would welcome the opportunity to walk you through AuditMitra AI and discuss potential investment and collaboration.",
+      "[right]*Nagamanikanta Sai, 1st Year, B.Tech*"
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "Campus Quick-Bite – Hyperlocal Pass-By Food Delivery",
+     "paragraphs": [],
+     "kind": "article"
+    },
+    {
+     "heading": "Campus Quick-Bite: Detailed Application Description",
+     "paragraphs": [
+      "Hyperlocal Pass-By Food Delivery for Students, Lecturers & Campus Staff During Break & Lunch Windows"
+     ]
+    },
+    {
+     "heading": "1. Purpose & Core Vision",
+     "paragraphs": [
+      "Campus Quick-Bite is a dedicated food delivery application built exclusively for Dr. RVR Nri Institute of Technology, serving roughly 4,000–5,000+ students, around 200 lecturers and staff (including watchmen), and operating strictly within the campus radius across Android and iOS.",
+      "Unlike commercial food delivery apps with seasonal sales or dedicated full-time riders, this platform centers on pass-by pocket money. A student who has just finished eating at a stall— such as the bakery—and is already heading toward a hostel or common area can accept a nearby order, pick it up, deliver it within the time limit, and earn pocket money without committing to fixed shift hours."
+     ]
+    },
+    {
+     "heading": "2. Dual-Interface Launch & Roll Number Verification",
+     "paragraphs": [
+      "Every time a user opens the application, they see two clear interface choices: Customer and Agent. First-time users complete profile registration (name, branch, year, role details) and verify their identity using their university roll number or staff ID so access stays restricted to the Dr. RVR Nri Institute of Technology community.",
+      "When a user closes and reopens the app, they again see the Customer and Agent options, with their saved details auto-filled so they can switch roles and continue without spending time reentering login information repeatedly."
+     ]
+    },
+    {
+     "heading": "3. Campus Stalls, Schedule & Block Restrictions",
+     "paragraphs": [
+      "The campus ecosystem includes 7 food stalls. Stall owners do not need to operate a separate vendor app; instead, the accepting Agent goes to the stall, places and pays for the item using the in-app Agent wallet scanner flow, collects the order, and delivers it."
+     ]
+    },
+    {
+     "heading": "Food Stall Role in Campus Workflow",
+     "paragraphs": [
+      "1. Fast Food Stall 1 – Agent orders at stall, pays via in-app wallet, picks up & delivers. 2. Fast Food Stall 2 – Agent orders at stall, pays via in-app wallet, picks up & delivers. 3. Milkshakes Stall – Agent orders at stall, pays via in-app wallet, picks up & delivers. 4. Chocolate Fountain Stall – Agent orders at stall, pays via in-app wallet, picks up & delivers. 5. Food Court – Agent orders at stall, pays via in-app wallet, picks up & delivers.",
+      "6. Mini Lime Soda Stall – Agent orders at stall, pays via in-app wallet, picks up & delivers. 7. Bakery – Agent orders at stall, pays via in-app wallet, picks up & delivers.",
+      "Campus Timing & Block Policy: Orders are active only during dedicated break and lunch timings—no orders are placed or delivered during class hours. Because outside food is not allowed inside academic blocks, deliveries target approved non-block campus zones such as hostels, gates, and open common areas."
+     ]
+    },
+    {
+     "heading": "4. Pricing Model & Zero Platform Fee",
+     "paragraphs": [
+      "The app avoids price inflation and has no platform fee. For example, if a sandwich has a base price of ₹60, the total charge stays capped up to ₹67 (rather than jumping to ₹70), allocating ₹60 to the food item, ₹5 to the Agent as pocket money, and up to ₹2 within the ₹67 ceiling (with ₹0 platform fee)."
+     ]
+    },
+    {
+     "heading": "5. Order Workflow, Time Limits, Extensions & Penalties",
+     "paragraphs": [
+      "1. Order Placed & 5-Minute Agent Window: The customer selects a food item and pays. If no Agent accepts within 5 minutes, the order expires and the amount paid is returned to the customer. Once paid, customers cannot manually cancel. 2. Agent Acceptance & 15-Minute Delivery Window: Any verified student can become an Agent immediately. Upon acceptance, a 15-minute delivery timer and distance display become active. 3. In-App Wallet Stall Payment & Continuous Tracking: The Agent pays the selected food stall using the in-app wallet. Once paid, live tracking stays active across stages such as Agent Paid to Stall, Takes Time to Ready, Picked Up, and Delivered. 4. Manual Customer Time Extension: If an item takes extra preparation time after the Agent pays the stall, the Agent can contact/notify the customer to request more time, and the customer can manually approve a time limit increase. 5. Late Delivery Penalty & Refund: If the Agent misses the time limit after payment without intimating/getting time increased by the customer, the customer receives a full refund, and the Agent's rating drops and/or payouts are blocked for the next 2–3 orders."
+     ]
+    },
+    {
+     "heading": "6. Future Roadmap: 3D Campus View",
+     "paragraphs": [
+      "After validating the core prototype and campus workflows, the platform can expand to include an interactive 3D view of Dr. RVR Nri Institute of Technology showing academic blocks, the 7 food stalls, hostels, and campus landmarks for spatial navigation and delivery visualization.",
+      "[right]*Utthej Kumar Mallisetti, 1st Year, B.Tech*"
+     ]
+    },
+    {
+     "heading": "ClearVoice: Towards a World Without Communication Barriers",
+     "paragraphs": [
+      "I am pleased to submit my innovative article titled “CLEARVOICE: Towards a World Without Communication Barriers” for publication in our college's online science magazine, INNOVATION.",
+      "This article presents an innovative concept of an AI-powered universal communication system designed to overcome language and communication barriers. It explores the use of Artificial Intelligence, Natural Language Processing, Speech Recognition and Computer Vision to help people communicate regardless of the language they speak or their communication abilities.",
+      "I believe this concept has the potential to benefit students, travellers, elderly people and individuals with hearing or speech disabilities.",
+      "[right]*N. Charan Teja, 1st Year, B.Tech*"
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "Women in Technology – Breaking Barriers, Building the Future",
+     "paragraphs": [],
+     "kind": "article"
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Technology is transforming the world at a rapid pace. From smartphones and artificial intelligence to robotics and space exploration, technology has become an important part of our daily lives. Women are playing a significant role in this transformation. They are not only using technology but also creating new ideas, developing innovations and solving real-world problems."
+     ]
+    },
+    {
+     "heading": "Women in Science and Technology",
+     "paragraphs": [
+      "In earlier times, women faced many challenges in getting opportunities in science and technology. However, today women are proving their abilities in different fields such as computer science, engineering, artificial intelligence, cybersecurity, robotics and space research.",
+      "Many inspiring women have made remarkable contributions. Kalpana Chawla inspired millions through her achievements in space exploration. Dr. Tessy Thomas played an important role in India's missile development programmes. Ritu Karidhal contributed to India's Chandrayaan-2 mission. Dr. Fei-Fei Li has made important contributions to artificial intelligence and computer vision.",
+      "These achievements show that talent, knowledge and determination are not limited by gender."
+     ]
+    },
+    {
+     "heading": "Importance of Women in Technology",
+     "paragraphs": [
+      "Women bring different ideas, experiences and creative thinking to the technology industry. Their participation helps develop better solutions to real-world challenges.",
+      "Some important benefits include:",
+      "• Innovation: Women introduce creative ideas and new approaches to problemsolving.",
+      "• Education: Women in technology inspire young girls to study science and engineering.",
+      "• Equality: Equal opportunities help create a fair and inclusive society.",
+      "• Economic Growth: Women's participation supports business development and technological progress.",
+      "• Problem Solving: Different perspectives help develop useful solutions for society.",
+      "Future of Women in Technology The future of women in technology is full of opportunities. Artificial intelligence, machine learning, data science, robotics and cybersecurity are growing fields where women can contribute significantly.",
+      "Educational institutions should encourage girls to participate in coding competitions, workshops, science exhibitions and innovation projects. Providing proper guidance, practical knowledge and equal opportunities can help more women become successful innovators and leaders."
+     ]
+    },
+    {
+     "heading": "Conclusion",
+     "paragraphs": [
+      "Women in technology are not just participants; they are creators, researchers, engineers and leaders who are shaping the future. Their achievements remind us that innovation has no gender.",
+      "As students, we should encourage everyone to learn, explore and create new things. By supporting women's education and providing equal opportunities, we can build a better and more innovative world.",
+      "Educate, Empower and Innovate – Together We Can Build the Future!",
+      "[right]*Gohita, 1st Year, B.Tech*"
+     ]
+    },
+    {
+     "heading": "AI-Based Student Assistant: Transforming the Future of Learning",
+     "paragraphs": [],
+     "kind": "article"
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Artificial Intelligence (AI) is becoming an important part of our everyday lives. From smartphones to smart homes, AI is changing the way we work, communicate and learn. One of the most promising applications of AI is an AI-Based Student Assistant, an innovative system designed to make education easier, smarter and more effective."
+     ]
+    },
+    {
+     "heading": "What Is an AI-Based Student Assistant?",
+     "paragraphs": [
+      "An AI-Based Student Assistant is a smart digital platform that helps students with their academic activities. It acts like a virtual learning companion that is available whenever students need academic support.",
+      "Students can use this system to understand difficult topics, solve practice problems, prepare for examinations and improve their learning skills. Unlike traditional learning methods, an AI assistant can provide explanations based on each student's questions and learning requirements."
+     ]
+    },
+    {
+     "heading": "How Does It Work?",
+     "paragraphs": [
+      "The system uses Artificial Intelligence, Machine Learning and Natural Language Processing (NLP) to understand students' questions and provide suitable responses.",
+      "For example, when a student asks a question about Python programming, the AI assistant can explain the concept, provide a simple example and suggest practice exercises.",
+      "Some important features include:",
+      "• Personalized Learning: Provides explanations according to the student's learning level.",
+      "• Instant Doubt Clarification: Helps students understand difficult concepts.",
+      "• Smart Study Planner: Suggests study schedules and helps students organize their academic activities.",
+      "• Practice Tests: Generates quizzes and questions to improve subject knowledge.",
+      "• Progress Tracking: Helps students identify topics that require more attention."
+     ]
+    },
+    {
+     "heading": "Benefits of AI in Education",
+     "paragraphs": [
+      "AI-based student assistants can make education more accessible and interactive. Students can learn at their own pace without feeling pressured. They can revise topics whenever required and receive immediate guidance.",
+      "Teachers can also benefit from AI by using it to prepare learning materials, create practice questions and identify areas where students need additional support.",
+      "This technology can be especially useful for students who hesitate to ask questions in classrooms."
+     ]
+    },
+    {
+     "heading": "Challenges and Responsible Use",
+     "paragraphs": [
+      "Although AI offers many advantages, it also has certain challenges. AI-generated answers may sometimes be incorrect, and excessive dependence on technology can reduce independent thinking.",
+      "Therefore, students should use AI as a learning support tool rather than a replacement for teachers, textbooks or their own understanding. Privacy and responsible use of student information must also be given importance."
+     ]
+    },
+    {
+     "heading": "My Innovative Vision",
+     "paragraphs": [
+      "My vision is to develop an AI-powered student assistant specially designed for college students. It could combine subject-wise explanations, coding practice, examination preparation, assignment reminders and personalized study planning in a single platform.",
+      "Such a system could make learning more organized, interactive and accessible for every student."
+     ]
+    },
+    {
+     "heading": "Conclusion",
+     "paragraphs": [
+      "Artificial Intelligence has the potential to transform the future of education. An AI-Based Student Assistant is not just a technological innovation; it is a step towards smarter and more personalized learning.",
+      "The future of education will not be about replacing teachers with machines, but about combining human knowledge with intelligent technology to create better learning opportunities for everyone.",
+      "\"The goal of technology in education is not just to make learning easier, but to make learning smarter.\"",
+      "[right]*P. Jyothi Swaroop, 1st Year, B.Tech*"
+     ]
+    }
+   ],
+   "figures": null,
+   "end": []
+  },
+  {
+   "id": "project-my6ri3i4",
+   "pages": 4,
+   "sample": false,
+   "department": "",
+   "title": "Intelligent Women Safety System Using Geospatial Tracking, Route Deviation Detection and Rule-Based Alert Algorithms",
+   "subtitle": "Subtitle of the project",
+   "authors": "",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/women-safety-image.jpg",
+    "alt": "Intelligent Women Safety System Using Geospatial Tracking, Route Deviation Detection and Rule-Based Alert Algorithms main picture",
+    "size": 66
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "SafeTrip is a proposed safety assistance system for girls and women of all ages. Before leaving, the traveller, or a parent in the case of a young child, enters the starting point, destination, mode of transport, vehicle number and expected arrival time. Tracking begins when the trip starts and ends when the traveller arrives. Selected family members can follow the journey. If something unusual happens, the system first asks the traveller and then alerts the trusted contacts. A mobile app is the main tool, with an optional wearable device for people without a smartphone.",
+      "The idea is deliberately simple so that it can be used by school students, college students, working women and older women alike. A traveller does not need to type long messages or call several people. One saved trip can be started with a single tap, and the same information reaches every chosen contact in the same form. The system is useful for daily routes such as home to college, and also for unfamiliar journeys such as a late-night return, a trip to another town or a visit to a new place.",
+      "Saved trips make daily travel to college or work quick to start. A family view shows the current position and the time of the last update, so that old information is not mistaken for live information. A low-battery warning can send the last location before the phone switches off. A silent SOS can be used where making a sound may be unsafe. Local-language messages and large buttons can help children and older users."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Girls and women travel to schools, colleges, workplaces, markets and new places at many times of the day. Families often depend on phone calls to know whether they are safe, and calls may be missed or the phone may be switched off. When a problem occurs, people may not know which route was taken or which vehicle was used.",
+      "Live location sharing and emergency apps already exist. SafeTrip focuses on combining a planned trip with automatic checking: the journey details are recorded in advance, and the live journey is compared with them. It supports safety but cannot guarantee it, and it does not replace police or emergency services.",
+      "A family may know that a girl has left home or college, but not where she is, which vehicle she took or whether the journey is going as planned. Help can be delayed when this information has to be collected after a problem is noticed. In an emergency the traveller may also be unable to unlock a phone, find a contact and explain the location. A simple system is needed that records the plan before travel and watches for changes automatically.",
+      "Safety is not only about reacting after an incident. It is also about noticing early that something may be wrong. A delay of even a short time can matter when nobody knows the route or the vehicle. At the same time, repeated calls can be inconvenient for the traveller and worrying for the family when they are not answered. A system that shares progress quietly and speaks up only when needed can reduce this difficulty.",
+      "Many users may not feel comfortable sharing their location all day. SafeTrip therefore links sharing to a particular journey with a clear start and end. This makes the purpose of tracking easy to understand and limits the amount of personal data collected.",
+      "The main aims are as follows. Record the journey plan in a few taps before leaving. Share live location only with chosen contacts and only during the trip. Detect route changes, long stops and delays, and check with the traveller first. Provide a quick SOS option on the phone and on a wearable device. Protect personal data and keep control with the traveller."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The model has four stages: enter, track, check and alert. The system looks for a large route change, an unusually long stop, late arrival or a lost signal. It then sends a check message to the traveller. If there is no reply within a chosen time, such as two minutes, the contacts receive the trip details and last known location. The SOS button skips the waiting period. Traffic and diversions can cause false alarms, so the check step is important.",
+      "Adults decide when to share and with whom. Tracking must not be used for secret monitoring. For children, parents manage the settings in an age-appropriate way.",
+      "The working procedure is as follows. The user registers and adds two or three trusted contacts. Before leaving, she enters the start, destination, transport, vehicle number and arrival time, or selects a saved trip. She presses Start Trip and the app records GPS points at regular intervals. The server compares each point with the planned route and time. If something unusual is found, a check message appears with Safe and Help buttons. If there is no reply or Help is chosen, contacts receive an alert with the trip details and last location. On arrival, the user confirms, contacts are informed and tracking stops.",
+      "The quality of the check stage decides how useful the system will be. If it raises alerts too often, families may begin to ignore them. If it waits too long, help may be delayed. The limits for route change, stopping time and late arrival should therefore be adjustable, and should be refined using feedback from users. The traveller should also be able to report a planned break or a change of destination during the journey."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "SafeTrip is a proposal and no performance results are available yet. Testing should begin with adult volunteers on known routes, using simulated delays, route changes and SOS presses. Measurements should include location accuracy, alert delivery time, false and missed alerts, battery life, behaviour in weak networks and ease of use. Testing with children requires guardian consent and ethical approval.",
+      "Testing can be carried out in stages. First, the software is checked with simulated routes. Next, adult volunteers test it while walking, travelling by auto and travelling by bus in areas with strong and weak signal. Finally, feedback is collected about how easy the trip form and check message are to use. Each false alarm and missed alert should be recorded with its cause, and the settings should be improved before the next stage.",
+      "The system depends on battery power, GPS accuracy and mobile network coverage. A phone or device may be lost, damaged or switched off by another person. Contacts may not see an alert immediately. A route change may have an ordinary reason. SafeTrip should therefore be used along with personal safety awareness and emergency services."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The app uses the phone GPS, mobile internet, a map service and a cloud database. When internet is weak, a short SMS with the last location can be sent if a mobile network is available. Location data should be encrypted, visible only to chosen contacts and deleted after a fixed period.",
+      "The optional wearable can be made as a keychain or band. An ESP32 microcontroller controls a GPS module, a GSM or 4G module with SIM card, an SOS button, a buzzer and a rechargeable battery. Pressing SOS sounds the buzzer and sends the location to saved contacts. The module must support networks available in the area of use. Size, weight, battery life and water resistance need to be tested. GPS may be inaccurate indoors, in tunnels or between tall buildings.",
+      "The software can be organised in three layers. The user layer contains the traveller app and the family view. The service layer manages accounts, trip plans, safety rules and alerts. The data layer stores trusted contacts, trip records and location points. Only verified users should be able to sign in, and contacts should see a trip only after the traveller has added them.",
+      "The frequency of GPS updates affects both accuracy and battery life. The app can send updates less often during a normal journey and more often after a warning or SOS. Every alert should show the time of the last update, so that contacts know how recent the location is."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "SafeTrip may give travellers and families more confidence and support education and employment that involve travel. An app-first design keeps the starting cost low. Costs include development, servers, maps, SMS, devices, SIM plans and user support. Colleges, workplaces and local bodies could support a pilot.",
+      "The main risks are misuse of location data, controlling behaviour by others, false alarms and over-reliance on technology. Freedom of movement should not be restricted in the name of safety. Privacy rules, clear consent and an easy way to stop sharing are necessary. In an immediate emergency in India, users should call 112.",
+      "Compared with sharing location alone, the planned trip gives contacts more context: where the traveller intended to go, by which vehicle and by what time. Automatic checks reduce the need for repeated phone calls. The record of the journey can help a family give clear information to the police when required. These advantages are expectations and need to be confirmed by testing.",
+      "Awareness sessions in schools, colleges and workplaces can help users understand both the benefits and the limits of the system. Parents and contacts should know what to do after receiving an alert: try calling the traveller, check the last location and time, and contact emergency services if there is reason to believe she is in danger. Affordable or free basic features would help students and low-income families to use the system.",
+      "Later versions could add verification of vehicle details with transport operators, a direct link with emergency response services after official approval, voice-activated SOS and longer-lasting wearables. Pattern-based detection may reduce false alarms, but it should be tested for errors and privacy risks before use.",
+      "SafeTrip brings trip planning, live tracking, automatic checking and emergency alerts into one simple system for girls and women. Its value lies in giving trusted people useful information early, while leaving control with the traveller. A working app prototype, followed by careful pilot testing, is the recommended next step before adding the wearable device or expanding to wider use."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/women-safety-idea.png",
+     "alt": "Intelligent Women Safety System Using Geospatial Tracking, Route Deviation Detection and Rule-Based Alert Algorithms: the idea"
+    },
+    "flow": {
+     "label": "",
+     "src": "images/women-safety-flow.png",
+     "alt": "Intelligent Women Safety System Using Geospatial Tracking, Route Deviation Detection and Rule-Based Alert Algorithms: how it works"
+    },
+    "caption": ""
+   },
+   "end": []
   }
  ],
  "submit": {

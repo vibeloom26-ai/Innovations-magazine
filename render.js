@@ -32,17 +32,17 @@
     const row = P.pages === 2 && F?.idea?.src && F?.flow?.src ? `
   <div class="figrow" data-top="2">${F.heading ? `<h3>${esc(F.heading)}</h3>` : ''}<div class="cells">${cell(F.idea, 'idea')}${cell(F.flow, 'flow')}</div>${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
     const figs = row ? row : inl && !F.idea?.src ? '' : F && (F.idea?.src || F.flow?.src) ? `
-  <div class="figs" data-top="${P.pages || 2}">${F.heading === '' ? '' : `<h3>${esc(F.heading || 'From Imagination to Implementation')}</h3>`}
+  <div class="figs" data-top="${P.pages === 'free' ? 'end' : P.pages || 2}">${F.heading === '' ? '' : `<h3>${esc(F.heading || 'From Imagination to Implementation')}</h3>`}
     ${F.idea?.src ? `${F.idea.label === '' ? '' : `<p class="step">${esc(F.idea.label || 'Imagination')}</p>`}<button class="zoom" data-img="${k}figures.idea" aria-label="Enlarge: ${esc(F.idea.label || 'Imagination')}"><img src="${esc(F.idea.src)}" alt="${esc(F.idea.alt)}"${sz(F.idea)}></button>${F.idea.caption ? `<p class="cap">${esc(F.idea.caption)}</p>` : ''}` : ''}</div>
-  <div class="infig" data-top="${P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" data-img="${k}figures.flow" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"${sz(F.flow)}></button>${F.flow.caption ? `<p class="cap">${esc(F.flow.caption)}</p>` : ''}` : ''}
+  <div class="infig" data-top="${P.pages === 'free' ? 'end' : P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" data-img="${k}figures.flow" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"${sz(F.flow)}></button>${F.flow.caption ? `<p class="cap">${esc(F.flow.caption)}</p>` : ''}` : ''}
     ${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
     // The author goes in the Contact box at the end, not in the title block
     const end = [[/,| and /.test(P.authors || '') ? 'Innovators' : 'Innovator', P.authors, k + 'authors'], ...(P.end || []).map((r, j) => [r[0], r[1], k + 'end.' + j + '.1'])].filter(r => r[0] && r[1]);
     return `
-<article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : 2}"${P.sample ? '' : ' data-real'}${(al => al === 'left' || al === 'justify' ? ` data-align="${al}"` : '')(P.align || P.locked?.bodyAlign)}${P.locked ? ` data-locked=""${+P.locked.textSize ? ` data-size="${+P.locked.textSize}"` : ''}` : ''}>
+<article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : P.pages === 'free' ? 'free' : 2}"${P.sample ? '' : ' data-real'}${(al => al === 'left' || al === 'justify' ? ` data-align="${al}"` : '')(P.align || P.locked?.bodyAlign)}${P.locked ? ` data-locked=""${+P.locked.textSize ? ` data-size="${+P.locked.textSize}"` : ''}` : ''}>
   <header>${head}
   <span class="dep"${K(k + 'department')}>${esc(P.department)}</span><h2${K(k + 'title')}>${esc(P.title)}</h2><p class="dek"${K(k + 'subtitle')}>${esc(P.subtitle)}</p></header>${figs}
-  ${(P.sections || []).map((s, j) => `${s.heading ? `<h3${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>` : ''}${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}${inl && inl.after === j ? inlineFig : ''}`).join('\n  ')}
+  ${(P.sections || []).map((s, j) => `${s.heading ? `<h3${s.kind === 'article' ? ' class="art"' : ''}${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>` : ''}${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}${inl && inl.after === j ? inlineFig : ''}`).join('\n  ')}
   ${end.length ? `<div class="end contact-end"><h3>Contact</h3><dl>${end.map(r => `<dt>${esc(r[0])}</dt><dd${K(r[2])}>${esc(r[1])}</dd>`).join('')}</dl></div>` : ''}
 </article>`;
   }
@@ -91,7 +91,7 @@ ${projects.map((P, n) => project(P, n)).join('')}
 <section id="submit" data-real><h2${K('submit.title')}>${esc(S.title)}</h2><p class="dek"${K('submit.intro')}>${esc(S.intro)}</p>
   <ul class="ask">${(S.items || []).map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ul>
   <div class="contact bleed"><h3>${esc(S.contactTitle)}</h3><p${K('submit.contactText')}>${esc(S.contactText)}</p></div></section>
-<section class="back" data-plain><img class="fullpage" data-img="issue.backPage" src="${esc(I.backPage || 'images/closing-page-2027.jpg')}" alt="Back cover: ${esc(I.university)}, ${esc(I.universityLine)}. ${esc(I.website)}"></section>`;
+<section class="back" data-plain><img class="fullpage" data-img="issue.backPage" src="${esc(I.backPage || 'images/closing-page-2027-2.jpg')}" alt="Back cover: ${esc(I.university)}, ${esc(I.universityLine)}. ${esc(I.website)}"></section>`;
   }
   window.Magazine = { render, esc, word };
 })();
