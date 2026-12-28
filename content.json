@@ -919,7 +919,7 @@
    "pages": 4,
    "sample": false,
    "department": "Healthcare and artificial intelligence",
-   "title": "Health Guard",
+   "title": "AI- Powered Geospatial Health Mapping for Early Risk Detection",
    "subtitle": "AI-Driven Geospatial Intelligence for Community Health Protection",
    "authors": "Santhi Priya K",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
@@ -1182,7 +1182,7 @@
    "department": "",
    "title": "SevaPoints",
    "subtitle": "A Real-Time Points-Based System Linking Social Service to Government Welfare Schemes",
-   "authors": "Author name",
+   "authors": "B.Ruth Pavan",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
@@ -1242,7 +1242,12 @@
     },
     "caption": ""
    },
-   "end": []
+   "end": [
+    [
+     "Email",
+     "ruthpavan.bandi2006@gmail.com"
+    ]
+   ]
   },
   {
    "id": "project-my6twa62",
@@ -1281,7 +1286,12 @@
     },
     "caption": ""
    },
-   "end": []
+   "end": [
+    [
+     "Email",
+     "baburaja@nriit.edu.in"
+    ]
+   ]
   },
   {
    "id": "project-my6txs39",
@@ -1403,6 +1413,10 @@
     [
      "Department",
      "Computer Science and Engineering"
+    ],
+    [
+     "Email",
+     "venugopal@nriit.edu.in"
     ]
    ]
   },
