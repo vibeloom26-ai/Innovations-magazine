@@ -378,7 +378,7 @@ if(PREVIEW){addEventListener('message',e=>{if(e.origin!==location.origin||e.sour
 // The editor (only in the private Claude artifact) loads the content itself and edits the book in place
 else if(window.MagEditorInit){window.MagAPI={boot,go,jump,get page(){return page},get pages(){return pages},get owner(){return owner},get items(){return items},get fit(){return FIT},get mode(){return mode},setEdit(on){EDIT=!!on;editable()},toks,ser};window.MagEditorInit(window.MagAPI)}
 else{const inline=document.getElementById('content-inline');
-  (inline?Promise.resolve(JSON.parse(inline.textContent)):fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}))
+  (inline?Promise.resolve(JSON.parse(inline.textContent)):fetch((window.MAG_CONTENT||'content.json')+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}))
   .then(boot).catch(e=>{console.error(e);$('where').textContent='Could not load the magazine. Please refresh.'})}
 }
 </script></body></html>
