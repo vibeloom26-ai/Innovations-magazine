@@ -754,7 +754,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/nethra-eye-care-main.jpg",
+    "src": "images/nethra-eye-care-main-2.jpg",
     "alt": "Nethra Eye Care main picture"
    },
    "sections": [
@@ -925,7 +925,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/health-guard-main.jpg",
+    "src": "images/health-guard-main-2.jpg",
     "alt": "Health Guard main picture"
    },
    "sections": [
@@ -1055,7 +1055,7 @@
     "idea": null,
     "flow": {
      "label": "",
-     "src": "images/echoscape-heritage-flow.png",
+     "src": "images/echoscape-heritage-flow-2.png",
      "alt": "ECHOSCAPE Heritage block diagram"
     },
     "caption": ""
@@ -2852,7 +2852,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/women-safety-image.jpg",
+    "src": "images/women-safety-image-2.png",
     "alt": "Intelligent Women Safety System Using Geospatial Tracking, Route Deviation Detection and Rule-Based Alert Algorithms main picture",
     "size": 66
    },
