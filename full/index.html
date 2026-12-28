@@ -59,7 +59,7 @@ h3{font-size:var(--head);line-height:1.25;font-weight:700;color:var(--deep);marg
 .project header{text-align:center}.project .by{text-align:center}.project .dek{text-wrap:balance}
 .project .flow p{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;word-spacing:-.02em}
 .project .flow h3{text-align:left}
-.project .flow .byline{margin:6px 0 2px auto!important;width:fit-content;max-width:100%;text-align:right!important;padding:3px 10px 3px 12px;line-height:1.3;border-right:4px solid var(--orange);background:var(--mist);border-radius:4px 0 0 4px;break-inside:avoid;text-indent:0!important}.byline b{display:block;color:var(--deep);font-size:1.08em;font-weight:800;letter-spacing:.01em}.byline span{display:block;color:#5a5450;font-size:.88em;font-weight:600}h3.art{font-size:calc(var(--head)*1.3);line-height:1.2;margin:14px 0 6px;padding-top:10px;border-top:2px solid var(--accent,#e8722a)}
+.project .flow .byline{margin:6px 0 2px auto!important;width:fit-content;max-width:100%;text-align:right!important;padding:3px 10px 3px 12px;line-height:1.3;border-right:4px solid var(--orange);background:var(--mist);border-radius:4px 0 0 4px;break-inside:avoid;text-indent:0!important}.byline b{display:block;color:var(--deep);font-size:1.08em;font-weight:800;letter-spacing:.01em}.byline span{display:block;color:#5a5450;font-size:.88em;font-weight:600}.contact-end dd{overflow-wrap:normal;word-break:normal}h3.art{font-size:calc(var(--head)*1.3);line-height:1.2;margin:14px 0 6px;padding-top:10px;border-top:2px solid var(--accent,#e8722a)}
 .project .flow h3.art:first-child{margin-top:0;padding-top:0;border-top:0}
 .project .zoom img,.project .figs img{margin-inline:auto}.project .figs,.project .infig{text-align:center}.project .figs h3{text-align:left}
 .project .pg .step,.pg .step{text-align:center}
@@ -144,6 +144,51 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 /* Every project title is the same size */
 .pg.short header h2{font-size:calc(var(--title)*.75)}
 .pg.short header .dek{font-size:var(--intro)}
+
+/* Contents as a spread (main book): a side column with the editorial team, numbered entries with dotted leaders, page ranges and innovators */
+.toc .pop{left:0!important;right:0!important}
+.spread .sp{display:grid;grid-template-columns:158px 1fr;column-gap:24px;flex:0 0 auto}.toc-fill.spread .sp{flex:1 1 auto;min-height:0}.spread .main .toc{flex:0 0 auto}.toc-fill.spread .main .toc{flex:1 1 auto}
+.spread ol.toc>li>a>strong:last-child{width:auto!important;height:auto!important;align-self:center}
+.spread .main{display:flex;flex-direction:column;min-height:0}
+.spread aside.side{background:var(--mist);border-top:4px solid var(--orange);border-radius:0 0 6px 6px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;text-align:center;font-size:12.5px;line-height:1.35}
+.spread aside .grp h4{margin:0 0 3px;color:var(--orange);font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.spread aside .grp p{margin:0;color:var(--deep);font-weight:700}
+.spread aside .grp small{display:block;color:#5a5450;font-size:11.5px;margin-top:2px}
+.spread aside .orn{display:block;height:12px;margin:6px 10px;background:radial-gradient(circle,var(--orange) 3px,transparent 3.5px) 50% 50%/12px 12px no-repeat,linear-gradient(var(--orange),var(--orange)) 50% 50%/100% 1px no-repeat;opacity:.8}
+.spread aside .pub{margin-top:auto;padding-top:12px;border-top:1px dotted var(--orange);text-align:left}
+.spread aside .pub h4{margin:8px 0 2px;color:var(--orange);font-size:11.5px;font-weight:800}
+.spread aside .pub p{margin:0;font-size:11.5px;color:var(--deep)}
+.spread ol.toc>li>a,.toc-fill.spread ol.toc>li>a{display:flex;align-items:center;gap:8px;padding:4px 0;grid-template-columns:none}
+.spread .toc .no{flex:0 0 26px;color:var(--orange);font-weight:800;font-size:14px;line-height:1.3}
+.spread .toc .tt{flex:0 1 auto;min-width:0;max-width:80%}
+.spread .toc h3,.toc-fill.spread .toc h3{white-space:normal;text-wrap:pretty;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.spread .toc .tt em{display:block;font-style:normal;color:var(--orange);font-weight:600;font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spread .toc .dots{flex:1 1 20px;border-bottom:2px dotted color-mix(in srgb,var(--orange) 60%,transparent);margin-top:8px;min-width:16px}
+.spread .toc strong,.toc-fill.spread .toc strong{flex:0 0 auto;font-size:14px;line-height:1.3;color:var(--orange)}
+.spread .toc .pop{top:calc(100% - 2px)}
+
+/* Advisory and Editorial Board page */
+.board .kicker{margin:0 0 1px;color:var(--orange);font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.board h2{font-size:26px;margin:0 0 3px}
+.board .about{font-size:10.5px;line-height:1.38;margin:0 0 2px;color:#3d3833}
+.board h3{margin:5px 0 2px;color:var(--orange);font-size:12px;font-weight:800;border-bottom:2px solid var(--orange);padding-bottom:1px}
+.board table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.5px;line-height:1.2}
+.board th{text-align:left;font-weight:800;color:var(--deep);background:var(--mist);padding:2px 4px;font-size:9px}
+.board th:nth-child(1){width:24%}.board th:nth-child(2){width:20%}.board th:nth-child(3){width:29%}.board th:nth-child(4){width:10%}
+.board td{padding:2px 4px;border-bottom:1px solid var(--rule);height:13px;vertical-align:top;color:#2c2824;overflow-wrap:anywhere}
+.board td:first-child{font-weight:700}
+.board .office{margin-top:6px}.board .office h3{margin-top:0}.board .office dl{display:grid;grid-template-columns:62px 1fr 62px 1fr;gap:3px 8px;margin:0;font-size:10px}
+.board .office dt{font-weight:800;color:var(--deep)}.board .office dd{margin:0;border-bottom:1px solid var(--rule);min-height:14px}
+
+/* Contents with index numbers, innovators under titles and page numbers on the right (main book) */
+.indexed .sp{grid-template-columns:1fr}
+.indexed .toc .dots{border:0;visibility:hidden}
+.indexed .toc .no{flex:0 0 34px;font-size:18px}
+.indexed .toc .tt{max-width:none;flex:1 1 auto}
+.indexed .toc h3,.toc-fill.indexed .toc h3{font-size:13.5px}
+.indexed .toc .tt em{font-size:12.5px}
+.indexed .toc strong,.toc-fill.indexed .toc strong{font-size:20px;min-width:34px;text-align:right}
+.indexed ol.toc>li>a,.toc-fill.indexed ol.toc>li>a{border-top:1px solid var(--rule);padding:6px 0}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
 <nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
@@ -152,7 +197,7 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-28i"></script>
+<script src="render.js?v=2026-12-29e"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
@@ -255,12 +300,12 @@ function build(m){
       if(!('plain' in p.dataset)&&bottom(p)>p.offsetHeight-62){const ol=p.querySelector('ol.toc');
         if(ol&&ol.children.length>2){let cur=p,list=ol;
           // Move entries to a "continued" page until each page fits; add more continued pages if needed
-          while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>'+Magazine.esc((p.querySelector('h2')?.textContent||'Table of Contents').trim())+'</h2><ol class="toc"></ol>';book.append(q);
+          while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML=it.classList.contains('spread')?'<ol class="toc"></ol>':'<h2>'+Magazine.esc((p.querySelector('h2')?.textContent||'Table of Contents').trim())+'</h2><ol class="toc"></ol>';book.append(q);
             const ol2=q.querySelector('ol');while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2)ol2.prepend(list.lastElementChild);out.push(q);cur=q;list=ol2}}
         else OVER.push((p.querySelector('h2')?.textContent||it.id).trim())}}
       // Projects open on a left-hand page, so their pages face each other in spreads: if needed, the contents list spreads over one more page
       if(m!=='phone'&&!it.matches('.project')&&out[0]?.querySelector('ol.toc')&&items[i+1]?.matches('.project')&&(pages.length+out.length)%2===0){const last=out.at(-1),list=last.querySelector('ol.toc');
-        if(list&&out.length>1){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.splice(1,0,n);owner.splice(1,0,owner[0])}else if(list){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>'+Magazine.esc((out[0].querySelector('h2')?.textContent||'Table of Contents').trim())+'</h2><ol class="toc"></ol>';book.append(q);
+        if(list&&out.length>1){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.splice(1,0,n);owner.splice(1,0,owner[0])}else if(list){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML=it.classList.contains('spread')?'<ol class="toc"></ol>':'<h2>'+Magazine.esc((out[0].querySelector('h2')?.textContent||'Table of Contents').trim())+'</h2><ol class="toc"></ol>';book.append(q);
           const ol2=q.querySelector('ol'),n=Math.floor(list.children.length/2);for(let j=0;j<n;j++)ol2.prepend(list.lastElementChild);out.push(q)}}
       // A contents list over several pages: share the entries out evenly, so no page is left nearly empty
       if(!it.matches('.project')&&out.length>1&&out[0].querySelector('ol.toc')){const lists=out.map(p=>p.querySelector('ol.toc')).filter(Boolean),all=lists.flatMap(l=>[...l.children]),base=Math.floor(all.length/lists.length),extra=all.length%lists.length;
@@ -273,7 +318,7 @@ function build(m){
   // Each message page uses the largest text size that fills its own page
   const N=pages.length,first=id=>owner.indexOf(items.findIndex(x=>x.id===id))+1;
   pages.forEach((p,i)=>{
-    p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);a.querySelector('strong').textContent=a.dataset.go});
+    p.querySelectorAll('[data-ref]').forEach(a=>{a.dataset.go=first(a.dataset.ref);const ix=items.findIndex(x=>x.id===a.dataset.ref),to=owner.lastIndexOf(ix)+1;a.querySelector('strong').textContent=a.closest('.spread:not(.indexed)')&&to>+a.dataset.go?a.dataset.go+'\u2013'+to:a.dataset.go});
     if(!('plain' in p.dataset))p.insertAdjacentHTML('beforeend',`<div class="run"><b>${Magazine.esc(ISSUE.name||'').toUpperCase().replace(/O/,'<i>O</i>')}</b><span class="vol">${Magazine.esc(ISSUE.volumeLine||'Vol. 1 | Issue 1')}</span></div><div class="foot"><svg viewBox="0 0 600 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C130 2 250 5 370 14S540 18 600 5" fill="none" stroke="#de6618" stroke-width="3"/></svg><p><span>${Magazine.esc(ISSUE.date||'')}${'real' in p.dataset?'':' &nbsp;|&nbsp; '+(p.dataset.note||'Sample text')}</span><b>${i+1}</b></p></div>`)});
   if(PREVIEW||window.MagEditorInit)editable();
   if(PREVIEW)parent.postMessage({type:'magazine:report',fit:FIT,pages:N,over:OVER},location.origin);

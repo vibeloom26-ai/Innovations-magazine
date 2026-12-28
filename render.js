@@ -46,7 +46,7 @@
   <header>${head}
   <span class="dep"${K(k + 'department')}>${esc(P.department)}</span><h2${K(k + 'title')}>${esc(P.title)}</h2><p class="dek"${K(k + 'subtitle')}>${esc(P.subtitle)}</p></header>${figs}
   ${(P.sections || []).map((s, j) => `${s.heading ? `<h3${s.kind === 'article' ? ' class="art"' : ''}${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>` : ''}${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}${inl && inl.after === j ? inlineFig : ''}`).join('\n  ')}
-  ${end.length ? `<div class="end contact-end"><h3>Contact</h3><dl>${end.map(r => `<dt>${esc(r[0])}</dt><dd${K(r[2])}>${esc(r[1])}</dd>`).join('')}</dl></div>` : ''}
+  ${end.length ? `<div class="end contact-end"><h3>Contact</h3><dl>${end.map(r => `<dt>${esc(r[0])}</dt><dd${K(r[2])}>${r[0] === 'Email' ? esc(r[1]).replace('@', '@<wbr>') : esc(r[1])}</dd>`).join('')}</dl></div>` : ''}
 </article>`;
   }
 
@@ -55,7 +55,7 @@
     return `
 <section class="lead msg${portrait ? '' : ' preface'}" id="${esc(id)}" data-real>
   <div class="mhead">${portrait ? `<img src="${esc(M.image)}" data-img="${k}image" alt="Portrait of ${esc(M.name)}">` : ''}<div><p class="kicker"${K(k + 'kicker')}>${esc(M.kicker)}</p>${portrait ? `<h2${K(k + 'name')}>${esc(M.name)}</h2><p class="mrole">${esc(M.role)}<br>${esc(M.affiliation)}</p>` : `<h2${K(k + 'title')}>${esc(M.title)}</h2>`}</div></div>
-  <div class="mtext">${paras(M.paragraphs, k + 'paragraphs')}<p class="sign"><b>${esc(portrait ? M.name : M.signoff)}</b>${portrait ? `<br>${esc(M.role)}` : ''}</p></div>
+  <div class="mtext">${paras(M.paragraphs, k + 'paragraphs')}${M.noSign ? '' : `<p class="sign"><b>${esc(portrait ? M.name : M.signoff)}</b>${portrait ? `<br>${esc(M.role)}` : ''}</p>`}</div>
 </section>`;
   }
   function leader(L, n) {
@@ -71,17 +71,28 @@
 
   function render(C) {
     const I = C.issue || {}, logoAlt = esc(`${I.university}, ${I.universityLine}`);
+
+  // Advisory and Editorial Board page: tables like the Word template; empty cells are left blank to fill in
+  const board = (B) => `<section id="board" class="board" data-real>
+  <p class="kicker"${K('board.kicker')}>${esc(B.kicker || '')}</p><h2${K('board.title')}>${esc(B.title || 'Advisory and Editorial Board')}</h2>
+  ${B.about ? `<p class="about"${K('board.about')}>${esc(B.about)}</p>` : ''}
+  ${(B.groups || []).map((g, n) => `<h3${K('board.groups.' + n + '.title')}>${esc(g.title)}</h3><table><thead><tr>${(g.cols || []).map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(g.rows || []).map((r, j) => `<tr>${(g.cols || []).map((c, x) => `<td${K('board.groups.' + n + '.rows.' + j + '.' + x)}>${esc(r[x] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('')}
+  ${B.office ? `<div class="office"><h3>Editorial Office</h3><dl>${B.office.map((r, j) => `<dt>${esc(r[0])}</dt><dd${K('board.office.' + j + '.1')}>${esc(r[1] || '')}</dd>`).join('')}</dl></div>` : ''}
+</section>`;
     const W = C.welcome || {}, T = C.contents || {}, S = C.submit || {}, B = C.back || {};
     const leaders = C.leaders || [], projects = C.projects || [];
     const toc = [];
     const msgs = leaders.some(L => L.kicker);
-    if (leaders.length) toc.push([leaders[0].id, msgs ? (leaders.length > 1 ? 'Messages' : 'Message from the Chancellor') : T.leadersEntry?.title, msgs ? (leaders.length > 1 ? 'From our Chancellor and Vice-Chancellor' : (leaders[0].name || '')) : T.leadersEntry?.line, thumb(T.leadersEntry?.crop ? { crop: T.leadersEntry.crop } : null)]);
+    const by = {}, num = {};
+    if (leaders.length) by[leaders[0].id] = leaders[0].name || '';
+    projects.forEach((P, n) => { by[P.id] = P.authors || ''; num[P.id] = n + 1 });
+    if (leaders.length) toc.push([leaders[0].id, msgs ? (leaders.length > 1 ? 'Messages' : (leaders[0].tocTitle || 'Message from the Chancellor')) : T.leadersEntry?.title, msgs ? (leaders.length > 1 ? 'From our Chancellor and Vice-Chancellor' : (leaders[0].name || '')) : T.leadersEntry?.line, thumb(T.leadersEntry?.crop ? { crop: T.leadersEntry.crop } : null)]);
     if (C.preface) toc.push(['preface', C.preface.kicker || 'Preface', C.preface.title || '', thumb({ src: C.preface.thumb || 'images/preface-thumb.jpg' })]);
     projects.forEach(P => toc.push([P.id, P.title, P.contentsLine || P.subtitle, thumb(P.image)]));
     toc.push(['submit', S.title, S.tocLine || 'What to include for the next issue', thumb({ crop: '690 640 330 210' })]);
     return `
 <section class="cover" data-plain aria-label="Front cover: ${esc(I.name)}, ${esc(I.date)}. Click to open."><img class="fullpage" src="${esc(I.frontPage || 'images/front-cover-2027.jpg')}" alt="Front cover of ${esc(I.name)}, ${esc(I.date)}"></section>
-${leaders.map((L, n) => leader(L, n)).join('')}${C.preface ? message(C.preface, 'preface.', 'preface', false) : ''}
+${leaders.map((L, n) => leader(L, n)).join('')}${C.board ? board(C.board) : ''}${C.preface ? message(C.preface, 'preface.', 'preface', false) : ''}
 ${C.preface || !C.showWelcome ? '' : `<section id="welcome">
   ${pic(W.image, 'pic bleed')}
   <h2${K('welcome.title')}>${esc(W.title)}</h2>
@@ -89,7 +100,7 @@ ${C.preface || !C.showWelcome ? '' : `<section id="welcome">
   <div class="cols">${paras(W.paragraphs, 'welcome.paragraphs')}</div>
   <dl class="end">${(W.credits || []).map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
 </section>`}
-<section id="contents" data-real><h2>${esc(T.title || 'In this issue')}</h2><ol class="toc">${toc.map(([id, t, d, th]) => `<li><a href="#" data-ref="${esc(id)}" title="${esc(t)}"><strong></strong><h3>${esc(t)}</h3></a><div class="pop" aria-hidden="true">${th}<div class="pt"><b>${esc(t)}</b><span>${esc(d)}</span></div></div></li>`).join('')}</ol></section>
+${T.layout === 'spread' || T.layout === 'indexed' ? `<section id="contents" class="spread${T.layout === 'indexed' ? ' indexed' : ''}" data-real><div class="sp">${T.layout === 'indexed' ? '' : `<aside class="side">${(T.side || []).map((g, n) => `<div class="grp"><h4${K('contents.side.' + n + '.role')}>${esc(g.role)}</h4>${(g.names || []).map((nm, j) => `<p${K('contents.side.' + n + '.names.' + j)}>${esc(nm)}</p>`).join('')}${g.note ? `<small${K('contents.side.' + n + '.note')}>${esc(g.note)}</small>` : ''}</div>`).join('<i class="orn"></i>')}${T.publisher ? `<div class="pub"><h4>Published by</h4><p${K('contents.publisher.by')}>${esc(T.publisher.by || '')}</p>${T.publisher.email ? `<h4>For feedback</h4><p class="em"${K('contents.publisher.email')}>${esc(T.publisher.email).replace('@', '@<wbr>')}</p>` : ''}</div>` : ''}</aside>`}<div class="main"><h2>${esc(T.title || 'Contents')}</h2><ol class="toc">${toc.map(([id, t, d, th]) => `<li><a href="#" data-ref="${esc(id)}"><span class="no">${num[id] ? num[id] + '.' : ''}</span><span class="tt"><h3>${esc(t)}</h3>${by[id] ? `<em>${esc(by[id])}</em>` : ''}</span><i class="dots"></i><strong></strong></a><div class="pop" aria-hidden="true">${th}<div class="pt"><b>${esc(t)}</b><span>${esc(d)}</span></div></div></li>`).join('')}</ol></div></div></section>` : `<section id="contents" data-real><h2>${esc(T.title || 'In this issue')}</h2><ol class="toc">${toc.map(([id, t, d, th]) => `<li><a href="#" data-ref="${esc(id)}"><strong></strong><h3>${esc(t)}</h3></a><div class="pop" aria-hidden="true">${th}<div class="pt"><b>${esc(t)}</b><span>${esc(d)}</span></div></div></li>`).join('')}</ol></section>`}
 ${projects.map((P, n) => project(P, n)).join('')}
 <section id="submit" data-real><h2${K('submit.title')}>${esc(S.title)}</h2><p class="dek"${K('submit.intro')}>${esc(S.intro)}</p>
   <ul class="ask">${(S.items || []).map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ul>
