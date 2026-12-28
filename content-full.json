@@ -36,26 +36,6 @@
    ],
    "signoff": "The Innovations team",
    "kicker": "Message from the Chancellor"
-  },
-  {
-   "id": "vc",
-   "label": "Vice Chancellor",
-   "quote": "We are committed to empowering young minds through quality education.",
-   "image": "vice-chancellor.jpg",
-   "name": "Dr. K. R. S. Sambasiva Rao",
-   "role": "Vice Chancellor",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University, India",
-   "paragraphs": [
-    "I am delighted to share my thoughts on the release of the first edition of our International Innovation Magazine. It gives our students, faculty members, researchers and academic collaborators a common platform to present their ideas, share their work and learn from one another.",
-    "At our university, we have always believed that education should help students think independently and apply their knowledge to real-life situations. In engineering and technology, learning becomes most meaningful when students design, develop, experiment and solve practical problems, and encouraging this is central to a strong academic and research culture.",
-    "Technologies such as artificial intelligence, robotics, automation, renewable energy and smart systems now influence almost every aspect of our lives. They offer exciting opportunities for young engineers and researchers, and remind us to stay curious, keep learning and develop solutions that are useful, affordable and sustainable.",
-    "I see this magazine as more than a university publication. It brings out the innovative work happening within our institution, gives visibility to the efforts of our academic community and opens opportunities to interact with experts and institutions around the world, encouraging new collaborations and research.",
-    "I particularly encourage our students to make the best use of this platform. Do not hesitate to share your ideas, even at an early stage. Every successful innovation begins with an attempt to understand a problem and solve it differently, and the guidance of faculty members can turn such ideas into meaningful projects.",
-    "I wish this initiative a successful beginning and hope it inspires many more ideas, collaborations and achievements in the years to come.",
-    "With my best wishes."
-   ],
-   "signoff": "The Innovations team",
-   "kicker": "Message from the Vice-Chancellor"
   }
  ],
  "welcome": {
@@ -2976,19 +2956,5 @@
    "crop": "0 965 1086 345",
    "alt": "University campus"
   }
- },
- "preface": {
-  "kicker": "Preface",
-  "title": "Beyond Ideas - A vision of Innovation and Inspiration",
-  "paragraphs": [
-   "Every meaningful innovation begins with an idea. It may come from observing a problem, questioning an existing practice or simply wondering whether something can be done better. What matters is the willingness to explore that idea and the determination to turn it into reality.",
-   "With this thought, we are pleased to present the first edition of our International Innovation Magazine. At Dr. RVR NRI Institute of Technology, Deemed to be University, we have always valued creativity, research, experimentation and practical learning, and this magazine is a significant step towards giving greater visibility to the innovative work of our academic community.",
-   "Engineering and technology continue to change how industries operate and how society meets its challenges. From artificial intelligence and robotics to sustainable energy, healthcare technologies and digital transformation, new developments are creating opportunities that were hard to imagine a few years ago. Students must be encouraged to think beyond textbooks and help solve real-world problems.",
-   "This magazine offers a platform for such efforts: innovative projects, research contributions, creative ideas, entrepreneurial initiatives and inspiring experiences, with perspectives from academicians, researchers, industry professionals and international contributors.",
-   "We believe innovation should not remain limited to laboratories or research papers. It should reach people, meet practical needs and improve the quality of life, which is why we welcome ideas on sustainability, societal development, affordable technology, environmental protection and the responsible use of emerging technologies.",
-   "We sincerely thank our university management, leadership, faculty members, students, editorial team and contributors, without whose support this inaugural edition would not have been possible.",
-   "Let this magazine be a beginning—not just of a publication, but of a continuing journey of curiosity, creativity, collaboration and innovation."
-  ],
-  "signoff": "Editorial Team"
  }
 }

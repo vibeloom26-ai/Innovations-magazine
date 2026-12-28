@@ -126,6 +126,24 @@ html.rot body{position:fixed;top:0;left:100vw;width:100vh!important;height:100vw
 dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--ink);overflow:auto}
 dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--r)));min-width:min(100vw,560px)}dialog button{position:sticky;top:8px;left:8px;min-height:44px;padding:0 16px;margin:8px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:500;z-index:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Contents: one line per entry, same size for every title; the picture and subtitle show in a card on hover */
+.toc li{position:relative}
+.toc-fill ol.toc>li>a>h3:last-child{width:auto;height:auto;align-self:center}
+.toc a,.toc-fill ol.toc>li>a{grid-template-columns:42px 1fr;gap:10px;padding:1px 4px 1px 0;min-height:0}
+.toc strong,.toc-fill .toc strong{font-size:20px;line-height:1}
+.toc h3,.toc-fill .toc h3{font-size:13px;font-weight:700;line-height:1.25;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}
+.toc .pop{display:none;position:absolute;left:54px;right:0;top:calc(100% - 3px);z-index:30;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--orange);border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:10px;grid-template-columns:128px 1fr;gap:12px;align-items:center;pointer-events:none}
+.toc .pop>:not(.pt){width:128px!important;height:80px!important;display:block;object-fit:cover;border-radius:3px;background-size:cover}
+.toc .pop>.nopic{display:none!important}.toc .pop:has(>.nopic){grid-template-columns:1fr}
+.toc .pop b{display:block;font-size:13.5px;line-height:1.25;color:var(--deep);margin-bottom:4px;white-space:normal}
+.toc .pop span{display:block;font-size:12.5px;line-height:1.38;color:#57514c}
+.toc li:hover .pop{display:grid}
+.toc li:nth-last-child(-n+5):not(:nth-child(-n+5)) .pop{top:auto;bottom:calc(100% - 3px)}
+@media print{.toc .pop{display:none!important}}
+/* Every project title is the same size */
+.pg.short header h2{font-size:calc(var(--title)*.75)}
+.pg.short header .dek{font-size:var(--intro)}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
 <nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
@@ -134,7 +152,7 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-28h"></script>
+<script src="render.js?v=2026-12-28i"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
@@ -197,8 +215,8 @@ function fitLines(el,max,min){if(!el)return;el.style.fontSize='';let f=parseFloa
   for(let g=0;g<40&&lines()>max&&f>min;g++){f=Math.max(min,Math.round((f-.5)*10)/10);el.style.fontSize=f+'px'}}
 // the subtitle shrinks with its title, so it always stays a step smaller than the title above it
 function follow(sub,title,ratio){if(!sub)return;sub.style.fontSize='';const s=parseFloat(getComputedStyle(sub).fontSize),t=parseFloat(getComputedStyle(title).fontSize);if(s>t*ratio)sub.style.fontSize=Math.round(t*ratio*10)/10+'px'}
-function fitTitle(pg){const h=pg.querySelector('header h2');if(!h)return;const b=parseFloat(getComputedStyle(h).fontSize);fitLines(h,2,Math.round(b*(pg.classList.contains('short')?.75:.66)));follow(pg.querySelector('header .dek'),h,.8)}
-function fitToc(p){p.querySelectorAll('ol.toc h3').forEach(h=>{const b=parseFloat(getComputedStyle(h).fontSize);fitLines(h,2,Math.round(b*.84*10)/10);follow(h.nextElementSibling,h,.92)})}
+function fitTitle(pg){return;const h=pg.querySelector('header h2');if(!h)return;const b=parseFloat(getComputedStyle(h).fontSize);fitLines(h,2,Math.round(b*(pg.classList.contains('short')?.75:.66)));follow(pg.querySelector('header .dek'),h,.8)}
+function fitToc(p){return;p.querySelectorAll('ol.toc h3').forEach(h=>{const b=parseFloat(getComputedStyle(h).fontSize);fitLines(h,2,Math.round(b*.84*10)/10);follow(h.nextElementSibling,h,.92)})}
 let K=1;
 // Fixed text size and line spacing for every project: text never shrinks or grows to fit.
 // A project uses only the pages its text needs; one that is too long runs onto extra pages, and the editor shows how much to cut.
@@ -242,7 +260,7 @@ function build(m){
         else OVER.push((p.querySelector('h2')?.textContent||it.id).trim())}}
       // Projects open on a left-hand page, so their pages face each other in spreads: if needed, the contents list spreads over one more page
       if(m!=='phone'&&!it.matches('.project')&&out[0]?.querySelector('ol.toc')&&items[i+1]?.matches('.project')&&(pages.length+out.length)%2===0){const last=out.at(-1),list=last.querySelector('ol.toc');
-        if(list){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>'+Magazine.esc((out[0].querySelector('h2')?.textContent||'Table of Contents').trim())+'</h2><ol class="toc"></ol>';book.append(q);
+        if(list&&out.length>1){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.splice(1,0,n);owner.splice(1,0,owner[0])}else if(list){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML='<h2>'+Magazine.esc((out[0].querySelector('h2')?.textContent||'Table of Contents').trim())+'</h2><ol class="toc"></ol>';book.append(q);
           const ol2=q.querySelector('ol'),n=Math.floor(list.children.length/2);for(let j=0;j<n;j++)ol2.prepend(list.lastElementChild);out.push(q)}}
       // A contents list over several pages: share the entries out evenly, so no page is left nearly empty
       if(!it.matches('.project')&&out.length>1&&out[0].querySelector('ol.toc')){const lists=out.map(p=>p.querySelector('ol.toc')).filter(Boolean),all=lists.flatMap(l=>[...l.children]),base=Math.floor(all.length/lists.length),extra=all.length%lists.length;

@@ -6,7 +6,7 @@
   const pic = (im, cls = 'pic', more = '') => !im ? '' : im.crop
     ? `<figure class="${cls}" data-crop="${esc(im.crop)}" aria-label="${esc(im.alt)}"${more}></figure>`
     : `<figure class="${cls}"${more}><img src="${esc(im.src)}" alt="${esc(im.alt)}" style="display:block;width:100%;height:100%;object-fit:cover"></figure>`;
-  const thumb = im => !im ? '<div></div>' : im.crop ? `<div class="pic" data-crop="${esc(im.crop)}"></div>`
+  const thumb = im => !im ? '<div class="nopic"></div>' : im.crop ? `<div class="pic" data-crop="${esc(im.crop)}"></div>`
     : `<div style="aspect-ratio:104/66;background:#eee url('${esc(im.src)}') 50% 50%/cover"></div>`;
   // data-k: where this text lives in content.json, so the editor can change it right on the page
   const K = k => k ? ` data-k="${esc(k)}"` : '';
@@ -75,21 +75,21 @@
     const leaders = C.leaders || [], projects = C.projects || [];
     const toc = [];
     const msgs = leaders.some(L => L.kicker);
-    if (leaders.length) toc.push([leaders[0].id, msgs ? 'Messages' : T.leadersEntry?.title, msgs ? 'From our Chancellor and Vice-Chancellor' : T.leadersEntry?.line, thumb(T.leadersEntry?.crop ? { crop: T.leadersEntry.crop } : null)]);
+    if (leaders.length) toc.push([leaders[0].id, msgs ? (leaders.length > 1 ? 'Messages' : 'Message from the Chancellor') : T.leadersEntry?.title, msgs ? (leaders.length > 1 ? 'From our Chancellor and Vice-Chancellor' : (leaders[0].name || '')) : T.leadersEntry?.line, thumb(T.leadersEntry?.crop ? { crop: T.leadersEntry.crop } : null)]);
     if (C.preface) toc.push(['preface', C.preface.kicker || 'Preface', C.preface.title || '', thumb({ src: C.preface.thumb || 'images/preface-thumb.jpg' })]);
     projects.forEach(P => toc.push([P.id, P.title, P.contentsLine || P.subtitle, thumb(P.image)]));
     toc.push(['submit', S.title, S.tocLine || 'What to include for the next issue', thumb({ crop: '690 640 330 210' })]);
     return `
 <section class="cover" data-plain aria-label="Front cover: ${esc(I.name)}, ${esc(I.date)}. Click to open."><img class="fullpage" src="${esc(I.frontPage || 'images/front-cover-2027.jpg')}" alt="Front cover of ${esc(I.name)}, ${esc(I.date)}"></section>
 ${leaders.map((L, n) => leader(L, n)).join('')}${C.preface ? message(C.preface, 'preface.', 'preface', false) : ''}
-${C.preface ? '' : `<section id="welcome">
+${C.preface || !C.showWelcome ? '' : `<section id="welcome">
   ${pic(W.image, 'pic bleed')}
   <h2${K('welcome.title')}>${esc(W.title)}</h2>
   <p class="dek"${K('welcome.intro')}>${esc(W.intro)}</p>
   <div class="cols">${paras(W.paragraphs, 'welcome.paragraphs')}</div>
   <dl class="end">${(W.credits || []).map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
 </section>`}
-<section id="contents" data-real><h2>${esc(T.title || 'In this issue')}</h2><ol class="toc">${toc.map(([id, t, d, th]) => `<li><a href="#" data-ref="${esc(id)}"><strong></strong><div><h3>${esc(t)}</h3><span>${esc(d)}</span></div>${th}</a></li>`).join('')}</ol></section>
+<section id="contents" data-real><h2>${esc(T.title || 'In this issue')}</h2><ol class="toc">${toc.map(([id, t, d, th]) => `<li><a href="#" data-ref="${esc(id)}" title="${esc(t)}"><strong></strong><h3>${esc(t)}</h3></a><div class="pop" aria-hidden="true">${th}<div class="pt"><b>${esc(t)}</b><span>${esc(d)}</span></div></div></li>`).join('')}</ol></section>
 ${projects.map((P, n) => project(P, n)).join('')}
 <section id="submit" data-real><h2${K('submit.title')}>${esc(S.title)}</h2><p class="dek"${K('submit.intro')}>${esc(S.intro)}</p>
   <ul class="ask">${(S.items || []).map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ul>
