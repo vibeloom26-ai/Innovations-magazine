@@ -73,12 +73,25 @@
   ]
  },
  "contents": {
-  "title": "Table of Contents",
-  "layout": "indexed",
+  "title": "Contents",
+  "layout": "spread",
   "leadersEntry": {
    "title": "With gratitude",
    "line": "To our Chancellor and Vice Chancellor",
    "crop": "560 1020 420 267"
+  },
+  "side": [
+   {
+    "role": "Editor-in-Chief",
+    "names": [
+     "Dr. K.R.S. Sambasiva Rao"
+    ],
+    "note": "Vice-Chancellor, Dr. RVR NRI Institute of Technology, Deemed to be University"
+   }
+  ],
+  "publisher": {
+   "by": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "email": "editor.innovation@rvrnriuniversity.edu.in"
   }
  },
  "projects": [

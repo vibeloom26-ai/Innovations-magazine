@@ -160,8 +160,8 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 .spread aside .pub p{margin:0;font-size:11.5px;color:var(--deep)}
 .spread ol.toc>li>a,.toc-fill.spread ol.toc>li>a{display:flex;align-items:center;gap:8px;padding:4px 0;grid-template-columns:none}
 .spread .toc .no{flex:0 0 26px;color:var(--orange);font-weight:800;font-size:14px;line-height:1.3}
-.spread .toc .tt{flex:0 1 auto;min-width:0;max-width:80%}
-.spread .toc h3,.toc-fill.spread .toc h3{white-space:normal;text-wrap:pretty;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.spread .toc .tt{flex:0 1 auto;min-width:0;max-width:84%}
+.spread .toc h3,.toc-fill.spread .toc h3{white-space:normal;text-wrap:pretty;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .spread .toc .tt em{display:block;font-style:normal;color:var(--orange);font-weight:600;font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spread .toc .dots{flex:1 1 20px;border-bottom:2px dotted color-mix(in srgb,var(--orange) 60%,transparent);margin-top:8px;min-width:16px}
 .spread .toc strong,.toc-fill.spread .toc strong{flex:0 0 auto;font-size:14px;line-height:1.3;color:var(--orange)}
@@ -189,6 +189,13 @@ dialog img{display:block;margin:auto;width:min(100vw,calc((100dvh - 60px)*var(--
 .indexed .toc .tt em{font-size:12.5px}
 .indexed .toc strong,.toc-fill.indexed .toc strong{font-size:20px;min-width:34px;text-align:right}
 .indexed ol.toc>li>a,.toc-fill.indexed ol.toc>li>a{border-top:1px solid var(--rule);padding:6px 0}
+
+/* Lighter type in the contents spread, for easier reading */
+.spread .toc h3,.toc-fill.spread .toc h3{font-weight:500;color:#26221f;letter-spacing:0}
+.spread .toc .tt em{font-weight:500}
+.spread .toc .no,.spread .toc strong,.toc-fill.spread .toc strong{font-weight:600}
+.spread aside .grp h4,.spread aside .pub h4{font-weight:700}
+.spread aside .grp p{font-weight:600}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
 <nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
