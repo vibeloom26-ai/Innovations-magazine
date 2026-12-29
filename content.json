@@ -82,11 +82,51 @@
   },
   "side": [
    {
-    "role": "Editor-in-Chief",
+    "role": "Chief Patron",
     "names": [
      "Dr. K.R.S. Sambasiva Rao"
     ],
     "note": "Vice-Chancellor, Dr. RVR NRI Institute of Technology, Deemed to be University"
+   },
+   {
+    "role": "Editor-in-Chief",
+    "names": [
+     ""
+    ]
+   },
+   {
+    "role": "Executive Editor",
+    "names": [
+     ""
+    ]
+   },
+   {
+    "role": "Managing Editor",
+    "names": [
+     ""
+    ]
+   },
+   {
+    "role": "Associate Editors",
+    "names": [
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "role": "Advisory Board Chair",
+    "names": [
+     ""
+    ]
+   },
+   {
+    "role": "Design and Layout",
+    "names": [
+     "",
+     ""
+    ]
    }
   ],
   "publisher": {
@@ -1221,125 +1261,5 @@
    "crop": "0 965 1086 345",
    "alt": "University campus"
   }
- },
- "board": {
-  "kicker": "INNOVATIONS · International Science Magazine · Vol. 1",
-  "title": "Advisory and Editorial Board",
-  "about": "INNOVATIONS is guided by an international board of scientists, scholars and science communicators. The Editorial Board oversees content quality, peer review and publication ethics. The Advisory Board offers strategic guidance on scope, growth and global outreach.",
-  "groups": [
-   {
-    "title": "Editorial Leadership",
-    "cols": [
-     "Role",
-     "Name and degrees",
-     "Designation and institution",
-     "Country",
-     "Email / ORCID"
-    ],
-    "rows": [
-     [
-      "Editor-in-Chief",
-      "Dr. K.R.S. Sambasiva Rao",
-      "Vice-Chancellor, Dr. RVR NRI Institute of Technology, Deemed to be University",
-      "India",
-      ""
-     ],
-     [
-      "Executive Editor",
-      "",
-      "",
-      "",
-      ""
-     ],
-     [
-      "Managing Editor",
-      "",
-      "",
-      "",
-      ""
-     ]
-    ]
-   },
-   {
-    "title": "Associate Editors",
-    "cols": [
-     "Subject area",
-     "Name and degrees",
-     "Designation and institution",
-     "Country",
-     "Email / ORCID"
-    ],
-    "rows": [
-     [
-      "Physical Sciences"
-     ],
-     [
-      "Life Sciences"
-     ],
-     [
-      "Health and Medical Sciences"
-     ],
-     [
-      "Engineering and Technology"
-     ],
-     [
-      "Earth and Environmental Sciences"
-     ]
-    ]
-   },
-   {
-    "title": "Editorial Board Members",
-    "cols": [
-     "Name and degrees",
-     "Designation and institution",
-     "Country",
-     "Expertise",
-     "Email / ORCID"
-    ],
-    "rows": [
-     [],
-     [],
-     [],
-     []
-    ]
-   },
-   {
-    "title": "International Advisory Board",
-    "cols": [
-     "Name and degrees",
-     "Designation and institution",
-     "Country",
-     "Area of advice",
-     "Email / ORCID"
-    ],
-    "rows": [
-     [
-      "(Chair)"
-     ],
-     [],
-     [],
-     [],
-     []
-    ]
-   }
-  ],
-  "office": [
-   [
-    "Publisher",
-    ""
-   ],
-   [
-    "Address",
-    ""
-   ],
-   [
-    "Email",
-    ""
-   ],
-   [
-    "Website",
-    ""
-   ]
-  ]
  }
 }
