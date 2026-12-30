@@ -84,45 +84,40 @@
    {
     "role": "Chief Patron",
     "names": [
+     "Dr. R. Venkata Rao"
+    ],
+    "note": "Chancellor"
+   },
+   {
+    "role": "Patron",
+    "names": [
      "Dr. K.R.S. Sambasiva Rao"
     ],
-    "note": "Vice-Chancellor, Dr. RVR NRI Institute of Technology, Deemed to be University"
+    "note": "Vice-Chancellor"
+   },
+   {
+    "role": "Advisory Board",
+    "names": [
+     "Dr. G. Sambasiva Rao",
+     "Dr. C. Naga Bhaskar",
+     "Dr. B. Raghava Rao",
+     "Dr. C. Tej Sai"
+    ]
    },
    {
     "role": "Editor-in-Chief",
     "names": [
-     ""
-    ]
-   },
-   {
-    "role": "Executive Editor",
-    "names": [
-     ""
+     "Dr. D. Suneetha"
     ]
    },
    {
     "role": "Managing Editor",
     "names": [
-     ""
+     "Dr. B. Dasaradha Ram"
     ]
    },
    {
     "role": "Associate Editors",
-    "names": [
-     "",
-     "",
-     "",
-     ""
-    ]
-   },
-   {
-    "role": "Advisory Board Chair",
-    "names": [
-     ""
-    ]
-   },
-   {
-    "role": "Design and Layout",
     "names": [
      "",
      ""
