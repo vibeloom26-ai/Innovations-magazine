@@ -73,8 +73,7 @@
   ]
  },
  "contents": {
-  "title": "Contents",
-  "layout": "spread",
+  "title": "Table of Contents",
   "leadersEntry": {
    "title": "With gratitude",
    "line": "To our Chancellor and Vice Chancellor",
@@ -119,15 +118,45 @@
    {
     "role": "Associate Editors",
     "names": [
+     "Dr .S Neeraja Padma",
+     "Dr. R. Sridevi",
+     "Dr. K. Pratyusha",
+     "Dr. V. Teju"
+    ]
+   },
+   {
+    "role": "Editorial Board",
+    "names": [
+     "Dr. Sambasiva Rao",
+     "Dr. Venu Gopal",
+     "Dr. Subramanyam",
+     "Dr. Ch.V. Murali Krishna",
+     "Dr. P. Rajendra Kumar",
+     "Dr. J. Rajendra Prasad",
+     "Dr. N. Sambasiva Rao",
+     "Dr. K. Prasad Rao",
+     "",
+     "",
      "",
      ""
-    ]
+    ],
+    "wide": true
    }
   ],
   "publisher": {
    "by": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "email": "editor.innovation@rvrnriuniversity.edu.in"
-  }
+   "email": "editor.innovation@rvrnriuniversity.edu.in",
+   "website": "https://nriit.edu.in/"
+  },
+  "panel": "page",
+  "panelTitle": "From Editor's Desk",
+  "panelText": [
+   "Every meaningful innovation begins with an idea: noticing a problem, or wondering whether something can be done better. What matters is the determination to turn that idea into reality.",
+   "With this thought, we present the first edition of INNOVATIONS. At Dr. RVR NRI Institute of Technology, Deemed to be University, we value creativity, research and practical learning, and this magazine brings the work of our students and faculty into view.",
+   "As an international edition, it carries this work beyond our campus to readers, researchers and industry across the world. In this issue, fifteen projects take on challenges in agriculture, healthcare, clean energy, the environment, heritage and digital safety.",
+   "We thank everyone who made this edition possible. Let it be the beginning of a continuing journey of curiosity, creativity and collaboration."
+  ],
+  "layout": "numbered"
  },
  "projects": [
   {
@@ -141,7 +170,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/agrilease-image-4.jpg",
+    "src": "images/agrilease-cover-2.jpg",
     "alt": "AgriLease main picture"
    },
    "sections": [
@@ -355,7 +384,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/nextgen-rythu-bazar-image-4.jpg",
+    "src": "images/nextgen-rythu-bazar-cover-2.jpg",
     "alt": "Nextgen Rythu Bazar main picture"
    },
    "sections": [
@@ -500,7 +529,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/bioferment-ai-image-2.jpg",
+    "src": "images/bioferment-ai-cover-2.jpg",
     "alt": "BioFerment AI main picture"
    },
    "sections": [
@@ -570,7 +599,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/q-mind-image-2.jpg",
+    "src": "images/q-mind-cover-2.jpg",
     "alt": "Q-Mind main picture"
    },
    "sections": [
@@ -1256,5 +1285,27 @@
    "crop": "0 965 1086 345",
    "alt": "University campus"
   }
+ },
+ "aboutPage": {
+  "kicker": "",
+  "title": "",
+  "motto": "Inspiring young minds to turn ideas into impact, on our campus and around the world.",
+  "sections": [],
+  "note": {
+   "title": "Disclaimer",
+   "text": "The ideas and articles in this magazine are contributed by students and faculty members to encourage learning and discussion, and some build on earlier published work and existing ideas."
+  },
+  "hero": "images/about-field-visit-main.jpg",
+  "ringText": "Ideas that inspire  •  Innovations that transform",
+  "heroSmall": [
+   "images/about-field-visit-2.jpg",
+   "images/about-field-visit-3.jpg"
+  ],
+  "gallery": [
+   "images/about-g5.jpg",
+   "images/about-g2.jpg",
+   "images/about-g3.jpg",
+   "images/about-g6.jpg"
+  ]
  }
 }
