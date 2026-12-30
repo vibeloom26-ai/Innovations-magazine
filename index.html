@@ -351,7 +351,7 @@ html.editing .spread .pubband span:empty{display:block;min-height:13px;border-bo
 .mast aside .orn{flex:0 0 auto}
 .mast aside.side{display:flex;flex-direction:column;justify-content:space-evenly}
 .mast aside .grp:nth-of-type(6),.mast aside .grp:nth-of-type(7){margin-top:0}
-.mast aside .grp p{line-height:1.6}
+.mast aside .grp p{line-height:1.52}
 .mast .pubband .grp.wide .nms{row-gap:4px}
 .pg.project>h2,.pg.project h2{font-size:23px!important;font-weight:700!important}
 .mast .pubband{grid-template-columns:minmax(0,1fr) min-content max-content!important;column-gap:34px}
@@ -360,6 +360,14 @@ html.editing .spread .pubband span:empty{display:block;min-height:13px;border-bo
 .mast .pubband .f:last-child span{white-space:nowrap}
 .pg.project .dep{display:none}
 .pg.project header h2{margin-top:18px!important}
+.mast .pubband .grp.wide .nms{grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-content:stretch;column-gap:16px}
+.mast .pubband .grp.wide .nms p{white-space:normal!important;min-width:0!important;overflow-wrap:anywhere;font-size:11.5px}
+html:not(.editing) .mast .pubband .grp.wide .nms p:empty{display:none}
+.mast .pubband .grp.wide .nms{row-gap:1px!important}
+.mast .mfill>p{margin-bottom:5px!important}
+html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
+.mast .pubband .grp.wide .nms{grid-template-columns:repeat(3,auto)!important;justify-content:space-between!important;column-gap:12px!important}
+.mast .pubband .grp.wide .nms p{font-size:11px!important}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
 <nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
