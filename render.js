@@ -44,7 +44,7 @@
     return `
 <article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : P.pages === 'free' ? 'free' : 2}"${P.sample ? '' : ' data-real'}${(al => al === 'left' || al === 'justify' ? ` data-align="${al}"` : '')(P.align || P.locked?.bodyAlign)}${P.locked ? ` data-locked=""${+P.locked.textSize ? ` data-size="${+P.locked.textSize}"` : ''}` : ''}>
   <header>${head}
-  <span class="dep"${K(k + 'department')}>${esc(P.department)}</span><h2${K(k + 'title')}>${esc(P.title)}</h2><p class="dek"${K(k + 'subtitle')}>${esc(P.subtitle)}</p></header>${figs}
+  <h2><span${K(k + 'title')}>${esc(P.title)}</span>${P.department && String(P.title || '').trim().split(/\s+/).length <= 3 && !String(P.title).toLowerCase().includes(String(P.department).toLowerCase()) ? `<span class="depj"> – <span${K(k + 'department')}>${esc(P.department)}</span></span>` : ''}</h2><p class="dek"${K(k + 'subtitle')}>${esc(P.subtitle)}</p></header>${figs}
   ${(P.sections || []).map((s, j) => `${s.heading ? `<h3${s.kind === 'article' ? ' class="art"' : ''}${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>` : ''}${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}${inl && inl.after === j ? inlineFig : ''}`).join('\n  ')}
   ${end.length ? `<div class="end contact-end"><h3>Contact</h3><dl>${end.map(r => `<dt>${esc(r[0])}</dt><dd${K(r[2])}>${r[0] === 'Email' ? esc(r[1]).replace('@', '@<wbr>') : esc(r[1])}</dd>`).join('')}</dl></div>` : ''}
 </article>`;
