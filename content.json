@@ -128,12 +128,12 @@
     "role": "Editorial Board",
     "names": [
      "Dr. Sambasiva Rao",
-     "Dr. Venu Gopal",
+     "Dr. B. Venu Gopal",
      "Dr. Subramanyam",
      "Dr. Ch.V. Murali Krishna",
      "Dr. P. Rajendra Kumar",
      "Dr. J. Rajendra Prasad",
-     "Dr. N. Sambasiva Rao",
+     "Dr.CH.Hema SIva Sri",
      "Dr. K. Prasad Rao",
      "",
      "",
@@ -740,7 +740,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/expert-system-image.jpg",
+    "src": "images/ms-reddy-figure.jpg",
     "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support main picture"
    },
    "sections": [
@@ -1201,42 +1201,90 @@
    ]
   },
   {
-   "id": "ai-emergency-medical-services",
-   "pages": 2,
+   "id": "project-my9vufza",
+   "pages": "free",
    "sample": false,
-   "department": "Healthcare and artificial intelligence",
-   "title": "How AI Can Transform Emergency Healthcare in India",
-   "subtitle": "A future without “If only you had brought the patient five minutes earlier, we could have saved their life”",
-   "authors": "Rakesh Chetla",
+   "department": "",
+   "title": "Innovation — Inaugural Issue, January 2027",
+   "subtitle": "",
+   "authors": "Dr. M.S. Reddy",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/ems-ai-main.jpg",
-    "alt": "Paramedics bringing a patient from an ambulance into a hospital emergency department, with AI links between call, ambulance and hospital"
+    "src": "images/ms-reddy-main.jpg",
+    "alt": "Innovation — Inaugural Issue, January 2027 main picture"
    },
    "sections": [
     {
      "heading": "",
+     "paragraphs": []
+    },
+    {
+     "heading": "From Soil Microbes to Smart Machines",
      "paragraphs": [
-      "Imagine a person suddenly develops severe chest pain and collapses on a busy road. Someone calls for an ambulance. But several questions immediately arise: Where is the nearest available ambulance? Can the caller accurately describe the location? Which hospital can provide the required treatment? Will the hospital know the patient's condition before arrival?",
-      "These are not merely logistical questions. They represent some of the challenges that can determine how quickly a patient receives emergency care.",
-      "In India, emergency response can be affected by traffic congestion, long distances in rural areas, uneven ambulance availability and difficulty locating patients. Delays may also occur when families do not recognise warning signs, first aid is unavailable, communication between ambulance teams and hospitals is inadequate, or the receiving hospital is not prepared. An ambulance reaching the patient is only one part of the emergency response. What happens before, during and after that journey matters equally.",
-      "This is where Artificial Intelligence (AI) could make a difference. Rather than viewing AI as a replacement for doctors or emergency professionals, it should be considered a decision-support tool that can help connect different stages of emergency care.",
-      "A proposed five-stage approach could help transform the emergency response chain:",
-      "**1. Recognise:** AI-assisted emergency call systems could help trained call handlers organise callers' descriptions and identify possible warning signs, such as sudden unconsciousness or difficulty breathing. This may support better prioritisation of emergencies.",
-      "**2. Respond:** Intelligent dispatch systems could analyse ambulance locations, traffic conditions, road networks and service demand to help dispatchers identify an appropriate available ambulance and route.",
-      "**3. Monitor:** Ambulance monitors already measure parameters such as heart rate, blood pressure, oxygen saturation and ECG. In the future, validated AI tools could analyse changing patterns and alert emergency personnel when a patient's condition may be deteriorating.",
-      "**4. Alert:** Secure sharing of selected patient information could allow receiving hospitals to know about an incoming emergency before the ambulance arrives, helping them prepare the required staff and equipment.",
-      "**5. Connect:** Telemedicine could connect ambulance personnel in remote areas with emergency clinicians. In selected settings, drones may eventually support the delivery of essential medical supplies, subject to safety and regulatory requirements.",
-      "These possibilities must be viewed realistically. GPS tracking and digital patient monitoring are already available in some emergency systems, but AI-assisted call assessment, predictive deterioration alerts and fully integrated ambulance-to-hospital coordination are still developing applications. They require proper testing in real-world Indian settings.",
-      "There are also important challenges. Incomplete data, language differences, unreliable internet connectivity and algorithmic bias could affect the accuracy of AI systems. Patient privacy, cybersecurity, staff training and human supervision must remain priorities. An incorrect AI recommendation in an emergency can have serious consequences.",
-      "India does not need technology for its own sake. It needs a reliable, connected emergency healthcare network linking the public, emergency call centres, ambulances and hospitals. Engineers, healthcare professionals, researchers and policymakers must work together to build it.",
-      "AI cannot guarantee that every life will be saved or eliminate every delay. However, when responsibly designed and implemented, it may help emergency teams recognise danger earlier, coordinate more effectively and begin appropriate care sooner.",
-      "The goal is not simply a faster ambulance. It is a smarter chain of emergency care, where every minute and every decision count."
+      "From the First Green Revolution to the Second Green Revolution and Viksit Bharat @2047"
      ]
+    },
+    {
+     "heading": "Prof. M. S. Reddy",
+     "paragraphs": [
+      "Professor, Department of Entomology and Plant Pathology, Auburn University, USA Founder & Chairman, Asian PGPR Society for Sustainable Agriculture",
+      "Innovation begins with curiosity, grows through imagination and earns its true value when it improves human lives. Born into a farming family in rural Andhra Pradesh, my journey from an Indian village to agricultural research and entrepreneurship in the United States has taught me that extraordinary ideas often emerge from ordinary beginnings. Talent exists everywhere; young minds need opportunity, mentorship, freedom to experiment and the courage to dream beyond boundaries.",
+      "Agriculture is the mother of all professions. Nutritious food nourishes our bodies, supports brain development and learning, and sustains lifelong health. Every breakthrough in engineering, medicine, computing or space science ultimately depends on a well-nourished society. Agricultural innovation, therefore, deserves a central place in our vision of human progress."
+     ]
+    },
+    {
+     "heading": "From the First to the Second Green Revolution",
+     "paragraphs": [
+      "Beginning in the 1960s, India’s First Green Revolution transformed food production through improved crop varieties, irrigation, fertilizers, crop protection and scientific management. It strengthened national food security and demonstrated what science, supportive policies and our hardworking Annadatas can achieve together.",
+      "Today, the challenge is broader: producing nutritious food while restoring soil health, conserving water and biodiversity, adapting to climate variability and securing dignified livelihoods for farming families. The Second Green Revolution must build upon those achievements by integrating scientifically validated natural and organic farming practices, biological agricultural inputs (BioAg inputs or BioSolutions), improved and climate-resilient crops, balanced nutrient and integrated pest management, and precision technologies. Biofertilizers, biostimulants and biopesticides can complement conventional inputs and, where evidence supports their use, reduce dependence on synthetic chemicals. The transition must be inclusive, economically viable and environmentally responsible."
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "Where soil microbes meet smart machines",
+     "paragraphs": [
+      "Beneath every crop lies a living laboratory. Plant growth-promoting rhizobacteria (PGPR) are beneficial bacteria associated with plant roots. Depending on the strain and conditions, they can improve nutrient availability, help suppress certain pathogens and support tolerance to drought or salinity. Some strains fix nitrogen or make bound phosphorus more accessible. Their effectiveness varies with crops, soils, climate, formulation and management, making careful field validation essential.",
+      "AI-generated conceptual illustration: Prof. M. S. Reddy as a farmer-professor mentoring young researchers in smart agriculture.",
+      "Combining microbial biotechnology with artificial intelligence, robotics, drones, biosensors, renewable energy and precision agriculture creates exciting opportunities. Imagine low-cost soil sensors with local-language recommendations, AI-assisted crop disease diagnosis, solar-powered weeding robots, precision delivery of biological inputs or shelf-stable microbial formulations.",
+      "Students across engineering, computer science, biotechnology, pharmacy, agriculture and management can collaborate to develop these solutions. Follow a simple pathway: Problem to Prototype to Proof to Product. Begin with a genuine farmer challenge, design an affordable prototype, conduct independent, replicated field trials, and demonstrate safety, reliability and measurable economic benefit. Biology and technology should complement each other; neither is a substitute for agronomic knowledge or listening to farmers."
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "Our Asian PGPR journey",
+     "paragraphs": [
+      "Through the Asian PGPR Society for Sustainable Agriculture, we connect scientists, farmers, entrepreneurs, policymakers and students. Our 9th International Conference in Goa (23–25 October 2026), themed “BioAg Inputs (BioSolutions) for the Second Green Revolution,” emphasized translating discoveries into safe, affordable, field-validated solutions. The journey continues at our planned 11th India Chapter National Conference in Amravati, Maharashtra (23–25 September 2027), on “The Second Green Revolution for Viksit Bharat @2047.”"
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "NRI University: A global innovation hub",
+     "paragraphs": [
+      "I envision Dr. RVR NRI Institute of Technology becoming a role-model campus for the world, advancing the founders’ vision through excellence in science, engineering, technology, health, agriculture and entrepreneurship. Cross-disciplinary laboratories, demonstration farms, start-up incubators, international partnerships and industry mentorship can help cultivate world-class researchers, educators, innovators and ethical leaders. Encourage students to learn across disciplines, learn from failed experiments and build partnerships beyond national borders. Let graduates aspire not merely to find jobs, but to create opportunities and solutions that improve lives around the world."
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "Young leaders for Viksit Bharat @2047",
+     "paragraphs": [
+      "As India approaches the centenary of independence, a developed, self-reliant and environmentally responsible nation will require healthy citizens, prosperous farmers, vibrant rural economies and equitable access to innovation. Today’s students are not merely beneficiaries of this transformation; they are its architects. I congratulate the founders, leadership, faculty, students and editorial team on launching INNOVATION. May this magazine unite scientific excellence with compassion and inspire young minds to lead the world.",
+      "Dream beyond boundaries. Think differently. Experiment fearlessly. Innovate responsibly. Let your knowledge serve humanity.",
+      "Healthy Soil · Healthy Plants · Healthy Farmers · Healthy Food · Healthy Planet"
+     ],
+     "kind": "article"
     }
    ],
-   "figures": null,
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": null,
+    "flow": {
+     "label": "",
+     "src": "images/ms-reddy-flow.jpg",
+     "alt": "Innovation — Inaugural Issue, January 2027 block diagram"
+    },
+    "caption": ""
+   },
    "end": []
   }
  ],
