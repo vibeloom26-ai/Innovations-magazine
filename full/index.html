@@ -465,7 +465,7 @@ function fit(item,out){const free=item.dataset.pages==='free';let T=+item.datase
     FIT[item.id].textPages=tp.length;FIT[item.id].perPage=per;FIT[item.id].lastFill=Math.round(fill*100);
     FIT[item.id].addWords=tp.length<3?Math.round((3-tp.length)*per+(1-fill)*per):tp.length===3?Math.round((1-fill)*per):0;
     FIT[item.id].cutWords=tp.length>3?tp.slice(3).reduce((n,p)=>n+wc(p),0):0;FIT[item.id].overWords=FIT[item.id].cutWords}if(o.length>T)console.warn(item.id+' is longer than '+T+' pages: shorten it by about '+extra+' words');
-  if(free&&mode!=='phone'&&o.length%2){const n=newPage('blank');n.dataset.plain='';book.append(n);o.push(n)}
+  if(free&&mode!=='phone'&&o.length%2&&(typeof items==='undefined'||items[items.indexOf(item)+1]?.matches?.('.project'))){const n=newPage('blank');n.dataset.plain='';book.append(n);o.push(n)}
   out.push(...o)}
 let NEED={},OVER=[];
 function bottom(p){const R=p.getBoundingClientRect(),q=R.height/p.offsetHeight||1;return Math.max(0,...[...p.children].filter(c=>!c.matches('.run,.foot')).map(c=>(c.getBoundingClientRect().bottom-R.top)/q))}
