@@ -506,7 +506,7 @@ function place(){
   bw=two?2*PW+6:PW+6;base=Math.min((stage.clientWidth-(wide?96:8))/bw,(stage.clientHeight-6)/806);apply();
   $('sl').style.setProperty('--w',s*1.4+'px');$('sr').style.setProperty('--w',(L-s)*1.4+'px');$('sl').classList.toggle('off',!two||s===0);$('sr').classList.toggle('off',s===L);
   pages.forEach((p,i)=>p.inert=two?Math.floor((i+1)/2)!==s:i+1!==page);
-  $('where').textContent=page===1?(matchMedia('(pointer:coarse)').matches?'Tap the cover':'Click the cover'):'';
+  $('where').textContent='';
   $('prev').disabled=page===1;$('next').disabled=page===N;$('next').textContent=page===1?'Open':'Next';
   $('view').title=$('view').textContent=two?'One page':'Two pages';$('full').title='Full screen';$('prev').title='Previous page';$('next').title='Next page';$('zoom').dataset.i=z>=3?'−':'+';$('zoom').title=z>=3?'Zoom out':'Zoom in';
   return !two||s===0?-PW/2:s===L?PW/2:0}
