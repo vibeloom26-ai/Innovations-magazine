@@ -369,6 +369,28 @@ html:not(.editing) .mast .pubband .grp.wide .nms p:empty{display:none}
 html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 .mast .pubband .grp.wide .nms{grid-template-columns:repeat(3,auto)!important;justify-content:space-between!important;column-gap:12px!important}
 .mast .pubband .grp.wide .nms p{font-size:11px!important}
+.withguide .guide{margin:0 0 12px;padding:0 0 10px;border-bottom:1.5px solid #de6618}
+.withguide .guide h3{margin:0 0 6px;font-size:16px;color:#de6618}
+.withguide .guide ol{margin:0;padding-left:16px;column-count:2;column-gap:20px;font-size:10px;line-height:1.38;color:#2a2a2a}
+.withguide .guide li{margin:0 0 3px;break-inside:avoid}
+.withguide>h2{font-size:22px!important;margin:4px 0 2px!important}
+.withguide>.dek{font-size:12px!important;margin:0 0 6px!important}
+.withguide .ask{column-count:2;column-gap:20px;margin:0 0 8px!important}
+.withguide .ask li{break-inside:avoid;padding:3px 0!important;font-size:10.5px!important}
+.withguide .contact{padding:8px 14px!important}
+.withguide .contact h3{font-size:13px!important;margin:0 0 2px!important}
+.withguide .contact p{font-size:11px!important;margin:0!important}
+.withguide .ask li{display:block!important;grid-template-columns:none!important;border-bottom:1px solid #eee}
+.withguide .ask li b{display:inline!important;font-size:11.5px!important;font-weight:700}
+.withguide .ask li span{display:inline!important;font-size:10.5px!important;color:#555;width:auto!important}
+.withguide .ask li span::before{content:" \2013  "}
+.pg.insidepic{display:flex;flex-direction:column;justify-content:center}
+.pg.insidepic img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 3px #fff,0 0 0 5px #de6618}
+.about-pg .gallery.one{margin-top:auto!important;display:block;height:auto!important;max-height:none!important;flex:0 0 auto!important;min-height:0!important;aspect-ratio:auto!important}
+.about-pg .gallery.one img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.about-pg:has(.gallery.one){justify-content:flex-start}
+.about-pg .gallery.one~.gcap{margin-top:18px!important}
+.about-pg:has(.gallery.one) .pnote{margin-top:auto!important}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
 <nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
@@ -377,7 +399,7 @@ html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-31b"></script>
+<script src="render.js?v=2026-12-31e"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
@@ -465,7 +487,7 @@ function fit(item,out){const free=item.dataset.pages==='free';let T=+item.datase
     FIT[item.id].textPages=tp.length;FIT[item.id].perPage=per;FIT[item.id].lastFill=Math.round(fill*100);
     FIT[item.id].addWords=tp.length<3?Math.round((3-tp.length)*per+(1-fill)*per):tp.length===3?Math.round((1-fill)*per):0;
     FIT[item.id].cutWords=tp.length>3?tp.slice(3).reduce((n,p)=>n+wc(p),0):0;FIT[item.id].overWords=FIT[item.id].cutWords}if(o.length>T)console.warn(item.id+' is longer than '+T+' pages: shorten it by about '+extra+' words');
-  if(free&&mode!=='phone'&&o.length%2&&(typeof items==='undefined'||items[items.indexOf(item)+1]?.matches?.('.project'))){const n=newPage('blank');n.dataset.plain='';book.append(n);o.push(n)}
+  if(free&&mode!=='phone'&&o.length%2&&window.MAG_CONTENT){const n=newPage('blank');n.dataset.plain='';book.append(n);o.push(n)}
   out.push(...o)}
 let NEED={},OVER=[];
 function bottom(p){const R=p.getBoundingClientRect(),q=R.height/p.offsetHeight||1;return Math.max(0,...[...p.children].filter(c=>!c.matches('.run,.foot')).map(c=>(c.getBoundingClientRect().bottom-R.top)/q))}

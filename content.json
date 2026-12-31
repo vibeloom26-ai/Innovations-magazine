@@ -248,6 +248,80 @@
    "end": []
   },
   {
+   "id": "project-my1dqb6x",
+   "pages": 4,
+   "sample": false,
+   "department": "Food waste and artificial intelligence",
+   "title": "Transforming Agricultural Market Waste into Value through Automated AI Shredding and Packaging",
+   "subtitle": "AI-Driven Vegetable Waste Intelligence and Recovery",
+   "authors": "U Amrutha",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/nextgen-rythu-bazar-image-4.jpg",
+    "alt": "Nextgen Rythu Bazar main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "Rythu Bazaars and other vegetable markets generate large quantities of damaged and unsold produce. Much of this is mixed together and dumped, even though some may be recovered and the rest can become compost. NextGen Bazar addresses this issue by combining computer vision, machine learning and automated processing. Cameras capture waste on a conveyor, and deep learning models identify the vegetable varieties present. A reusability module recommends whether each item should go for human inspection, recovery or composting. An optimization model then suggests suitable processing pathways and shredder settings from waste composition. NextGen Bazar also studies vendor-wise and seasonal waste patterns to forecast future generation from history and weather. Further models predict compost nutrient quality, detect possible compost failure and estimate production cost. The platform is designed to share clear reports with market authorities so they can review waste levels and plan suitable action. Based on these reports, authorities may improve collection schedules, guide vendors, allocate machine capacity and control operating expenses. The main aim of NextGen Bazar is to reduce vegetable waste, recover useful resources, lower processing costs and promote cleaner, sustainable markets."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Vegetables are an essential part of daily food, but they are highly perishable and easily damaged during harvesting, transport, storage and sale. According to the NABCONS study of 2022, commissioned by the Ministry of Food Processing Industries, India loses between 4.87 and 11.61 percent of its vegetables during harvest and post-harvest stages, amounting to about 11.97 million tonnes annually. Rythu Bazaars, where farmers sell produce directly to consumers, handle large volumes of fresh vegetables each day. Unsold, bruised and spoiled items often accumulate as mixed waste. Manual sorting is slow, labour-intensive and unhygienic, and usable material may be discarded along with rotten produce. Without proper information about the type, quantity and source of waste, it becomes difficult for market authorities to plan collection, processing and composting. Consider a market where a large quantity of tomatoes spoils during a hot week, but the increase is not recorded or predicted. Vendors continue to bring the same stock, waste piles up, and the composting unit receives a wet mixture that may produce foul odour. This is where NextGen Bazar comes into the picture. NextGen Bazar is proposed as an intelligent industrial system that connects computer vision, machine learning, sensors and automated processing machinery. A camera identifies vegetables on a conveyor, while AI models recommend inspection, recovery or composting. The system analyses organic composition, selects a suitable processing pathway and recommends shredder operating parameters. It also records vendor waste behaviour, forecasts seasonal waste and estimates compost quality, failure risk and production cost. The platform aims to share market-wise reports with authorities so they can identify major waste sources, arrange suitable resources and take preventive measures. Through NextGen Bazar, our objective is to reduce waste, improve processing efficiency, control operational expenses and help Rythu Bazaars move towards cleaner and more sustainable agricultural waste management."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "NextGen Bazar follows a workflow connecting vendors, sorting equipment, AI models, processing machinery and market authorities. Waste from vendor stalls is weighed, recorded and placed on a conveyor. A camera captures images, and deep learning models identify vegetable varieties and visible damage. Each item is directed to one of three routes: human inspection, recovery or composting. Compostable material is shredded using settings suited to its composition, while sensors monitor temperature, moisture and pH during composting. Machine learning models predict nutrient quality, warn about possible failure and estimate processing cost. Finished compost is packaged. Market-wise reports help authorities identify major waste sources, plan capacity and take preventive measures. Thus, NextGen Bazar connects ground-level waste data with analysis and automation for timely action."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "NextGen Bazar is proposed as a prototype to support intelligent vegetable waste identification and processing. Images of fresh, damaged and mixed vegetables will be collected from Rythu Bazaars and labelled for training and testing. Deep learning models will be evaluated on their ability to identify vegetable varieties and visible damage in varied conditions. Reusability recommendations will be compared with decisions made by human inspectors. Compost predictions will be checked against laboratory analysis and sensor readings from composting trials. Waste forecasts and cost estimates will be compared with actual market records. Validation focuses on detection accuracy, prediction error, processing time and cost per tonne. Further testing in real markets and feedback from vendors, operators and agricultural experts will help evaluate the system's reliability and practical challenges."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "NextGen Bazar uses a layered architecture connecting cameras, sensors, AI models, machinery and a web dashboard. Python, OpenCV and a YOLO-based deep learning model will identify vegetables on the conveyor. Machine learning models such as Random Forest and XGBoost will support waste forecasting, compost quality prediction, failure detection and cost estimation. A microcontroller will collect temperature, moisture and pH readings and control shredder settings. A React.js dashboard will display waste reports, alerts and recommendations, helping operators and market authorities understand processing needs."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Efficient waste management is important for Rythu Bazaars, where large amounts of vegetable material can affect hygiene and increase disposal costs. NextGen Bazar aims to help make better use of available resources by identifying recoverable produce and converting unsuitable material into compost. Instead of handling all waste in the same way, operators can use AI-based recommendations to choose a suitable processing route. This can reduce effort, lower transport to dumping sites, improve machine utilization and support better budgeting. Compost can also provide additional income and return nutrients to agricultural soil. Socially, NextGen Bazar encourages vendors to understand their waste patterns, plan stock carefully and keep market surroundings clean. It also connects vendors, farmers and local authorities through shared information. By combining automation, prediction and resource recovery, NextGen Bazar aims to support healthier communities and sustainable agriculture."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": {
+     "label": "Imagination",
+     "src": "images/nextgen-rythu-bazar-idea.png",
+     "alt": "Nextgen Rythu Bazar: the idea"
+    },
+    "flow": {
+     "label": "",
+     "src": "images/nextgen-rythu-bazar-flow.png",
+     "alt": "Nextgen Rythu Bazar: how it works",
+     "size": 71
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "amruthaubbapalli@gmail.com"
+    ]
+   ]
+  },
+  {
    "id": "project-my41mtlt",
    "pages": 2,
    "sample": false,
@@ -458,80 +532,6 @@
     [
      "Email",
      "vijaykrishna@nriit.edu.in"
-    ]
-   ]
-  },
-  {
-   "id": "project-my1dqb6x",
-   "pages": 4,
-   "sample": false,
-   "department": "Food waste and artificial intelligence",
-   "title": "Transforming Agricultural Market Waste into Value through Automated AI Shredding and Packaging",
-   "subtitle": "AI-Driven Vegetable Waste Intelligence and Recovery",
-   "authors": "U Amrutha",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/nextgen-rythu-bazar-image-4.jpg",
-    "alt": "Nextgen Rythu Bazar main picture"
-   },
-   "sections": [
-    {
-     "heading": "Outline of the Innovation",
-     "paragraphs": [
-      "Rythu Bazaars and other vegetable markets generate large quantities of damaged and unsold produce. Much of this is mixed together and dumped, even though some may be recovered and the rest can become compost. NextGen Bazar addresses this issue by combining computer vision, machine learning and automated processing. Cameras capture waste on a conveyor, and deep learning models identify the vegetable varieties present. A reusability module recommends whether each item should go for human inspection, recovery or composting. An optimization model then suggests suitable processing pathways and shredder settings from waste composition. NextGen Bazar also studies vendor-wise and seasonal waste patterns to forecast future generation from history and weather. Further models predict compost nutrient quality, detect possible compost failure and estimate production cost. The platform is designed to share clear reports with market authorities so they can review waste levels and plan suitable action. Based on these reports, authorities may improve collection schedules, guide vendors, allocate machine capacity and control operating expenses. The main aim of NextGen Bazar is to reduce vegetable waste, recover useful resources, lower processing costs and promote cleaner, sustainable markets."
-     ]
-    },
-    {
-     "heading": "Introduction",
-     "paragraphs": [
-      "Vegetables are an essential part of daily food, but they are highly perishable and easily damaged during harvesting, transport, storage and sale. According to the NABCONS study of 2022, commissioned by the Ministry of Food Processing Industries, India loses between 4.87 and 11.61 percent of its vegetables during harvest and post-harvest stages, amounting to about 11.97 million tonnes annually. Rythu Bazaars, where farmers sell produce directly to consumers, handle large volumes of fresh vegetables each day. Unsold, bruised and spoiled items often accumulate as mixed waste. Manual sorting is slow, labour-intensive and unhygienic, and usable material may be discarded along with rotten produce. Without proper information about the type, quantity and source of waste, it becomes difficult for market authorities to plan collection, processing and composting. Consider a market where a large quantity of tomatoes spoils during a hot week, but the increase is not recorded or predicted. Vendors continue to bring the same stock, waste piles up, and the composting unit receives a wet mixture that may produce foul odour. This is where NextGen Bazar comes into the picture. NextGen Bazar is proposed as an intelligent industrial system that connects computer vision, machine learning, sensors and automated processing machinery. A camera identifies vegetables on a conveyor, while AI models recommend inspection, recovery or composting. The system analyses organic composition, selects a suitable processing pathway and recommends shredder operating parameters. It also records vendor waste behaviour, forecasts seasonal waste and estimates compost quality, failure risk and production cost. The platform aims to share market-wise reports with authorities so they can identify major waste sources, arrange suitable resources and take preventive measures. Through NextGen Bazar, our objective is to reduce waste, improve processing efficiency, control operational expenses and help Rythu Bazaars move towards cleaner and more sustainable agricultural waste management."
-     ]
-    },
-    {
-     "heading": "Conceptual Model",
-     "paragraphs": [
-      "NextGen Bazar follows a workflow connecting vendors, sorting equipment, AI models, processing machinery and market authorities. Waste from vendor stalls is weighed, recorded and placed on a conveyor. A camera captures images, and deep learning models identify vegetable varieties and visible damage. Each item is directed to one of three routes: human inspection, recovery or composting. Compostable material is shredded using settings suited to its composition, while sensors monitor temperature, moisture and pH during composting. Machine learning models predict nutrient quality, warn about possible failure and estimate processing cost. Finished compost is packaged. Market-wise reports help authorities identify major waste sources, plan capacity and take preventive measures. Thus, NextGen Bazar connects ground-level waste data with analysis and automation for timely action."
-     ]
-    },
-    {
-     "heading": "Experimental Validation",
-     "paragraphs": [
-      "NextGen Bazar is proposed as a prototype to support intelligent vegetable waste identification and processing. Images of fresh, damaged and mixed vegetables will be collected from Rythu Bazaars and labelled for training and testing. Deep learning models will be evaluated on their ability to identify vegetable varieties and visible damage in varied conditions. Reusability recommendations will be compared with decisions made by human inspectors. Compost predictions will be checked against laboratory analysis and sensor readings from composting trials. Waste forecasts and cost estimates will be compared with actual market records. Validation focuses on detection accuracy, prediction error, processing time and cost per tonne. Further testing in real markets and feedback from vendors, operators and agricultural experts will help evaluate the system's reliability and practical challenges."
-     ]
-    },
-    {
-     "heading": "Technology Model",
-     "paragraphs": [
-      "NextGen Bazar uses a layered architecture connecting cameras, sensors, AI models, machinery and a web dashboard. Python, OpenCV and a YOLO-based deep learning model will identify vegetables on the conveyor. Machine learning models such as Random Forest and XGBoost will support waste forecasting, compost quality prediction, failure detection and cost estimation. A microcontroller will collect temperature, moisture and pH readings and control shredder settings. A React.js dashboard will display waste reports, alerts and recommendations, helping operators and market authorities understand processing needs."
-     ]
-    },
-    {
-     "heading": "Economic and Social Impact",
-     "paragraphs": [
-      "Efficient waste management is important for Rythu Bazaars, where large amounts of vegetable material can affect hygiene and increase disposal costs. NextGen Bazar aims to help make better use of available resources by identifying recoverable produce and converting unsuitable material into compost. Instead of handling all waste in the same way, operators can use AI-based recommendations to choose a suitable processing route. This can reduce effort, lower transport to dumping sites, improve machine utilization and support better budgeting. Compost can also provide additional income and return nutrients to agricultural soil. Socially, NextGen Bazar encourages vendors to understand their waste patterns, plan stock carefully and keep market surroundings clean. It also connects vendors, farmers and local authorities through shared information. By combining automation, prediction and resource recovery, NextGen Bazar aims to support healthier communities and sustainable agriculture."
-     ]
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": {
-     "label": "Imagination",
-     "src": "images/nextgen-rythu-bazar-idea.png",
-     "alt": "Nextgen Rythu Bazar: the idea"
-    },
-    "flow": {
-     "label": "",
-     "src": "images/nextgen-rythu-bazar-flow.png",
-     "alt": "Nextgen Rythu Bazar: how it works",
-     "size": 71
-    },
-    "caption": ""
-   },
-   "end": [
-    [
-     "Contact",
-     "amruthaubbapalli@gmail.com"
     ]
    ]
   },
@@ -1327,7 +1327,23 @@
    ]
   ],
   "contactTitle": "Send it to the editors",
-  "contactText": "Email: editor.innovation@rvrnriuniversity.edu.in"
+  "contactText": "Email: editor.innovation@rvrnriuniversity.edu.in",
+  "guidelines": {
+   "title": "Guidelines for Authors",
+   "points": [
+    "Authors are invited to submit creative and innovative ideas, prototypes, inventions and discoveries in Engineering & Technology, Science, Agriculture, Pharmacy, Biotechnology, Biomedical and related areas.",
+    "Articles should be written in a popular style, easily understandable and of interest to the average student and the common reader.",
+    "You may submit full-length articles of about 1000 to 2000 words, short features of 800 to 1000 words, news reports of about 500 to 800 words, book reviews, reports, etc.",
+    "The Editor reserves the right to include a submitted write-up as a full-length article, a short feature or a news item.",
+    "The Editor reserves the right to reject any article, including invited articles.",
+    "Articles not found suitable are sent back immediately. Authors of accepted articles are informed; however, acceptance does not guarantee immediate publication.",
+    "Articles should carry a self-declaration that the article is original and has not been published elsewhere. The magazine INNOVATIONS will not be responsible for any copyright violations.",
+    "Plagiarism is not acceptable. If an article is found to be plagiarised, even after acceptance, it will be sent back.",
+    "The matter should be typewritten, double-spaced, on one side of the paper. Articles should preferably be illustrated; all illustrations and photographs should have captions.",
+    "All articles must clearly give the author's name and email. The full address will not be published in the magazine.",
+    "Contributions should be sent to the Editor, INNOVATIONS, Dr. RVR NRI Institute of Technology, Deemed to be University, Pothavarappadu, Vijayawada Rural, Andhra Pradesh, or by email to editor.innovation@rvrnriuniversity.edu.in."
+   ]
+  }
  },
  "back": {
   "image": {
@@ -1351,12 +1367,16 @@
    "images/about-field-visit-3.jpg"
   ],
   "gallery": [
+   "images/defence-science-conclave-2026.jpg"
+  ],
+  "hide": false,
+  "galleryFour": [
    "images/about-g5.jpg",
    "images/about-g2.jpg",
    "images/about-g3.jpg",
    "images/about-g7.jpg"
   ],
-  "hide": true
+  "first": true
  },
- "insideCoverBlank": true
+ "insideCoverBlank": false
 }
