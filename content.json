@@ -100,7 +100,7 @@
      "Dr. G. Sambasiva Rao",
      "Dr. C. Naga Bhaskar",
      "Dr. B. Raghava Rao",
-     "Mr. M. Tej Sai"
+     "Dr. C. Tej Sai"
     ]
    },
    {
@@ -119,8 +119,8 @@
    {
     "role": "Associate Editors",
     "names": [
-     "Dr .S Neeraja Padma",
-     "Dr. R. Sridevi",
+     "",
+     "",
      "Dr. K. Pratyusha",
      "Dr. V. Teju"
     ]
@@ -128,13 +128,13 @@
    {
     "role": "Editorial Board",
     "names": [
-     "Dr. N. Sambasiva Rao",
-     "Dr. B. Venu Gopal",
-     "Dr. T.J. V Subrahmanyeswara Rao",
+     "Dr. Sambasiva Rao",
+     "Dr. Venu Gopal",
+     "Dr. Subramanyam",
      "Dr. Ch.V. Murali Krishna",
      "Dr. P. Rajendra Kumar",
      "Dr. J. Rajendra Prasad",
-     "Dr.CH.Hema SIva Sree",
+     "Dr. N. Sambasiva Rao",
      "Dr. K. Prasad Rao",
      "",
      "",
@@ -147,7 +147,7 @@
   "publisher": {
    "by": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "email": "editor.innovation@rvrnriuniversity.edu.in",
-   "website": "https://rvrnriuniversity.edu.in/"
+   "website": "https://nriit.edu.in/"
   },
   "panel": "page",
   "panelTitle": "From Editor's Desk",
@@ -171,7 +171,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/agrilease-cover-2.jpg",
+    "src": "images/agrilease-image-4.jpg",
     "alt": "AgriLease main picture"
    },
    "sections": [
@@ -385,7 +385,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/nextgen-rythu-bazar-cover-2.jpg",
+    "src": "images/nextgen-rythu-bazar-image-4.jpg",
     "alt": "Nextgen Rythu Bazar main picture"
    },
    "sections": [
@@ -530,7 +530,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/bioferment-ai-cover-2.jpg",
+    "src": "images/bioferment-ai-image-2.jpg",
     "alt": "BioFerment AI main picture"
    },
    "sections": [
@@ -600,7 +600,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/q-mind-cover-2.jpg",
+    "src": "images/q-mind-image-2.jpg",
     "alt": "Q-Mind main picture"
    },
    "sections": [
@@ -741,7 +741,7 @@
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/ms-reddy-figure.jpg",
+    "src": "images/expert-system-image.jpg",
     "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support main picture"
    },
    "sections": [
@@ -1202,12 +1202,51 @@
    ]
   },
   {
-   "id": "project-my9vufza",
+   "id": "ai-emergency-medical-services",
+   "pages": 2,
+   "sample": false,
+   "department": "Healthcare and artificial intelligence",
+   "title": "How AI Can Transform Emergency Healthcare in India",
+   "subtitle": "A future without “If only you had brought the patient five minutes earlier, we could have saved their life”",
+   "authors": "Rakesh Chetla",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/ems-ai-main.jpg",
+    "alt": "Paramedics bringing a patient from an ambulance into a hospital emergency department, with AI links between call, ambulance and hospital"
+   },
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Imagine a person suddenly develops severe chest pain and collapses on a busy road. Someone calls for an ambulance. But several questions immediately arise: Where is the nearest available ambulance? Can the caller accurately describe the location? Which hospital can provide the required treatment? Will the hospital know the patient's condition before arrival?",
+      "These are not merely logistical questions. They represent some of the challenges that can determine how quickly a patient receives emergency care.",
+      "In India, emergency response can be affected by traffic congestion, long distances in rural areas, uneven ambulance availability and difficulty locating patients. Delays may also occur when families do not recognise warning signs, first aid is unavailable, communication between ambulance teams and hospitals is inadequate, or the receiving hospital is not prepared. An ambulance reaching the patient is only one part of the emergency response. What happens before, during and after that journey matters equally.",
+      "This is where Artificial Intelligence (AI) could make a difference. Rather than viewing AI as a replacement for doctors or emergency professionals, it should be considered a decision-support tool that can help connect different stages of emergency care.",
+      "A proposed five-stage approach could help transform the emergency response chain:",
+      "**1. Recognise:** AI-assisted emergency call systems could help trained call handlers organise callers' descriptions and identify possible warning signs, such as sudden unconsciousness or difficulty breathing. This may support better prioritisation of emergencies.",
+      "**2. Respond:** Intelligent dispatch systems could analyse ambulance locations, traffic conditions, road networks and service demand to help dispatchers identify an appropriate available ambulance and route.",
+      "**3. Monitor:** Ambulance monitors already measure parameters such as heart rate, blood pressure, oxygen saturation and ECG. In the future, validated AI tools could analyse changing patterns and alert emergency personnel when a patient's condition may be deteriorating.",
+      "**4. Alert:** Secure sharing of selected patient information could allow receiving hospitals to know about an incoming emergency before the ambulance arrives, helping them prepare the required staff and equipment.",
+      "**5. Connect:** Telemedicine could connect ambulance personnel in remote areas with emergency clinicians. In selected settings, drones may eventually support the delivery of essential medical supplies, subject to safety and regulatory requirements.",
+      "These possibilities must be viewed realistically. GPS tracking and digital patient monitoring are already available in some emergency systems, but AI-assisted call assessment, predictive deterioration alerts and fully integrated ambulance-to-hospital coordination are still developing applications. They require proper testing in real-world Indian settings.",
+      "There are also important challenges. Incomplete data, language differences, unreliable internet connectivity and algorithmic bias could affect the accuracy of AI systems. Patient privacy, cybersecurity, staff training and human supervision must remain priorities. An incorrect AI recommendation in an emergency can have serious consequences.",
+      "India does not need technology for its own sake. It needs a reliable, connected emergency healthcare network linking the public, emergency call centres, ambulances and hospitals. Engineers, healthcare professionals, researchers and policymakers must work together to build it.",
+      "AI cannot guarantee that every life will be saved or eliminate every delay. However, when responsibly designed and implemented, it may help emergency teams recognise danger earlier, coordinate more effectively and begin appropriate care sooner.",
+      "The goal is not simply a faster ambulance. It is a smarter chain of emergency care, where every minute and every decision count."
+     ]
+    }
+   ],
+   "figures": null,
+   "end": []
+  },
+  {
+   "id": "project-myb2afq8",
    "pages": "free",
    "sample": false,
    "department": "",
    "title": "Innovation — Inaugural Issue, January 2027",
-   "subtitle": "",
+   "subtitle": "Dr. RVR NRI Institute of Technology (Deemed to be University)",
    "authors": "Dr. M.S. Reddy",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
@@ -1336,13 +1375,13 @@
   }
  },
  "aboutPage": {
-  "kicker": "",
-  "title": "",
+  "kicker": "About the magazine",
+  "title": "INNOVATIONS",
   "motto": "Inspiring young minds to turn ideas into impact, on our campus and around the world.",
   "sections": [],
   "note": {
-   "title": "Disclaimer",
-   "text": "The ideas and articles in this magazine are contributed by students and faculty members to encourage learning and discussion, and some build on earlier published work and existing ideas."
+   "title": "About the content",
+   "text": "The ideas and articles in this magazine are contributed by students and faculty members to encourage learning and discussion, and some build on earlier published work and existing ideas. Each contributor is responsible for the originality and accuracy of their content and for acknowledging sources. Views expressed are the contributors' own and not necessarily those of the Institute or the editorial board. Publication in INNOVATIONS does not claim or grant copyright, patent or other intellectual-property rights over the ideas presented."
   },
   "hero": "images/about-field-visit-main.jpg",
   "ringText": "Ideas that inspire  •  Innovations that transform",
@@ -1355,6 +1394,8 @@
    "images/about-g2.jpg",
    "images/about-g3.jpg",
    "images/about-g7.jpg"
-  ]
- }
+  ],
+  "hide": true
+ },
+ "insideCoverBlank": true
 }
