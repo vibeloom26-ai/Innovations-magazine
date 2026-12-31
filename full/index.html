@@ -354,13 +354,13 @@ html.editing .spread .pubband span:empty{display:block;min-height:13px;border-bo
 .mast aside .grp:nth-of-type(6),.mast aside .grp:nth-of-type(7){margin-top:0}
 .mast aside .grp p{line-height:1.52}
 .mast .pubband .grp.wide .nms{row-gap:4px}
-.pg.project>h2,.pg.project h2{font-size:23px!important;font-weight:700!important}
+.pg.project>h2,.pg.project h2{font-size:22px!important;font-weight:700!important}
 .mast .pubband{grid-template-columns:minmax(0,1fr) min-content max-content!important;column-gap:34px}
 .mast .pubband .f b{white-space:nowrap}
 .mast .pubband .f span{overflow-wrap:normal;word-break:normal;hyphens:none}
 .mast .pubband .f:last-child span{white-space:nowrap}
 .pg.project .dep{display:none}
-.pg.project header h2{margin-top:18px!important}
+.pg.project header h2{margin-top:4px!important}
 .mast .pubband .grp.wide .nms{grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-content:stretch;column-gap:16px}
 .mast .pubband .grp.wide .nms p{white-space:normal!important;min-width:0!important;overflow-wrap:anywhere;font-size:11.5px}
 html:not(.editing) .mast .pubband .grp.wide .nms p:empty{display:none}
@@ -391,7 +391,7 @@ html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 .about-pg:has(.gallery.one){justify-content:flex-start}
 .about-pg .gallery.one~.gcap{margin-top:18px!important}
 .about-pg:has(.gallery.one) .pnote{margin-top:auto!important}
-.mast .mfill>p{font-size:13.8px!important;line-height:1.42!important;margin-bottom:5px!important}
+.mast .mfill>p{font-size:11.7px!important;line-height:1.72!important;margin-bottom:9px!important}
 .mast aside .grp p{line-height:1.38!important;font-size:11px!important}
 .mast aside .grp h4{font-size:11.5px!important;margin-bottom:1px!important}
 .mast aside .grp small{font-size:10px!important}
@@ -408,6 +408,28 @@ html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 .essaypg h2{margin:0 0 14px!important;font-size:27px!important;line-height:1.15!important;padding-bottom:10px;border-bottom:2px solid #de6618}
 .essaypg .cols{column-count:2;column-gap:22px}
 .essaypg .cols p{font-size:13px;line-height:1.46;margin:0 0 8px;text-align:justify;hyphens:auto}
+.essaypg .eimg{column-span:all;break-inside:avoid;width:calc(100% - 6px);margin:6px auto 12px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 5px #de6618}
+.essaypg .eimg img{display:block;width:100%;height:118px;object-fit:cover;object-position:50% 40%}
+.essaypg:has(.eimg) .cols p{font-size:11.7px;line-height:1.4;margin-bottom:6px}
+.essaypg:has(.eimg) h2{font-size:24px!important;margin-bottom:10px!important}
+.numbered .toc h3,.toc-fill.numbered .toc h3{font-size:12px!important;font-weight:600!important;max-width:68%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.numbered .toc .no{font-size:15px!important}
+.numbered .toc strong,.toc-fill.numbered .toc strong{font-size:15px!important}
+.essaypg h2{white-space:nowrap!important;font-size:16.8px!important;font-weight:700!important;letter-spacing:-.2px;overflow:visible}
+.essaypg:has(.eimg) h2,.essaypg h2{font-size:16.8px!important}
+.mast .ptitle{color:#1a1a1a!important}
+.pg.project header .zoom.top{margin-top:12px!important}
+.pg.project header h2,.pg.project header .dek{text-wrap:wrap!important;max-width:none!important;padding-left:0!important;padding-right:0!important}
+.pg h1,.pg h2,.pg h3,.pg h4,.pg .dek,.pg .kicker{text-wrap:wrap!important}
+.pg.numbered.contents>h2{margin-bottom:16px!important}
+.pg.numbered.contents ol.toc{padding:0 12px!important;margin:0!important}
+.pg.numbered.contents ol.toc>li{border-top:1px solid var(--rule)}
+.pg.numbered.contents ol.toc>li:last-child{border-bottom:1px solid var(--rule)}
+.pg.numbered.contents ol.toc>li>a{padding-top:6.2px!important;padding-bottom:6.2px!important}
+.pg .toc h3{text-wrap:nowrap!important;white-space:nowrap!important}
+.essaypg h2,.essaypg:has(.eimg) h2{font-size:22px!important;font-weight:700!important;white-space:normal!important;text-wrap:wrap!important;letter-spacing:0!important;line-height:1.15!important}
+.mast .ptitle{font-size:22px!important;font-weight:700!important}
+.pg.contents>h2{font-size:22px!important;font-weight:700!important;line-height:1.15!important}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
 <nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
@@ -416,7 +438,7 @@ html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-31j"></script>
+<script src="render.js?v=2026-12-31n"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
