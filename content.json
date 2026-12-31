@@ -143,7 +143,8 @@
      "Dr. K. Prasad Rao",
      "Dr. P. Rajendra Kumar",
      "Dr. B. Venu Gopal",
-     "Dr. Ch. Hema Siva Sree"
+     "Dr. Ch. Hema Siva Sree",
+     "Mr. K. Nagendra"
     ]
    },
    {
@@ -194,15 +195,12 @@
      "paragraphs": []
     },
     {
-     "heading": "From Soil Microbes to Smart Machines",
-     "paragraphs": [
-      "From the First Green Revolution to the Second Green Revolution and Viksit Bharat @2047"
-     ]
+     "heading": "",
+     "paragraphs": []
     },
     {
-     "heading": "Prof. M. S. Reddy",
+     "heading": "",
      "paragraphs": [
-      "Professor, Department of Entomology and Plant Pathology, Auburn University, USA Founder & Chairman, Asian PGPR Society for Sustainable Agriculture",
       "Innovation begins with curiosity, grows through imagination and earns its true value when it improves human lives. Born into a farming family in rural Andhra Pradesh, my journey from an Indian village to agricultural research and entrepreneurship in the United States has taught me that extraordinary ideas often emerge from ordinary beginnings. Talent exists everywhere; young minds need opportunity, mentorship, freedom to experiment and the courage to dream beyond boundaries.",
       "Agriculture is the mother of all professions. Nutritious food nourishes our bodies, supports brain development and learning, and sustains lifelong health. Every breakthrough in engineering, medicine, computing or space science ultimately depends on a well-nourished society. Agricultural innovation, therefore, deserves a central place in our vision of human progress."
      ]
@@ -354,7 +352,7 @@
     "src": "images/burner-tilt-figure-1.png",
     "alt": "Furnace cross-sections showing the fireball position with burners tilted down, level and up",
     "caption": "Figure 1. Burner tilt moves the fireball (schematic, not to scale).",
-    "size": 98
+    "size": 100
    },
    "sections": [
     {
@@ -1399,5 +1397,15 @@
  },
  "insideCoverBlank": false,
  "blankBeforeContents": true,
- "guidelinesPage": true
+ "guidelinesPage": false,
+ "essay": {
+  "kicker": "Feature",
+  "title": "Inspiring Young Minds to Turn Their Ideas into Impact",
+  "paragraphs": [
+   "Innovation begins with curiosity, imagination and the courage to explore new possibilities. Inspiring young minds to transform their ideas into meaningful impact is essential for building a creative, confident and future-ready generation. Educational campuses play a significant role in nurturing innovation by providing an environment where children can learn, experiment, collaborate and bring their ideas to life.",
+   "Innovation among young children can be encouraged through various engaging approaches, such as science exhibitions, robotics workshops, hands-on experiments, innovation challenges, storytelling, creative competitions and project-based learning. These activities help children move beyond traditional classroom learning and develop critical thinking, problem-solving, teamwork and scientific curiosity. Encouraging children to ask questions, explore different solutions and learn from failures can help them develop an innovative mindset from an early age.",
+   "Real-life scientific achievements and exciting events, such as a rocket launch, can create a powerful impact on young minds. Witnessing a rocket launch introduces children to the wonders of science, technology, engineering and mathematics (STEM). It inspires them to understand how rockets work, how satellites are placed into orbit, and how space exploration contributes to society. Such experiences can spark dreams of becoming scientists, engineers, astronauts and innovators. India's remarkable achievements in space exploration, particularly through ISRO, can motivate children to believe that even the biggest dreams can become reality through dedication, knowledge and teamwork.",
+   "Campuses can further strengthen this inspiration by organising model rocket demonstrations, space-themed activities, interactive sessions with scientists, innovation clubs and practical learning experiences. Ultimately, inspiring young minds is not just about teaching children to dream; it is about empowering them to turn those dreams into reality. By combining curiosity, creativity, technology and experiential learning, we can nurture young innovators who will create solutions, contribute to society and shape a better future."
+  ]
+ }
 }
