@@ -14,7 +14,8 @@
    "titleAlign": "center",
    "imageAlign": "center",
    "textSize": 12
-  }
+  },
+  "insideBack": "images/inside-back-cover-2027.jpg"
  },
  "leaders": [
   {
@@ -199,11 +200,12 @@
      "paragraphs": []
     },
     {
-     "heading": "",
+     "heading": "From a Village Farm to the World",
      "paragraphs": [
       "Innovation begins with curiosity, grows through imagination and earns its true value when it improves human lives. Born into a farming family in rural Andhra Pradesh, my journey from an Indian village to agricultural research and entrepreneurship in the United States has taught me that extraordinary ideas often emerge from ordinary beginnings. Talent exists everywhere; young minds need opportunity, mentorship, freedom to experiment and the courage to dream beyond boundaries.",
       "Agriculture is the mother of all professions. Nutritious food nourishes our bodies, supports brain development and learning, and sustains lifelong health. Every breakthrough in engineering, medicine, computing or space science ultimately depends on a well-nourished society. Agricultural innovation, therefore, deserves a central place in our vision of human progress."
-     ]
+     ],
+     "kind": "article"
     },
     {
      "heading": "From the First to the Second Green Revolution",
@@ -1150,7 +1152,7 @@
      "label": "Imagination",
      "src": "images/health-guard-idea.png",
      "alt": "Health Guard: the idea",
-     "size": 95
+     "size": 85
     },
     "flow": {
      "label": "",
@@ -1317,7 +1319,7 @@
   }
  ],
  "submit": {
-  "title": "Share your scientific journey",
+  "title": "Share your Scientific Journey",
   "intro": "Finished or half finished, if you learned something from it, we want to print it.",
   "items": [
    [
@@ -1421,5 +1423,6 @@
   "image": "images/defence-science-conclave-2026.jpg"
  },
  "mastFirst": true,
- "leadersAfterContents": true
+ "leadersAfterContents": true,
+ "guidelinesOwnPage": true
 }
