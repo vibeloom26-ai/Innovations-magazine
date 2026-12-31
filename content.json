@@ -161,77 +161,91 @@
  },
  "projects": [
   {
-   "id": "project-my1drlcz",
-   "pages": 4,
+   "id": "project-myb2afq8",
+   "pages": "free",
    "sample": false,
-   "department": "Agriculture and digital platforms",
-   "title": "Agricultural Resource Management System Using Hybrid Recommendation, Geospatial Analysis and Multi-Criteria Optimization Algorithms",
-   "subtitle": "Connecting Idle Farmland with Aspiring Cultivator",
-   "authors": "Manaswini Yasam",
+   "department": "",
+   "title": "Innovation — Inaugural Issue, January 2027",
+   "subtitle": "Dr. RVR NRI Institute of Technology (Deemed to be University)",
+   "authors": "Dr. M.S. Reddy",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
    "image": {
-    "src": "images/agrilease-image-4.jpg",
-    "alt": "AgriLease main picture"
+    "src": "images/ms-reddy-main.jpg",
+    "alt": "Innovation — Inaugural Issue, January 2027 main picture"
    },
    "sections": [
     {
-     "heading": "Outline of the Innovation",
+     "heading": "",
+     "paragraphs": []
+    },
+    {
+     "heading": "From Soil Microbes to Smart Machines",
      "paragraphs": [
-      "India has a large amount of farmable land that is not growing crops, while many people who wish to farm have no land of their own. Land owners and cultivators often fail to find each other because lease information is scattered and trust is difficult to build. Beginners also lack simple farming guidance and easy access to inputs such as seeds, fertilizers and tools. AgriLease is a proposed early-stage digital platform that addresses these problems through three connected services. The first is land leasing, where owners list their land, an administrator checks the submitted details, and cultivators search, apply and track their requests. A lease becomes active only after the owner approves the request and the payment succeeds. The second is Learn Farming, which explains the cultivation of eight crops in simple steps. The third is a farm items marketplace, where users can order seeds, fertilizers, tools and irrigation equipment. The application is planned in English and Telugu, with role-based dashboards and securely hashed passwords. It does not verify legal ownership, so parties must still sign a proper lease agreement. The platform aims to improve land use, create rural livelihood opportunities and make farming knowledge accessible. Its actual benefits will be measured through a pilot in selected farming communities before any wider expansion."
+      "From the First Green Revolution to the Second Green Revolution and Viksit Bharat @2047"
      ]
     },
     {
-     "heading": "Introduction",
+     "heading": "Prof. M. S. Reddy",
      "paragraphs": [
-      "Agriculture supports a large part of India’s population, yet much farmable land remains unused. According to the provisional Land Use Statistics 2023-24, fallow land forms about 8.5 per cent and culturable waste land about 3.8 per cent of India’s land. Together they amount to about 12.3 per cent, or nearly 3.77 crore hectares. Not all of this land can be leased, since some is deliberately resting and some may have legal or practical limits. Still, it shows a clear opportunity.",
-      "Consider a land owner who works in a city and cannot farm two acres in his village. Nearby, an experienced or eager cultivator may be looking for land. The two may never meet, because information about available land moves only within small circles. Owners struggle to find dependable tenants, while cultivators struggle to find land, guidance and farm supplies.",
-      "AgriLease is proposed as a single mobile-friendly solution to this problem. A user selects English or Telugu, registers as a land owner or cultivator, and receives a dashboard suited to that role. An owner submits the survey number, area, location, soil, water, electricity, road access, lease amount, duration and photographs. After the administrator checks the listing, cultivators can view it and apply for a lease. The owner then approves or rejects the request, and payment completes an approved lease.",
-      "The platform goes beyond leasing. A beginner can learn how to prepare land, sow, manage water, care for crops, identify pests and diseases, and harvest. A marketplace named Farm Mart lets users search for items, add them to a cart, pay and track orders. Only approved sellers can list products, and stock is checked before every order. Together, these services form one connected journey: find land, learn what to grow and obtain what is needed."
+      "Professor, Department of Entomology and Plant Pathology, Auburn University, USA Founder & Chairman, Asian PGPR Society for Sustainable Agriculture",
+      "Innovation begins with curiosity, grows through imagination and earns its true value when it improves human lives. Born into a farming family in rural Andhra Pradesh, my journey from an Indian village to agricultural research and entrepreneurship in the United States has taught me that extraordinary ideas often emerge from ordinary beginnings. Talent exists everywhere; young minds need opportunity, mentorship, freedom to experiment and the courage to dream beyond boundaries.",
+      "Agriculture is the mother of all professions. Nutritious food nourishes our bodies, supports brain development and learning, and sustains lifelong health. Every breakthrough in engineering, medicine, computing or space science ultimately depends on a well-nourished society. Agricultural innovation, therefore, deserves a central place in our vision of human progress."
      ]
     },
     {
-     "heading": "Conceptual Model",
+     "heading": "From the First to the Second Green Revolution",
      "paragraphs": [
-      "The system follows a role-based workflow connecting owners, cultivators, sellers and an administrator. Each user is authenticated and shown only the functions permitted for that role. A submitted land record remains hidden until the administrator has checked it. When a cultivator applies, the request is stored as Pending. A rejection ends the request, whereas approval opens the payment stage, and only a successful payment changes the lease to Active. A failed payment leaves the lease unstarted. The learning module retrieves stage-wise guidance for the selected crop, explaining what to do, when, how and one useful tip. Advice on pesticides, fertilizers or exact quantities is shown only after expert checking. The marketplace module checks stock before accepting an order, updates stock after a successful one and records its status."
-     ]
+      "Beginning in the 1960s, India’s First Green Revolution transformed food production through improved crop varieties, irrigation, fertilizers, crop protection and scientific management. It strengthened national food security and demonstrated what science, supportive policies and our hardworking Annadatas can achieve together.",
+      "Today, the challenge is broader: producing nutritious food while restoring soil health, conserving water and biodiversity, adapting to climate variability and securing dignified livelihoods for farming families. The Second Green Revolution must build upon those achievements by integrating scientifically validated natural and organic farming practices, biological agricultural inputs (BioAg inputs or BioSolutions), improved and climate-resilient crops, balanced nutrient and integrated pest management, and precision technologies. Biofertilizers, biostimulants and biopesticides can complement conventional inputs and, where evidence supports their use, reduce dependence on synthetic chemicals. The transition must be inclusive, economically viable and environmentally responsible."
+     ],
+     "kind": "article"
     },
     {
-     "heading": "Experimental Validation",
+     "heading": "Where soil microbes meet smart machines",
      "paragraphs": [
-      "AgriLease is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which an owner can list land, a cultivator can find it, apply and follow the request, and an approved and paid request appears as an active lease. A beginner should receive clear crop guidance, and a buyer should be able to order items and track delivery status. Validation will check that rejected requests and failed payments never activate a lease, that unapproved land stays hidden and that stock updates correctly. A pilot will then measure usage, completed leases, user satisfaction and practical difficulties. AgriSkillMart is at an early design stage, so no field results or user data are available yet, and none are claimed. Validation will begin with a prototype tested by a small group of skilled persons, farmers and customers in selected villages. We will measure search time, listing approval time, order completion rate and user feedback on language and ease of use. Payments will be tested in Razorpay test mode only. Any benefit will be reported only after real pilot evidence is collected."
-     ]
+      "Beneath every crop lies a living laboratory. Plant growth-promoting rhizobacteria (PGPR) are beneficial bacteria associated with plant roots. Depending on the strain and conditions, they can improve nutrient availability, help suppress certain pathogens and support tolerance to drought or salinity. Some strains fix nitrogen or make bound phosphorus more accessible. Their effectiveness varies with crops, soils, climate, formulation and management, making careful field validation essential.",
+      "AI-generated conceptual illustration: Prof. M. S. Reddy as a farmer-professor mentoring young researchers in smart agriculture.",
+      "Combining microbial biotechnology with artificial intelligence, robotics, drones, biosensors, renewable energy and precision agriculture creates exciting opportunities. Imagine low-cost soil sensors with local-language recommendations, AI-assisted crop disease diagnosis, solar-powered weeding robots, precision delivery of biological inputs or shelf-stable microbial formulations.",
+      "Students across engineering, computer science, biotechnology, pharmacy, agriculture and management can collaborate to develop these solutions. Follow a simple pathway: Problem to Prototype to Proof to Product. Begin with a genuine farmer challenge, design an affordable prototype, conduct independent, replicated field trials, and demonstrate safety, reliability and measurable economic benefit. Biology and technology should complement each other; neither is a substitute for agronomic knowledge or listening to farmers."
+     ],
+     "kind": "article"
     },
     {
-     "heading": "Technology Model",
+     "heading": "Our Asian PGPR journey",
      "paragraphs": [
-      "The application uses a three-layer design. The frontend provides screens, forms, buttons and English and Telugu text. The backend handles registration, login, permissions, data checks and the lease and order rules. A PostgreSQL database stores users, lands, images, lease requests, leases, crop guides, crop records, products, orders, payments, notifications and language preferences. Security measures include password hashing, role-based access, input validation and proper record keeping. Artificial intelligence is not used at present; crop suggestions based on it are only a future idea."
-     ]
+      "Through the Asian PGPR Society for Sustainable Agriculture, we connect scientists, farmers, entrepreneurs, policymakers and students. Our 9th International Conference in Goa (23–25 October 2026), themed “BioAg Inputs (BioSolutions) for the Second Green Revolution,” emphasized translating discoveries into safe, affordable, field-validated solutions. The journey continues at our planned 11th India Chapter National Conference in Amravati, Maharashtra (23–25 September 2027), on “The Second Green Revolution for Viksit Bharat @2047.”"
+     ],
+     "kind": "article"
     },
     {
-     "heading": "Economic and Social Impact",
+     "heading": "NRI University: A global innovation hub",
      "paragraphs": [
-      "Agriculture and allied activities contribute about 15 per cent of India’s GDP, and for agriculture it is 13 per cent. About 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. AgriLease can help bring idle land into use, give owners possible lease income and give landless cultivators a chance to farm. Local sellers, workers and service providers may gain more business, and better land use can support food production. As an illustration, using just 1 per cent of the 3.77 crore hectares would mean about 3.8 lakh hectares under use. Socially, the platform can encourage digital adoption, spread farming knowledge in a familiar language and strengthen rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence. It can create seasonal and long-term work opportunities in rural areas. Small farmers may gain better access to land and essential inputs. Transparent listings can help owners and cultivators make informed decisions. Local suppliers may benefit from increased demand for farming products. Over time, wider adoption can support stronger and more connected rural communities."
-     ]
+      "I envision Dr. RVR NRI Institute of Technology becoming a role-model campus for the world, advancing the founders’ vision through excellence in science, engineering, technology, health, agriculture and entrepreneurship. Cross-disciplinary laboratories, demonstration farms, start-up incubators, international partnerships and industry mentorship can help cultivate world-class researchers, educators, innovators and ethical leaders. Encourage students to learn across disciplines, learn from failed experiments and build partnerships beyond national borders. Let graduates aspire not merely to find jobs, but to create opportunities and solutions that improve lives around the world."
+     ],
+     "kind": "article"
+    },
+    {
+     "heading": "Young leaders for Viksit Bharat @2047",
+     "paragraphs": [
+      "As India approaches the centenary of independence, a developed, self-reliant and environmentally responsible nation will require healthy citizens, prosperous farmers, vibrant rural economies and equitable access to innovation. Today’s students are not merely beneficiaries of this transformation; they are its architects. I congratulate the founders, leadership, faculty, students and editorial team on launching INNOVATION. May this magazine unite scientific excellence with compassion and inspire young minds to lead the world.",
+      "Dream beyond boundaries. Think differently. Experiment fearlessly. Innovate responsibly. Let your knowledge serve humanity.",
+      "Healthy Soil · Healthy Plants · Healthy Farmers · Healthy Food · Healthy Planet"
+     ],
+     "kind": "article"
     }
    ],
    "figures": {
     "heading": "From Imagination to Implementation",
     "idea": null,
     "flow": {
-     "label": "Implementation",
-     "src": "images/agrilease-workflow-2.jpg",
-     "alt": "AgriLease: how it works",
-     "size": 100
+     "label": "",
+     "src": "images/ms-reddy-flow.jpg",
+     "alt": "Innovation — Inaugural Issue, January 2027 block diagram"
     },
     "caption": ""
    },
-   "end": [
-    [
-     "Contact",
-     "manaswiniyasam617@gmail.com"
-    ]
-   ]
+   "end": []
   },
   {
    "id": "project-my41mtlt",
@@ -314,6 +328,79 @@
     [
      "Email",
      "ksmadhavan403@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "project-my1drlcz",
+   "pages": 4,
+   "sample": false,
+   "department": "Agriculture and digital platforms",
+   "title": "Agricultural Resource Management System Using Hybrid Recommendation, Geospatial Analysis and Multi-Criteria Optimization Algorithms",
+   "subtitle": "Connecting Idle Farmland with Aspiring Cultivator",
+   "authors": "Manaswini Yasam",
+   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
+   "contentsLine": "",
+   "image": {
+    "src": "images/agrilease-image-4.jpg",
+    "alt": "AgriLease main picture"
+   },
+   "sections": [
+    {
+     "heading": "Outline of the Innovation",
+     "paragraphs": [
+      "India has a large amount of farmable land that is not growing crops, while many people who wish to farm have no land of their own. Land owners and cultivators often fail to find each other because lease information is scattered and trust is difficult to build. Beginners also lack simple farming guidance and easy access to inputs such as seeds, fertilizers and tools. AgriLease is a proposed early-stage digital platform that addresses these problems through three connected services. The first is land leasing, where owners list their land, an administrator checks the submitted details, and cultivators search, apply and track their requests. A lease becomes active only after the owner approves the request and the payment succeeds. The second is Learn Farming, which explains the cultivation of eight crops in simple steps. The third is a farm items marketplace, where users can order seeds, fertilizers, tools and irrigation equipment. The application is planned in English and Telugu, with role-based dashboards and securely hashed passwords. It does not verify legal ownership, so parties must still sign a proper lease agreement. The platform aims to improve land use, create rural livelihood opportunities and make farming knowledge accessible. Its actual benefits will be measured through a pilot in selected farming communities before any wider expansion."
+     ]
+    },
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Agriculture supports a large part of India’s population, yet much farmable land remains unused. According to the provisional Land Use Statistics 2023-24, fallow land forms about 8.5 per cent and culturable waste land about 3.8 per cent of India’s land. Together they amount to about 12.3 per cent, or nearly 3.77 crore hectares. Not all of this land can be leased, since some is deliberately resting and some may have legal or practical limits. Still, it shows a clear opportunity.",
+      "Consider a land owner who works in a city and cannot farm two acres in his village. Nearby, an experienced or eager cultivator may be looking for land. The two may never meet, because information about available land moves only within small circles. Owners struggle to find dependable tenants, while cultivators struggle to find land, guidance and farm supplies.",
+      "AgriLease is proposed as a single mobile-friendly solution to this problem. A user selects English or Telugu, registers as a land owner or cultivator, and receives a dashboard suited to that role. An owner submits the survey number, area, location, soil, water, electricity, road access, lease amount, duration and photographs. After the administrator checks the listing, cultivators can view it and apply for a lease. The owner then approves or rejects the request, and payment completes an approved lease.",
+      "The platform goes beyond leasing. A beginner can learn how to prepare land, sow, manage water, care for crops, identify pests and diseases, and harvest. A marketplace named Farm Mart lets users search for items, add them to a cart, pay and track orders. Only approved sellers can list products, and stock is checked before every order. Together, these services form one connected journey: find land, learn what to grow and obtain what is needed."
+     ]
+    },
+    {
+     "heading": "Conceptual Model",
+     "paragraphs": [
+      "The system follows a role-based workflow connecting owners, cultivators, sellers and an administrator. Each user is authenticated and shown only the functions permitted for that role. A submitted land record remains hidden until the administrator has checked it. When a cultivator applies, the request is stored as Pending. A rejection ends the request, whereas approval opens the payment stage, and only a successful payment changes the lease to Active. A failed payment leaves the lease unstarted. The learning module retrieves stage-wise guidance for the selected crop, explaining what to do, when, how and one useful tip. Advice on pesticides, fertilizers or exact quantities is shown only after expert checking. The marketplace module checks stock before accepting an order, updates stock after a successful one and records its status."
+     ]
+    },
+    {
+     "heading": "Experimental Validation",
+     "paragraphs": [
+      "AgriLease is at an early stage, so no field results or user data are available yet. The expected output is a bilingual application in which an owner can list land, a cultivator can find it, apply and follow the request, and an approved and paid request appears as an active lease. A beginner should receive clear crop guidance, and a buyer should be able to order items and track delivery status. Validation will check that rejected requests and failed payments never activate a lease, that unapproved land stays hidden and that stock updates correctly. A pilot will then measure usage, completed leases, user satisfaction and practical difficulties. AgriSkillMart is at an early design stage, so no field results or user data are available yet, and none are claimed. Validation will begin with a prototype tested by a small group of skilled persons, farmers and customers in selected villages. We will measure search time, listing approval time, order completion rate and user feedback on language and ease of use. Payments will be tested in Razorpay test mode only. Any benefit will be reported only after real pilot evidence is collected."
+     ]
+    },
+    {
+     "heading": "Technology Model",
+     "paragraphs": [
+      "The application uses a three-layer design. The frontend provides screens, forms, buttons and English and Telugu text. The backend handles registration, login, permissions, data checks and the lease and order rules. A PostgreSQL database stores users, lands, images, lease requests, leases, crop guides, crop records, products, orders, payments, notifications and language preferences. Security measures include password hashing, role-based access, input validation and proper record keeping. Artificial intelligence is not used at present; crop suggestions based on it are only a future idea."
+     ]
+    },
+    {
+     "heading": "Economic and Social Impact",
+     "paragraphs": [
+      "Agriculture and allied activities contribute about 15 per cent of India’s GDP, and for agriculture it is 13 per cent. About 43 to 46 per cent of workers depend on the sector, so improvements in farming can affect many lives. AgriLease can help bring idle land into use, give owners possible lease income and give landless cultivators a chance to farm. Local sellers, workers and service providers may gain more business, and better land use can support food production. As an illustration, using just 1 per cent of the 3.77 crore hectares would mean about 3.8 lakh hectares under use. Socially, the platform can encourage digital adoption, spread farming knowledge in a familiar language and strengthen rural communities. These are expected benefits rather than guarantees, and no rupee value is claimed until the pilot produces real evidence. It can create seasonal and long-term work opportunities in rural areas. Small farmers may gain better access to land and essential inputs. Transparent listings can help owners and cultivators make informed decisions. Local suppliers may benefit from increased demand for farming products. Over time, wider adoption can support stronger and more connected rural communities."
+     ]
+    }
+   ],
+   "figures": {
+    "heading": "From Imagination to Implementation",
+    "idea": null,
+    "flow": {
+     "label": "Implementation",
+     "src": "images/agrilease-workflow-2.jpg",
+     "alt": "AgriLease: how it works",
+     "size": 100
+    },
+    "caption": ""
+   },
+   "end": [
+    [
+     "Contact",
+     "manaswiniyasam617@gmail.com"
     ]
    ]
   },
@@ -1200,132 +1287,6 @@
      "Shaikkareemunnisha22@gmail.com"
     ]
    ]
-  },
-  {
-   "id": "ai-emergency-medical-services",
-   "pages": 2,
-   "sample": false,
-   "department": "Healthcare and artificial intelligence",
-   "title": "How AI Can Transform Emergency Healthcare in India",
-   "subtitle": "A future without “If only you had brought the patient five minutes earlier, we could have saved their life”",
-   "authors": "Rakesh Chetla",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/ems-ai-main.jpg",
-    "alt": "Paramedics bringing a patient from an ambulance into a hospital emergency department, with AI links between call, ambulance and hospital"
-   },
-   "sections": [
-    {
-     "heading": "",
-     "paragraphs": [
-      "Imagine a person suddenly develops severe chest pain and collapses on a busy road. Someone calls for an ambulance. But several questions immediately arise: Where is the nearest available ambulance? Can the caller accurately describe the location? Which hospital can provide the required treatment? Will the hospital know the patient's condition before arrival?",
-      "These are not merely logistical questions. They represent some of the challenges that can determine how quickly a patient receives emergency care.",
-      "In India, emergency response can be affected by traffic congestion, long distances in rural areas, uneven ambulance availability and difficulty locating patients. Delays may also occur when families do not recognise warning signs, first aid is unavailable, communication between ambulance teams and hospitals is inadequate, or the receiving hospital is not prepared. An ambulance reaching the patient is only one part of the emergency response. What happens before, during and after that journey matters equally.",
-      "This is where Artificial Intelligence (AI) could make a difference. Rather than viewing AI as a replacement for doctors or emergency professionals, it should be considered a decision-support tool that can help connect different stages of emergency care.",
-      "A proposed five-stage approach could help transform the emergency response chain:",
-      "**1. Recognise:** AI-assisted emergency call systems could help trained call handlers organise callers' descriptions and identify possible warning signs, such as sudden unconsciousness or difficulty breathing. This may support better prioritisation of emergencies.",
-      "**2. Respond:** Intelligent dispatch systems could analyse ambulance locations, traffic conditions, road networks and service demand to help dispatchers identify an appropriate available ambulance and route.",
-      "**3. Monitor:** Ambulance monitors already measure parameters such as heart rate, blood pressure, oxygen saturation and ECG. In the future, validated AI tools could analyse changing patterns and alert emergency personnel when a patient's condition may be deteriorating.",
-      "**4. Alert:** Secure sharing of selected patient information could allow receiving hospitals to know about an incoming emergency before the ambulance arrives, helping them prepare the required staff and equipment.",
-      "**5. Connect:** Telemedicine could connect ambulance personnel in remote areas with emergency clinicians. In selected settings, drones may eventually support the delivery of essential medical supplies, subject to safety and regulatory requirements.",
-      "These possibilities must be viewed realistically. GPS tracking and digital patient monitoring are already available in some emergency systems, but AI-assisted call assessment, predictive deterioration alerts and fully integrated ambulance-to-hospital coordination are still developing applications. They require proper testing in real-world Indian settings.",
-      "There are also important challenges. Incomplete data, language differences, unreliable internet connectivity and algorithmic bias could affect the accuracy of AI systems. Patient privacy, cybersecurity, staff training and human supervision must remain priorities. An incorrect AI recommendation in an emergency can have serious consequences.",
-      "India does not need technology for its own sake. It needs a reliable, connected emergency healthcare network linking the public, emergency call centres, ambulances and hospitals. Engineers, healthcare professionals, researchers and policymakers must work together to build it.",
-      "AI cannot guarantee that every life will be saved or eliminate every delay. However, when responsibly designed and implemented, it may help emergency teams recognise danger earlier, coordinate more effectively and begin appropriate care sooner.",
-      "The goal is not simply a faster ambulance. It is a smarter chain of emergency care, where every minute and every decision count."
-     ]
-    }
-   ],
-   "figures": null,
-   "end": []
-  },
-  {
-   "id": "project-myb2afq8",
-   "pages": "free",
-   "sample": false,
-   "department": "",
-   "title": "Innovation — Inaugural Issue, January 2027",
-   "subtitle": "Dr. RVR NRI Institute of Technology (Deemed to be University)",
-   "authors": "Dr. M.S. Reddy",
-   "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
-   "contentsLine": "",
-   "image": {
-    "src": "images/ms-reddy-main.jpg",
-    "alt": "Innovation — Inaugural Issue, January 2027 main picture"
-   },
-   "sections": [
-    {
-     "heading": "",
-     "paragraphs": []
-    },
-    {
-     "heading": "From Soil Microbes to Smart Machines",
-     "paragraphs": [
-      "From the First Green Revolution to the Second Green Revolution and Viksit Bharat @2047"
-     ]
-    },
-    {
-     "heading": "Prof. M. S. Reddy",
-     "paragraphs": [
-      "Professor, Department of Entomology and Plant Pathology, Auburn University, USA Founder & Chairman, Asian PGPR Society for Sustainable Agriculture",
-      "Innovation begins with curiosity, grows through imagination and earns its true value when it improves human lives. Born into a farming family in rural Andhra Pradesh, my journey from an Indian village to agricultural research and entrepreneurship in the United States has taught me that extraordinary ideas often emerge from ordinary beginnings. Talent exists everywhere; young minds need opportunity, mentorship, freedom to experiment and the courage to dream beyond boundaries.",
-      "Agriculture is the mother of all professions. Nutritious food nourishes our bodies, supports brain development and learning, and sustains lifelong health. Every breakthrough in engineering, medicine, computing or space science ultimately depends on a well-nourished society. Agricultural innovation, therefore, deserves a central place in our vision of human progress."
-     ]
-    },
-    {
-     "heading": "From the First to the Second Green Revolution",
-     "paragraphs": [
-      "Beginning in the 1960s, India’s First Green Revolution transformed food production through improved crop varieties, irrigation, fertilizers, crop protection and scientific management. It strengthened national food security and demonstrated what science, supportive policies and our hardworking Annadatas can achieve together.",
-      "Today, the challenge is broader: producing nutritious food while restoring soil health, conserving water and biodiversity, adapting to climate variability and securing dignified livelihoods for farming families. The Second Green Revolution must build upon those achievements by integrating scientifically validated natural and organic farming practices, biological agricultural inputs (BioAg inputs or BioSolutions), improved and climate-resilient crops, balanced nutrient and integrated pest management, and precision technologies. Biofertilizers, biostimulants and biopesticides can complement conventional inputs and, where evidence supports their use, reduce dependence on synthetic chemicals. The transition must be inclusive, economically viable and environmentally responsible."
-     ],
-     "kind": "article"
-    },
-    {
-     "heading": "Where soil microbes meet smart machines",
-     "paragraphs": [
-      "Beneath every crop lies a living laboratory. Plant growth-promoting rhizobacteria (PGPR) are beneficial bacteria associated with plant roots. Depending on the strain and conditions, they can improve nutrient availability, help suppress certain pathogens and support tolerance to drought or salinity. Some strains fix nitrogen or make bound phosphorus more accessible. Their effectiveness varies with crops, soils, climate, formulation and management, making careful field validation essential.",
-      "AI-generated conceptual illustration: Prof. M. S. Reddy as a farmer-professor mentoring young researchers in smart agriculture.",
-      "Combining microbial biotechnology with artificial intelligence, robotics, drones, biosensors, renewable energy and precision agriculture creates exciting opportunities. Imagine low-cost soil sensors with local-language recommendations, AI-assisted crop disease diagnosis, solar-powered weeding robots, precision delivery of biological inputs or shelf-stable microbial formulations.",
-      "Students across engineering, computer science, biotechnology, pharmacy, agriculture and management can collaborate to develop these solutions. Follow a simple pathway: Problem to Prototype to Proof to Product. Begin with a genuine farmer challenge, design an affordable prototype, conduct independent, replicated field trials, and demonstrate safety, reliability and measurable economic benefit. Biology and technology should complement each other; neither is a substitute for agronomic knowledge or listening to farmers."
-     ],
-     "kind": "article"
-    },
-    {
-     "heading": "Our Asian PGPR journey",
-     "paragraphs": [
-      "Through the Asian PGPR Society for Sustainable Agriculture, we connect scientists, farmers, entrepreneurs, policymakers and students. Our 9th International Conference in Goa (23–25 October 2026), themed “BioAg Inputs (BioSolutions) for the Second Green Revolution,” emphasized translating discoveries into safe, affordable, field-validated solutions. The journey continues at our planned 11th India Chapter National Conference in Amravati, Maharashtra (23–25 September 2027), on “The Second Green Revolution for Viksit Bharat @2047.”"
-     ],
-     "kind": "article"
-    },
-    {
-     "heading": "NRI University: A global innovation hub",
-     "paragraphs": [
-      "I envision Dr. RVR NRI Institute of Technology becoming a role-model campus for the world, advancing the founders’ vision through excellence in science, engineering, technology, health, agriculture and entrepreneurship. Cross-disciplinary laboratories, demonstration farms, start-up incubators, international partnerships and industry mentorship can help cultivate world-class researchers, educators, innovators and ethical leaders. Encourage students to learn across disciplines, learn from failed experiments and build partnerships beyond national borders. Let graduates aspire not merely to find jobs, but to create opportunities and solutions that improve lives around the world."
-     ],
-     "kind": "article"
-    },
-    {
-     "heading": "Young leaders for Viksit Bharat @2047",
-     "paragraphs": [
-      "As India approaches the centenary of independence, a developed, self-reliant and environmentally responsible nation will require healthy citizens, prosperous farmers, vibrant rural economies and equitable access to innovation. Today’s students are not merely beneficiaries of this transformation; they are its architects. I congratulate the founders, leadership, faculty, students and editorial team on launching INNOVATION. May this magazine unite scientific excellence with compassion and inspire young minds to lead the world.",
-      "Dream beyond boundaries. Think differently. Experiment fearlessly. Innovate responsibly. Let your knowledge serve humanity.",
-      "Healthy Soil · Healthy Plants · Healthy Farmers · Healthy Food · Healthy Planet"
-     ],
-     "kind": "article"
-    }
-   ],
-   "figures": {
-    "heading": "From Imagination to Implementation",
-    "idea": null,
-    "flow": {
-     "label": "",
-     "src": "images/ms-reddy-flow.jpg",
-     "alt": "Innovation — Inaugural Issue, January 2027 block diagram"
-    },
-    "caption": ""
-   },
-   "end": []
   }
  ],
  "submit": {
