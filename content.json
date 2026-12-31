@@ -181,7 +181,7 @@
    "sample": false,
    "department": "",
    "title": "From Soil Microbes to Smart Machines",
-   "subtitle": "Dr. RVR NRI Institute of Technology (Deemed to be University)",
+   "subtitle": "",
    "authors": "Dr. M.S. Reddy",
    "affiliation": "Dr. RVR NRI Institute of Technology, Deemed to be University",
    "contentsLine": "",
@@ -253,7 +253,8 @@
     "flow": {
      "label": "",
      "src": "images/ms-reddy-flow.jpg",
-     "alt": "Innovation — Inaugural Issue, January 2027 block diagram"
+     "alt": "Innovation — Inaugural Issue, January 2027 block diagram",
+     "wide": true
     },
     "caption": ""
    },
@@ -1066,13 +1067,14 @@
     "idea": {
      "label": "Imagination",
      "src": "images/her-echo-idea.png",
-     "alt": "Her Echo: the idea"
+     "alt": "Her Echo: the idea",
+     "after": 2
     },
     "flow": {
      "label": "",
      "src": "images/her-echo-workflow.png",
      "alt": "Her Echo: how it works",
-     "size": 68
+     "after": 4
     },
     "caption": ""
    },
@@ -1081,7 +1083,10 @@
      "Contact",
      "p8.pradeepa@gmail.com"
     ]
-   ]
+   ],
+   "locked": {
+    "textSize": 14.5
+   }
   },
   {
    "id": "health-guard",
@@ -1140,7 +1145,8 @@
     "idea": {
      "label": "Imagination",
      "src": "images/health-guard-idea.png",
-     "alt": "Health Guard: the idea"
+     "alt": "Health Guard: the idea",
+     "size": 95
     },
     "flow": {
      "label": "",

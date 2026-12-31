@@ -408,7 +408,7 @@ html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 .essaypg .cols{column-count:2;column-gap:22px}
 .essaypg .cols p{font-size:13px;line-height:1.46;margin:0 0 8px;text-align:justify;hyphens:auto}
 .essaypg .eimg{column-span:all;break-inside:avoid;width:calc(100% - 6px);margin:6px auto 12px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 5px #de6618}
-.essaypg .eimg img{display:block;width:100%;height:118px;object-fit:cover;object-position:50% 40%}
+.essaypg .eimg img{display:block;width:100%;height:162px;object-fit:cover;object-position:50% 40%}
 .essaypg:has(.eimg) .cols p{font-size:11.7px;line-height:1.4;margin-bottom:6px}
 .essaypg:has(.eimg) h2{font-size:24px!important;margin-bottom:10px!important}
 .numbered .toc h3,.toc-fill.numbered .toc h3{font-size:12px!important;font-weight:600!important;max-width:68%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -426,10 +426,21 @@ html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 .pg.numbered.contents ol.toc>li:last-child{border-bottom:1px solid var(--rule)}
 .pg.numbered.contents ol.toc>li>a{padding-top:6.2px!important;padding-bottom:6.2px!important}
 .pg .toc h3{text-wrap:nowrap!important;white-space:nowrap!important}
-.essaypg h2,.essaypg:has(.eimg) h2{font-size:22px!important;font-weight:700!important;white-space:normal!important;text-wrap:wrap!important;letter-spacing:0!important;line-height:1.15!important}
+.essaypg h2,.essaypg:has(.eimg) h2{font-size:20px!important;font-weight:700!important;white-space:nowrap!important;text-wrap:nowrap!important;letter-spacing:-.2px!important;line-height:1.15!important}
 .mast .ptitle{font-size:22px!important;font-weight:700!important}
 .pg.contents>h2{font-size:22px!important;font-weight:700!important;line-height:1.15!important}
 .essaypg .eimg{box-shadow:none!important;border:0!important}
+.pg.lead h2{font-size:22px!important;font-weight:700!important}
+.contact-end h3{font-size:17px!important}
+.contact-end dl,.contact-end dt,.contact-end dd{font-size:14.5px!important;line-height:1.45}
+.cols .infig.wide{column-span:all;margin:10px 0 12px}
+.cols .infig.wide .flowimg img{width:86%!important;max-height:none!important;height:auto!important;margin:0 auto}
+.cols .infig.wide ~ *{column-span:all}
+.cols .figs:has(~ .infig.wide){column-span:all;text-align:left;margin-top:8px}
+.cols .figs:has(~ .infig.wide) h3{margin:0}
+html:not(.editing) .pg.project header .dek:empty{display:none}
+.pg.project header .dek:empty{display:none!important}
+.pg.project header .dek:empty + .zoom.top{margin-top:4px!important}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
 <nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
@@ -438,7 +449,7 @@ html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-31n"></script>
+<script src="render.js?v=2026-12-31q"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;

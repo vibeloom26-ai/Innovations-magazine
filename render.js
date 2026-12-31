@@ -16,7 +16,7 @@
   const byline = (p, k) => { const m = String(p ?? '').match(/^\[right\]\s*\*([^*,]+?),\s*([^*]+)\*\s*$/); return m ? `<p class="byline"${K(k)}><b>${esc(m[1].trim())}</b><span>${esc(m[2].trim())}</span></p>` : null; };
   const para = (p, k) => { const b = byline(p, k); if (b) return b; const m = String(p ?? '').match(/^\[(left|center|right|justify)\]\s*/); return `<p${K(k)}${m ? ` style="text-align:${m[1]}"` : ''}>${inline(m ? String(p).slice(m[0].length) : p)}</p>`; };
   // A picture's own size (set by dragging its corner in the editor): a share of the available width, proportions kept
-  const sz = im => im && +im.size > 0 ? ` style="width:${Math.max(10, Math.min(100, +im.size))}%;max-height:none;height:auto"` : '';
+  const sz = im => im && +im.tall > 0 ? ` style="width:100%;max-height:none;height:${+im.tall}px;object-fit:cover"` : im && +im.size > 0 ? ` style="width:${Math.max(10, Math.min(100, +im.size))}%;max-height:none;height:auto"` : '';
   const paras = (list, k) => (list || []).map((p, i) => para(p, k && k + '.' + i)).join('');
   const word = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 
@@ -33,11 +33,12 @@
     const cell = (f, slot) => `<div class="cell"><button class="zoom" data-img="${k}figures.${slot}" aria-label="Enlarge: ${esc(f.caption || f.label || 'figure')}"><img src="${esc(f.src)}" alt="${esc(f.alt)}"${sz(f)}></button>${f.caption ? `<p class="cap">${esc(f.caption)}</p>` : ''}</div>`;
     const row = P.pages === 2 && F?.idea?.src && F?.flow?.src ? `
   <div class="figrow" data-top="2">${F.heading ? `<h3>${esc(F.heading)}</h3>` : ''}<div class="cells">${cell(F.idea, 'idea')}${cell(F.flow, 'flow')}</div>${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
-    const figs = row ? row : inl && !F.idea?.src ? '' : F && (F.idea?.src || F.flow?.src) ? `
-  <div class="figs" data-top="${P.pages === 'free' ? 'end' : P.pages || 2}">${F.heading === '' ? '' : `<h3>${esc(F.heading || 'From Imagination to Implementation')}</h3>`}
-    ${F.idea?.src ? `${F.idea.label === '' ? '' : `<p class="step">${esc(F.idea.label || 'Imagination')}</p>`}<button class="zoom" data-img="${k}figures.idea" aria-label="Enlarge: ${esc(F.idea.label || 'Imagination')}"><img src="${esc(F.idea.src)}" alt="${esc(F.idea.alt)}"${sz(F.idea)}></button>${F.idea.caption ? `<p class="cap">${esc(F.idea.caption)}</p>` : ''}` : ''}</div>
-  <div class="infig" data-top="${P.pages === 'free' ? 'end' : P.pages || 2}">${F.flow?.src ? `${F.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(F.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" data-img="${k}figures.flow" aria-label="Enlarge: ${esc(F.flow.label || 'Implementation')}"><img src="${esc(F.flow.src)}" alt="${esc(F.flow.alt)}"${sz(F.flow)}></button>${F.flow.caption ? `<p class="cap">${esc(F.flow.caption)}</p>` : ''}` : ''}
-    ${F.caption ? `<p class="cap">${esc(F.caption)}</p>` : ''}</div>` : '';
+    const Fe = F && { ...F, idea: Number.isInteger(F.idea?.after) ? null : F.idea, flow: Number.isInteger(F.flow?.after) ? null : F.flow };
+    const figs = row ? row : Fe && (Fe.idea?.src || Fe.flow?.src) ? `
+  <div class="figs" data-top="${P.pages === 'free' ? 'end' : P.pages || 2}">${Fe.heading === '' ? '' : `<h3>${esc(Fe.heading || 'From Imagination to Implementation')}</h3>`}
+    ${Fe.idea?.src ? `${Fe.idea.label === '' ? '' : `<p class="step">${esc(Fe.idea.label || 'Imagination')}</p>`}<button class="zoom" data-img="${k}figures.idea" aria-label="Enlarge: ${esc(Fe.idea.label || 'Imagination')}"><img src="${esc(Fe.idea.src)}" alt="${esc(Fe.idea.alt)}"${sz(Fe.idea)}></button>${Fe.idea.caption ? `<p class="cap">${esc(Fe.idea.caption)}</p>` : ''}` : ''}</div>
+  <div class="infig${Fe.flow?.wide ? ' wide' : ''}" data-top="${P.pages === 'free' ? 'end' : P.pages || 2}">${Fe.flow?.src ? `${Fe.flow.label === '' ? '' : `<p class="step"><span aria-hidden="true">\u2193</span> ${esc(Fe.flow.label || 'Implementation')}</p>`}<button class="zoom flowimg" data-img="${k}figures.flow" aria-label="Enlarge: ${esc(Fe.flow.label || 'Implementation')}"><img src="${esc(Fe.flow.src)}" alt="${esc(Fe.flow.alt)}"${sz(Fe.flow)}></button>${Fe.flow.caption ? `<p class="cap">${esc(Fe.flow.caption)}</p>` : ''}` : ''}
+    ${Fe.caption ? `<p class="cap">${esc(Fe.caption)}</p>` : ''}</div>` : '';
     // The author goes in the Contact box at the end, not in the title block
     const end = [[/,| and /.test(P.authors || '') ? 'Innovators' : 'Innovator', P.authors, k + 'authors'], ...(P.end || []).map((r, j) => [r[0], r[1], k + 'end.' + j + '.1']).filter(r => /\S+@\S+\.\S+/.test(r[1] || '')).map(r => ['Email', r[1], r[2]])].filter(r => r[0] && r[1]);
     if (!end.some(r => r[0] === 'Email')) end.push(['Email', '', k + 'end.' + (P.end || []).length + '.1']);   // no email yet: the line stays, blank, ready to be filled in   // the Contact box shows only the innovators and their email addresses
@@ -45,7 +46,7 @@
 <article class="project" id="${esc(P.id)}" data-pages="${P.pages === 4 ? 4 : P.pages === 'free' ? 'free' : 2}"${P.sample ? '' : ' data-real'}${(al => al === 'left' || al === 'justify' ? ` data-align="${al}"` : '')(P.align || P.locked?.bodyAlign)}${P.locked ? ` data-locked=""${+P.locked.textSize ? ` data-size="${+P.locked.textSize}"` : ''}` : ''}>
   <header>
   <h2><span${K(k + 'title')}>${esc(P.title)}</span>${P.department && String(P.title || '').trim().split(/\s+/).length <= 3 && !String(P.title).toLowerCase().includes(String(P.department).toLowerCase()) ? `<span class="depj"> – <span${K(k + 'department')}>${esc(P.department)}</span></span>` : ''}</h2><p class="dek"${K(k + 'subtitle')}>${esc(P.subtitle)}</p>${head}</header>${figs}
-  ${(P.sections || []).map((s, j) => `${s.heading ? `<h3${s.kind === 'article' ? ' class="art"' : ''}${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>` : ''}${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}${inl && inl.after === j ? inlineFig : ''}`).join('\n  ')}
+  ${(P.sections || []).map((s, j) => `${s.heading ? `<h3${s.kind === 'article' ? ' class="art"' : ''}${K(k + 'sections.' + j + '.heading')}>${esc(s.heading)}</h3>` : ''}${paras(s.paragraphs, k + 'sections.' + j + '.paragraphs')}${['idea', 'flow'].map(sl => { const f = F?.[sl]; return f?.src && f.after === j ? `<figure class="colfig"><button class="zoom" data-img="${k}figures.${sl}" aria-label="Enlarge: ${esc(f.caption || f.label || 'figure')}"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}"${sz(f)}></button>${f.caption ? `<figcaption class="cap">${esc(f.caption)}</figcaption>` : ''}</figure>` : '' }).join('')}`).join('\n  ')}
   ${end.length ? `<div class="end contact-end"><h3>Contact</h3><dl>${end.map(r => `<dt>${esc(r[0])}</dt><dd${K(r[2])}>${r[0] === 'Email' ? esc(r[1]).replace('@', '@<wbr>') : esc(r[1])}</dd>`).join('')}</dl></div>` : ''}
 </article>`;
   }
