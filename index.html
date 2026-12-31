@@ -398,6 +398,11 @@ html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 .mast .pubband .grp.wide h4{margin:0 0 2px!important;font-size:11px!important}
 .mast .pubband .grp.wide .nms p{font-size:10.5px!important;line-height:1.35!important;min-height:0!important}
 .mast .pubband{padding-top:8px!important;padding-bottom:8px!important}
+.guidepg .kicker{margin:0 0 2px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#de6618;font-weight:800}
+.guidepg h2{margin:0 0 14px!important;font-size:30px!important;padding-bottom:10px;border-bottom:2px solid #de6618}
+.guidepg ol{margin:0;padding-left:22px;font-size:13.2px;line-height:1.5;color:#222}
+.guidepg li{margin:0 0 7px;padding-left:4px}
+.guidepg li::marker{color:#de6618;font-weight:800}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
 <nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
@@ -406,7 +411,7 @@ html.editing .mast .pubband .grp.wide .nms p:empty{min-height:14px}
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-31f"></script>
+<script src="render.js?v=2026-12-31h"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;
@@ -513,7 +518,7 @@ function build(m){
             const ol2=q.querySelector('ol');while(bottom(cur)>cur.offsetHeight-62&&list.children.length>2)ol2.prepend(list.lastElementChild);out.push(q);cur=q;list=ol2}}
         else OVER.push((p.querySelector('h2')?.textContent||it.id).trim())}}
       // Projects open on a left-hand page, so their pages face each other in spreads: if needed, the contents list spreads over one more page
-      if(m!=='phone'&&!it.matches('.project')&&out[0]?.querySelector('ol.toc')&&items[i+1]?.matches('.project')&&(pages.length+out.length)%2===0){const last=out.at(-1),list=last.querySelector('ol.toc');
+      if(m!=='phone'&&!it.matches('.project')&&out[0]?.querySelector('ol.toc')&&items[i+1]?.matches('.project')&&!(items[i+1].dataset.pages==='free'&&!window.MAG_CONTENT)&&(pages.length+out.length)%2===0){const last=out.at(-1),list=last.querySelector('ol.toc');
         if(list&&out.length>1&&!it.classList.contains('spread')){const n=newPage('blank');n.dataset.plain='';book.append(n);pages.splice(1,0,n);owner.splice(1,0,owner[0])}else if(list){const q=newPage(it.className+' '+it.id,it);q.removeAttribute('id');q.innerHTML=it.classList.contains('spread')?'<ol class="toc"></ol>':'<h2>'+Magazine.esc((out[0].querySelector('h2')?.textContent||'Table of Contents').trim())+'</h2><ol class="toc"></ol>';book.append(q);
           const ol2=q.querySelector('ol'),n=Math.floor(list.children.length/2);for(let j=0;j<n;j++)ol2.prepend(list.lastElementChild);out.push(q)}}
       // A contents list over several pages: share the entries out evenly, so no page is left nearly empty

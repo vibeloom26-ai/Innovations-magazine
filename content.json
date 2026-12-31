@@ -1392,5 +1392,7 @@
   ],
   "first": true
  },
- "insideCoverBlank": false
+ "insideCoverBlank": false,
+ "blankBeforeContents": true,
+ "guidelinesPage": true
 }
