@@ -188,7 +188,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/ms-reddy-main.jpg",
-    "alt": "Innovation — Inaugural Issue, January 2027 main picture"
+    "alt": "Innovation — Inaugural Issue, January 2027 main picture",
+    "size": 95
    },
    "sections": [
     {
@@ -358,7 +359,7 @@
     "src": "images/burner-tilt-figure-1.png",
     "alt": "Furnace cross-sections showing the fireball position with burners tilted down, level and up",
     "caption": "Figure 1. Burner tilt moves the fireball (schematic, not to scale).",
-    "size": 100
+    "size": 95
    },
    "sections": [
     {
@@ -440,7 +441,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/agrilease-image-4.jpg",
-    "alt": "AgriLease main picture"
+    "alt": "AgriLease main picture",
+    "size": 95
    },
    "sections": [
     {
@@ -641,7 +643,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/bioferment-ai-image-2.jpg",
-    "alt": "BioFerment AI main picture"
+    "alt": "BioFerment AI main picture",
+    "size": 95
    },
    "sections": [
     {
@@ -711,7 +714,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/q-mind-image-2.jpg",
-    "alt": "Q-Mind main picture"
+    "alt": "Q-Mind main picture",
+    "size": 95
    },
    "sections": [
     {
@@ -782,7 +786,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/women-empowerment-image-2.jpg",
-    "alt": "Women Empowerment main picture"
+    "alt": "Women Empowerment main picture",
+    "size": 95
    },
    "sections": [
     {
@@ -852,7 +857,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/expert-system-image.jpg",
-    "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support main picture"
+    "alt": "Expert System - Smart Agricultural Advisory and Expert Decision Support main picture",
+    "size": 95
    },
    "sections": [
     {
@@ -930,7 +936,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/nethra-eye-care-main-2.jpg",
-    "alt": "Nethra Eye Care main picture"
+    "alt": "Nethra Eye Care main picture",
+    "size": 95
    },
    "sections": [
     {
@@ -1106,7 +1113,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/health-guard-main-2.jpg",
-    "alt": "Health Guard main picture"
+    "alt": "Health Guard main picture",
+    "size": 95
    },
    "sections": [
     {
@@ -1181,7 +1189,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/echoscape-heritage-image-2.jpg",
-    "alt": "ECHOSCAPE Heritage main picture"
+    "alt": "ECHOSCAPE Heritage main picture",
+    "size": 95
    },
    "sections": [
     {
@@ -1260,7 +1269,8 @@
    "contentsLine": "",
    "image": {
     "src": "images/cyber-shield-image.jpg",
-    "alt": "Cyber Shield main picture"
+    "alt": "Cyber Shield main picture",
+    "size": 95
    },
    "sections": [
     {
