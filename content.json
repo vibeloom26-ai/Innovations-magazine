@@ -95,23 +95,30 @@
     "note": "Vice-Chancellor"
    },
    {
-    "role": "Advisory Board",
+    "role": "Advisory Members",
     "names": [
      "Dr. G. Sambasiva Rao",
      "Dr. C. Naga Bhaskar",
      "Dr. B. Raghava Rao",
-     "Dr. C. Tej Sai"
+     "Dr. M. Teja Sai",
+     "Dr. Y. Ankamma Chowdary"
     ]
    },
    {
-    "role": "Editors-in-Chief",
+    "role": "Editorial Leadership",
     "names": [
-     "Dr. D. Suneetha",
-     "Dr. K. Subrahmanyam"
+     "Dr. K.V. Samba Siva Rao",
+     "Dr. K. Subramanyam"
     ]
    },
    {
     "role": "Managing Editor",
+    "names": [
+     "Dr. D. Suneetha"
+    ]
+   },
+   {
+    "role": "Executive Editor",
     "names": [
      "Dr. B. Dasaradha Ram"
     ]
@@ -119,29 +126,36 @@
    {
     "role": "Associate Editors",
     "names": [
-     "",
-     "",
-     "Dr. K. Pratyusha",
+     "Dr. R. Sunitha",
+     "Dr. A. Neeraja Padma",
+     "Mrs. R. Sridevi",
      "Dr. V. Teju"
     ]
    },
    {
-    "role": "Editorial Board",
+    "role": "Sectional Editors",
+    "wide": true,
     "names": [
-     "Dr. Sambasiva Rao",
-     "Dr. Venu Gopal",
-     "Dr. Subramanyam",
-     "Dr. Ch.V. Murali Krishna",
-     "Dr. P. Rajendra Kumar",
      "Dr. J. Rajendra Prasad",
      "Dr. N. Sambasiva Rao",
+     "Dr. T.V. Subramanyeswara Rao",
+     "Dr. Ch.V. Murali Krishna",
      "Dr. K. Prasad Rao",
-     "",
-     "",
-     "",
-     ""
-    ],
-    "wide": true
+     "Dr. P. Rajendra Kumar",
+     "Dr. B. Venu Gopal",
+     "Dr. Ch. Hema Siva Sree"
+    ]
+   },
+   {
+    "role": "Editorial and Publication Team",
+    "wide": true,
+    "cols": 4,
+    "names": [
+     "Mr. G. Yashwanth",
+     "Mr. K.Y. Varma",
+     "Mrs. Y. Manaswini",
+     "Mr. A. Teja Swaroop"
+    ]
    }
   ],
   "publisher": {
