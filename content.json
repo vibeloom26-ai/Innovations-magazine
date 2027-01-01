@@ -490,7 +490,8 @@
     "flow": {
      "label": "Implementation",
      "src": "images/agrilease-workflow-2.jpg",
-     "alt": "AgriLease: how it works"
+     "alt": "AgriLease: how it works",
+     "size": 100
     },
     "caption": ""
    },
@@ -537,7 +538,8 @@
      "label": "",
      "src": "images/bms-fig-3-1.jpg",
      "alt": "Dual-core edge-intelligent auxiliary BMS system architecture and dataflow",
-     "caption": "Figure 3.1: Dual-Core Edge-Intelligent Auxiliary BMS System Architecture & Dataflow"
+     "caption": "Figure 3.1: Dual-Core Edge-Intelligent Auxiliary BMS System Architecture & Dataflow",
+     "size": 100
     },
     "flow": {
      "label": "",
@@ -615,7 +617,8 @@
     "idea": {
      "label": "Imagination",
      "src": "images/aquabot-idea-2.jpg",
-     "alt": "Aquabot: the idea"
+     "alt": "Aquabot: the idea",
+     "size": null
     },
     "flow": null,
     "caption": ""
@@ -686,7 +689,8 @@
     "flow": {
      "label": "Implementation",
      "src": "images/bioferment-ai-workflow-2.png",
-     "alt": "BioFerment AI: how it works"
+     "alt": "BioFerment AI: how it works",
+     "size": 100
     },
     "caption": "Illustrative prototype and work flow of BioFerment AI"
    },
@@ -757,7 +761,8 @@
     "flow": {
      "label": "",
      "src": "images/q-mind-diagram.png",
-     "alt": "Q-Mind block diagram"
+     "alt": "Q-Mind block diagram",
+     "size": 100
     },
     "caption": ""
    },
@@ -827,7 +832,8 @@
     "flow": {
      "label": "Implementation",
      "src": "images/women-empowerment-flow-2.jpg",
-     "alt": "Women Empowerment: how it works"
+     "alt": "Women Empowerment: how it works",
+     "size": 59
     },
     "caption": ""
    },
@@ -976,7 +982,8 @@
     "flow": {
      "label": "",
      "src": "images/nethra-eye-care-flow.jpg",
-     "alt": "Nethra Eye Care block diagram"
+     "alt": "Nethra Eye Care block diagram",
+     "size": 86
     },
     "caption": ""
    },
