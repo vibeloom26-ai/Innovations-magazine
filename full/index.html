@@ -445,6 +445,14 @@ html:not(.editing) .pg.project header .dek:empty{display:none}
 .guidepg h2{font-size:22px!important;font-weight:700!important}
 .pg.insideback{padding:0!important;overflow:hidden}
 .pg.insideback{background:#fff!important}.pg.insideback>.fullpage{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+.pg .figs img,.pg .infig img,.pg .colfig img,.pg.project header img,.pg .zoom img,.pg .eimg img{max-width:100%!important;mix-blend-mode:multiply}
+.pg .zoom,.pg .figs,.pg .infig,.pg .colfig,.pg.project header figure,.pg .eimg{background:transparent!important}
+.pg.project .cap,.pg.project figcaption.cap{font-size:12px!important;font-style:italic!important;font-weight:500!important}
+.guidepg .kicker,.essaypg .kicker{font-size:13px!important}
+.pg.contents .toc h3{font-size:13px!important}
+.pg.project header img,.pg.project header .zoom img,.pg.project .sidepic img{width:100%!important;max-width:none!important}
+.pg.project header .zoom,.pg.project header figure{display:block;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+.cols .infig.wide .flowimg{display:block;width:100%!important;max-width:100%!important}.cols .infig.wide .flowimg img{width:100%!important;max-width:100%!important;margin:0!important}
 </style></head><body>
 <main id="stage" aria-label="Innovations magazine"><div id="fit"><div id="book"><div class="stack" id="sl"></div><div class="stack" id="sr"></div></div></div></main>
 <nav aria-label="Page controls"><button id="prev" data-i="‹">Back</button><span id="where" aria-live="polite">Tap the cover</span><button id="next" data-i="›">Open</button><button id="view" data-i="▭">One page</button><button id="zoom" data-i="+" title="Zoom">Zoom</button><button id="rot" data-i="⟲" title="Rotate for two pages">Rotate</button><button id="full" data-i="⛶">Full screen</button></nav>
@@ -453,7 +461,7 @@ html:not(.editing) .pg.project header .dek:empty{display:none}
 <!-- The magazine's text, pictures and settings live in content.json. Change them with editor.html. -->
 <div id="source" hidden></div>
 <noscript><p style="padding:20px">This magazine needs JavaScript to turn its pages.</p></noscript>
-<script src="render.js?v=2026-12-31u"></script>
+<script src="render.js?v=2027-01-01a"></script>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),stage=$('stage'),body=document.body;

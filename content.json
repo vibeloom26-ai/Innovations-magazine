@@ -189,7 +189,7 @@
    "image": {
     "src": "images/ms-reddy-main.jpg",
     "alt": "Innovation — Inaugural Issue, January 2027 main picture",
-    "size": 95
+    "size": 85
    },
    "sections": [
     {
@@ -342,9 +342,7 @@
      "amruthaubbapalli@gmail.com"
     ]
    ],
-   "locked": {
-    "textSize": 14
-   }
+   "locked": {}
   },
   {
    "id": "project-my41mtlt",
@@ -492,8 +490,7 @@
     "flow": {
      "label": "Implementation",
      "src": "images/agrilease-workflow-2.jpg",
-     "alt": "AgriLease: how it works",
-     "size": 100
+     "alt": "AgriLease: how it works"
     },
     "caption": ""
    },
@@ -540,8 +537,7 @@
      "label": "",
      "src": "images/bms-fig-3-1.jpg",
      "alt": "Dual-core edge-intelligent auxiliary BMS system architecture and dataflow",
-     "caption": "Figure 3.1: Dual-Core Edge-Intelligent Auxiliary BMS System Architecture & Dataflow",
-     "size": 100
+     "caption": "Figure 3.1: Dual-Core Edge-Intelligent Auxiliary BMS System Architecture & Dataflow"
     },
     "flow": {
      "label": "",
@@ -619,8 +615,7 @@
     "idea": {
      "label": "Imagination",
      "src": "images/aquabot-idea-2.jpg",
-     "alt": "Aquabot: the idea",
-     "size": null
+     "alt": "Aquabot: the idea"
     },
     "flow": null,
     "caption": ""
@@ -691,8 +686,7 @@
     "flow": {
      "label": "Implementation",
      "src": "images/bioferment-ai-workflow-2.png",
-     "alt": "BioFerment AI: how it works",
-     "size": 100
+     "alt": "BioFerment AI: how it works"
     },
     "caption": "Illustrative prototype and work flow of BioFerment AI"
    },
@@ -763,8 +757,7 @@
     "flow": {
      "label": "",
      "src": "images/q-mind-diagram.png",
-     "alt": "Q-Mind block diagram",
-     "size": 100
+     "alt": "Q-Mind block diagram"
     },
     "caption": ""
    },
@@ -834,8 +827,7 @@
     "flow": {
      "label": "Implementation",
      "src": "images/women-empowerment-flow-2.jpg",
-     "alt": "Women Empowerment: how it works",
-     "size": 59
+     "alt": "Women Empowerment: how it works"
     },
     "caption": ""
    },
@@ -984,8 +976,7 @@
     "flow": {
      "label": "",
      "src": "images/nethra-eye-care-flow.jpg",
-     "alt": "Nethra Eye Care block diagram",
-     "size": 86
+     "alt": "Nethra Eye Care block diagram"
     },
     "caption": ""
    },
@@ -1009,7 +1000,8 @@
    "image": {
     "src": "images/her-echo-main-portrait.jpg",
     "alt": "Her Echo main picture",
-    "side": true
+    "side": true,
+    "tall": 400
    },
    "sections": [
     {
@@ -1081,14 +1073,13 @@
     "idea": {
      "label": "Imagination",
      "src": "images/her-echo-idea.png",
-     "alt": "Her Echo: the idea",
-     "after": 2
+     "alt": "Her Echo: the idea"
     },
     "flow": {
      "label": "",
      "src": "images/her-echo-workflow.png",
      "alt": "Her Echo: how it works",
-     "after": 4
+     "wide": true
     },
     "caption": ""
    },
@@ -1098,9 +1089,7 @@
      "p8.pradeepa@gmail.com"
     ]
    ],
-   "locked": {
-    "textSize": 14.5
-   }
+   "locked": {}
   },
   {
    "id": "health-guard",
@@ -1152,6 +1141,12 @@
      "heading": "Economic and Social Impact",
      "paragraphs": [
       "Timely healthcare is important for rural communities, where access to medical support can be difficult. Health Guard aims to help make better use of available resources by allowing volunteers to record possible health concerns and display risk-prone areas through geographical mapping. Instead of checking scattered records manually, authorities can use area-wise reports to identify where medical camps, medicines and healthcare support may be needed. This can support better planning, reduce unnecessary travel and make more effective use of limited resources. Socially, Health Guard encourages villagers to participate in health camps, understand common health problems and seek medical attention at the right time. It also connects local volunteers with government authorities, helping community health concerns receive attention. By combining health awareness, AI-based analysis and location mapping, Health Guard aims to support preventive healthcare and healthier rural communities."
+     ]
+    },
+    {
+     "heading": "Future Scope",
+     "paragraphs": [
+      "Health Guard is at an early stage, and its next step is testing with real health data collected during village health camps. Feedback from health volunteers, doctors and local authorities will help improve how symptoms are recorded and how the risk level of each area is assessed. Records gathered over repeated camps could also show how the health status of a village changes over time. Because the system handles personal health information, protecting residents' privacy will be essential."
      ]
     }
    ],
