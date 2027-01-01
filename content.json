@@ -13,7 +13,7 @@
    "bodyAlign": "justify",
    "titleAlign": "center",
    "imageAlign": "center",
-   "textSize": 12
+   "textSize": 12.25
   },
   "insideBack": "images/inside-back-cover-2027.jpg"
  },
@@ -1152,7 +1152,7 @@
     {
      "heading": "Future Scope",
      "paragraphs": [
-      "Health Guard is at an early stage, and its next step is testing with real health data collected during village health camps. Feedback from health volunteers, doctors and local authorities will help improve how symptoms are recorded and how the risk level of each area is assessed. Records gathered over repeated camps could also show how the health status of a village changes over time. Because the system handles personal health information, protecting residents' privacy will be essential."
+      "The next step is testing Health Guard with real data from village health camps. Feedback from volunteers, doctors and local authorities will help improve how symptoms are recorded and how area-wise risk is assessed."
      ]
     }
    ],
@@ -1426,10 +1426,10 @@
   "kicker": "",
   "title": "Inspiring Young Minds to Turn Their Ideas into Impact",
   "paragraphs": [
-   "Innovation begins with curiosity, imagination and the courage to explore new possibilities. Inspiring young minds to transform their ideas into meaningful impact is essential for building a creative, confident and future-ready generation. Educational campuses play a significant role in nurturing innovation by providing an environment where children can learn, experiment, collaborate and bring their ideas to life.",
-   "Innovation among young children can be encouraged through various engaging approaches, such as science exhibitions, robotics workshops, hands-on experiments, innovation challenges, storytelling, creative competitions and project-based learning. These activities help children move beyond traditional classroom learning and develop critical thinking, problem-solving, teamwork and scientific curiosity. Encouraging children to ask questions, explore different solutions and learn from failures can help them develop an innovative mindset from an early age.",
-   "Real-life scientific achievements and exciting events, such as a rocket launch, at Dr.RVR NRI Institute of Technology deemed to be University, can create a powerful impact on young minds. Witnessing a rocket launch introduces children to the wonders of science, technology, engineering and mathematics (STEM). It inspires them to understand how rockets work, how satellites are placed into orbit, and how space exploration contributes to society. Such experiences can spark dreams of becoming scientists, engineers, astronauts and innovators. India's remarkable achievements in space exploration, particularly through ISRO, can motivate children to believe that even the biggest dreams can become reality through dedication, knowledge and teamwork.",
-   "Campuses can further strengthen this inspiration by organising model rocket demonstrations, space-themed activities, interactive sessions with scientists, innovation clubs and practical learning experiences. Ultimately, inspiring young minds is not just about teaching children to dream; it is about empowering them to turn those dreams into reality. By combining curiosity, creativity, technology and experiential learning, we can nurture young innovators who will create solutions, contribute to society and shape a better future."
+   "Innovation begins with curiosity, imagination and the courage to explore new possibilities. Inspiring young minds to turn their ideas into meaningful impact is essential for building a creative, confident and future-ready generation. Educational campuses play a significant role in nurturing innovation by giving children a place to learn, experiment, collaborate and bring their ideas to life. When children see their own ideas work, even in a small way, they gain the confidence to try bigger things.",
+   "Innovation among young children can be encouraged through engaging activities such as science exhibitions, robotics workshops, hands-on experiments and project-based learning. These activities help children go beyond classroom learning and develop critical thinking, problem-solving, teamwork and scientific curiosity. Encouraging children to ask questions, try different solutions and learn from failure helps them develop an innovative mindset from an early age.",
+   "Real-life events, such as the rocket launch at Dr. RVR NRI Institute of Technology, Deemed to be University, can leave a powerful impact on young minds. Watching a rocket launch introduces children to the wonders of science, technology, engineering and mathematics (STEM). It helps them understand how rockets work, how satellites are placed in orbit and how space exploration benefits society. Such experiences can spark dreams of becoming scientists, engineers, astronauts and innovators. India's achievements in space through ISRO show children that even the biggest dreams can come true through hard work, knowledge and teamwork.",
+   "Campuses can strengthen this inspiration by organising model rocket demonstrations, sessions with scientists and innovation clubs. Inspiring young minds is not just about teaching children to dream; it is about helping them turn those dreams into reality. In this way, we can nurture young innovators who will create solutions and shape a better future."
   ],
   "first": true,
   "image": "images/defence-science-conclave-2026.jpg"
